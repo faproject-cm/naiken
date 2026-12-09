@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>3D内覧</title><!-- 物件名は config.json の title で上書き -->
+<link rel="preload" as="image" href="./start_m.jpg" fetchpriority="high" media="(max-aspect-ratio: 3/4)">
+<script>window.__glb={"url":"./house/house_f18.glb.b64.txt","size":2947612,"draco":true,"gz":"./house/house_f18.glb.gz.b64.txt","gzSize":1614280};</script>
+<script>window.__boot={"pre":["./config.json","./house/materials.json"],"later":["./house/first_sheet.jpg","./pano/spots.json","./house/storages.json","./plan/plan_v2.json","./plan/transform.json"],"pv":"./start_m.jpg","pv_aspect":0.75,"draco":{"wrapper":"./libs/draco/draco_wasm_wrapper.js","wasm_gz":"./libs/draco/draco_decoder.wasm.gz.b64.txt"},"sheet":{"url":"./house/first_sheet.jpg","map":{"lm:arch0":[0,0,512,512],"lm:arch1":[512,0,512,512],"lm:arch2":[1024,0,512,512],"lm:arch3":[0,512,512,512],"lm:detail0":[512,512,512,512],"lm:detail1":[1024,512,512,512],"lm:detail2":[0,1024,512,512],"lm:detail3":[512,1024,512,512],"lm:detail4":[1024,1024,512,512],"tex/outside_north.jpg":[0,1536,256,171],"tex/outside_west.jpg":[256,1536,256,120],"tex/floor_dark.jpg":[512,1536,128,128],"tex/tile_ext.jpg":[640,1536,128,128],"tex/v3_cabinet_kitchen_albedo.jpg":[768,1536,128,128],"tex/v3_cabinet_light_albedo.jpg":[896,1536,128,128],"tex/v3_cabinet_maple_albedo.jpg":[1024,1536,128,128],"tex/v3_carpet_albedo.jpg":[1152,1536,128,128],"tex/v3_ceiling_albedo.jpg":[1280,1536,128,128],"tex/v3_door_ent_albedo.jpg":[1408,1536,128,128],"tex/v3_floor_kitchen_albedo.jpg":[0,1712,128,128],"tex/v3_floor_maple_albedo.jpg":[128,1712,128,128],"tex/v3_frame_wood_albedo.jpg":[256,1712,128,128],"tex/v3_frp_cream_albedo.jpg":[384,1712,128,128],"tex/v3_granite_black_albedo.jpg":[512,1712,128,128],"tex/v3_granite_blue_albedo.jpg":[640,1712,128,128],"tex/v3_stone_cream_albedo.jpg":[768,1712,128,128],"tex/v3_tile_balcony_albedo.jpg":[896,1712,128,128],"tex/v3_tile_entry_albedo.jpg":[1024,1712,128,128],"tex/v3_tile_white_albedo.jpg":[1152,1712,128,128],"tex/v3_ub_apron_albedo.jpg":[1280,1712,128,128],"tex/v3_ub_band_albedo.jpg":[1408,1712,128,128],"tex/v3_ub_ceil_albedo.jpg":[0,1840,128,128],"tex/v3_ub_counter_albedo.jpg":[128,1840,128,128],"tex/v3_ub_floor_albedo.jpg":[256,1840,128,128],"tex/v3_ub_wall_albedo.jpg":[384,1840,128,128],"tex/v3_wall_white_albedo.jpg":[512,1840,128,128],"tex/v3_white_appl_albedo.jpg":[640,1840,128,128],"tex/window_frost.jpg":[768,1840,128,128],"tex/glass_frost.jpg":[896,1840,64,128]}}};</script>
+<script>
+// WP47（2026-12-08）: スマホで開くまでを早くする。window.__boot（tools/make_phone.sh が上に書く）があるときだけ動く。無ければ何もしない（PC は今までどおり）。
+//   今までは viewer.js → config.json → glb → materials.json → 絵、と順番待ちだった。ここでページを開いてすぐ取りに行き、viewer.js たちの fetch は
+//   同じ URL の 1 回目だけここで受け取る（2 回目からは今までどおり取りに行く）。順番（同じ所からは同時に 6 本までなので、先に要る物から頼む）:
+//   1) 最初の絵（__boot.pv。縦長の画面のときだけ）・glb（gzip を戻せるブラウザは gzip の b64）・形を解く道具（wasm と draco_wasm_wrapper.js）
+//   2) 本体の JS（下の importmap の後の modulepreload。make_phone.sh が「<!-- __preload -->」の行に書く）
+//   3) __boot.pre（config・材の表。下の 2 つ目の script）
+//   4) __boot.later（最初の画面用の小さい絵とライトマップを並べた 1 枚・地図・地点・収納の表）は、glb が 9 割届いたとき（viewer.js が __boot.kick() を呼ぶ）に頼む。
+//      glb を先に届けて形を解いている間（0.6 秒ほど）に届くようにする（全部を同時に頼むと回線を分け合って glb の届くのが遅れる）。
+//      kick の前に viewer.js たちが later の物を頼んだら、その場で kick する。json は何度でも同じ物を渡す（config.json は viewer.js と interact.js の 2 か所で読む）。
+//   細い進み具合の線は __boot.setBar(0〜1)（1 で消える）。最初の絵は body の頭の小さな script で出す（ここで読み始めた Image をそのまま使う）。
+(function () {
+  var B = window.__boot; if (!B) return;
+  var abs = function (u) { try { return new URL(u, location.href).href; } catch (e) { return String(u); } };
+  var of = window.fetch.bind(window), pre = {}, G = window.__glb || {};
+  B.gz = typeof DecompressionStream === 'function';
+  B.stat = { pre: 0, hit: 0 };
+  B.prefetch = function (list) { (list || []).forEach(function (u) { var a = abs(u); if (pre[a]) return; pre[a] = of(a); pre[a].catch(function () {}); B.stat.pre++; }); };
+  var later = {}; (B.later || []).forEach(function (u) { later[abs(u)] = 1; });
+  B.kick = function () { if (B.kicked) return; B.kicked = performance.now() / 1000; B.prefetch(B.later); };
+  window.fetch = function (input, init) {
+    var u = typeof input === 'string' ? input : input && input.url ? input.url : String(input);
+    var a = abs(u), m = (init && init.method) || (input && input.method) || 'GET';
+    if (String(m).toUpperCase() !== 'GET') return of(input, init);
+    if (later[a] && !B.kicked) B.kick();
+    var p = pre[a];
+    if (!p) return of(input, init);
+    B.stat.hit++;
+    if (/\.json(\?|$)/.test(a)) return p.then(function (r) { return r.clone(); }); // 小さいので何度でも同じ物を渡す
+    delete pre[a]; return p;
+  };
+  if (B.pv && innerWidth / innerHeight <= (B.pv_aspect || 0.75)) { B.pvImg = new Image(); B.pvImg.decoding = 'async'; B.pvImg.src = abs(B.pv); }
+  B.prefetch([G.url ? (B.gz && G.gz ? G.gz : G.url) : null, B.draco && B.draco.wasm_gz && B.gz ? B.draco.wasm_gz : null].filter(Boolean));
+  B.scripts = {};
+  if (B.draco && B.draco.wrapper) {
+    var w = abs(B.draco.wrapper);
+    B.scripts[w] = new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = w; s.async = true;
+      s.onload = function () { res(); }; s.onerror = function () { rej(new Error('読めない: ' + w)); };
+      document.head.appendChild(s);
+    });
+    B.scripts[w].catch(function () {});
+  }
+  var bar = null, at = 0;
+  B.setBar = function (f) {
+    bar = bar || document.getElementById('pbar'); if (!bar) return;
+    at = Math.max(at, Math.min(1, f));
+    bar.style.width = (at * 100).toFixed(1) + '%';
+    if (f >= 1) setTimeout(function () { bar.style.opacity = '0'; }, 300);
+  };
+})();
+</script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<link rel="modulepreload" href="./viewer.js">
+<link rel="modulepreload" href="./collide.js">
+<link rel="modulepreload" href="./room_fallback.js">
+<link rel="modulepreload" href="./reflect.js">
+<link rel="modulepreload" href="./materials_v2.js">
+<link rel="modulepreload" href="./pano.js">
+<link rel="modulepreload" href="./minimap.js">
+<link rel="modulepreload" href="./interact.js">
+<link rel="modulepreload" href="./exposure.js">
+<link rel="modulepreload" href="./tour.js">
+<link rel="modulepreload" href="./sun.js">
+<link rel="modulepreload" href="./post.js">
+<link rel="modulepreload" href="./floorrefl.js">
+<link rel="modulepreload" href="./lens.js">
+<link rel="modulepreload" href="./outside3d.js">
+<link rel="modulepreload" href="./dracodec.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Reflector.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/SMAAShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/SMAAPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/FXAAShader.js">
+<script>if (window.__boot && window.__boot.prefetch) window.__boot.prefetch(window.__boot.pre); // WP47: 上の 3)</script>
+<style>
+  /* WP28（2026-12-06）: 画面の上に乗る物（地図・ボタン・収納の一覧・「開ける」・案内・知らせ・スティック）を「透明＋白」のすりガラスにそろえた。
+     すりガラス = ぼかし（backdrop-filter）＋ごく薄い白。その下にごく薄い暗さを敷き、字と線には薄い影を付ける（白い壁の明るい LD の前でも、暗い廊下の前でも白が読める）。
+     backdrop-filter が効かないブラウザでは暗さを濃くして読めるようにする（下の @supports）。値は minimap.js も同じ変数を使う。 */
+  :root{
+    --ui-font:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+    --glass-white:rgba(255,255,255,.14); --glass-dim:rgba(0,0,0,.24);
+    --glass:linear-gradient(var(--glass-white),var(--glass-white)),var(--glass-dim);
+    --glass-on:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34)),var(--glass-dim); /* 押している・選んでいる */
+    --glass-blur:blur(14px) saturate(1.15);
+    --glass-line:1px solid rgba(255,255,255,.62);
+    --glass-shadow:0 4px 18px rgba(0,0,0,.16);
+    --ui-text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 8px rgba(0,0,0,.22);
+  }
+  @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+    :root{ --glass-dim:rgba(0,0,0,.42); }
+  }
+  html,body{margin:0;height:100%;overflow:hidden;background:#2a2622;overscroll-behavior:none;
+    font-family:var(--ui-font);color:#fff;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .ui{position:fixed;pointer-events:none}
+  .glass,#help,#bar button,#stmenu,.stbtn,#toast,#back,#notice,#stick{
+    background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    border:var(--glass-line);box-shadow:var(--glass-shadow);color:#fff;text-shadow:var(--ui-text-shadow);letter-spacing:.04em}
+  /* 下: 操作の案内（6秒で消える） */
+  #help{left:50%;bottom:84px;transform:translateX(-50%);padding:12px 18px;border-radius:12px;
+    font-size:14px;font-weight:400;line-height:1.7;text-align:center;transition:opacity .8s;white-space:pre;max-width:92vw;box-sizing:border-box}
+  /* 右上: 収納・360度の写真・最初の位置（スマホの縦長では縦に並べる） */
+  #bar{right:12px;top:12px;display:flex;gap:8px;align-items:flex-start;z-index:6}
+  #bar button{pointer-events:auto;border-radius:10px;
+    padding:0 13px;height:34px;font:400 13px var(--ui-font);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+  #bar button:hover{background:var(--glass-on)}
+  #bar button.on{background:var(--glass-on);border-color:#fff;box-shadow:var(--glass-shadow),0 0 10px rgba(255,255,255,.45)}
+  body.touch #bar button{height:44px;font-size:15px;padding:0 14px}
+  @media (max-width:640px){ #bar{flex-direction:column;align-items:flex-end} }
+  /* 収納の一覧 */
+  #stmenu{display:none;pointer-events:auto;z-index:7;border-radius:12px;
+    padding:6px;min-width:180px;max-height:60vh;overflow:auto}
+  #stmenu .stitem{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;border-radius:8px;
+    padding:10px 12px;font:400 14px var(--ui-font);letter-spacing:.04em;text-shadow:var(--ui-text-shadow);cursor:pointer}
+  #stmenu .stitem:hover{background:rgba(255,255,255,.18)}
+  body.touch #stmenu .stitem{padding:13px 14px;font-size:16px}
+  /* 収納の前の「開ける／閉める」（位置は interact.js が毎フレーム決める） */
+  .stbtn{left:0;top:0;pointer-events:auto;z-index:3;border-radius:20px;border-color:rgba(255,255,255,.85);
+    padding:0 18px;height:36px;font:500 14px var(--ui-font);letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+  .stbtn:hover{background:var(--glass-on)}
+  body.touch .stbtn{height:44px;font-size:16px;padding:0 20px}
+  #toast{left:50%;bottom:84px;transform:translateX(-50%);display:none;padding:10px 16px;border-radius:12px;
+    font-size:13px;font-weight:400;line-height:1.6;max-width:86vw;box-sizing:border-box;text-align:center;z-index:6}
+  body.touch #help, body.touch #toast{bottom:164px} /* スマホは左下のスティックの上へ */
+  /* ?capture（歩く動画のコマ撮り）: ボタン・案内・debug の文字・収納の前のボタンを消す。左上の地図だけ出す */
+  body.capture #bar, body.capture #stmenu, body.capture .stbtn, body.capture #help, body.capture #toast, body.capture #debug,
+  body.capture #notice, body.capture #stick, body.capture #back, body.capture #minimap-zoom{display:none !important}
+  body.capture #minimap{left:5vw !important;top:5vh !important} /* 動画のタイトルセーフ（90%）の中に置く */
+  #debug{left:8px;top:8px;font-size:12px;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:6px;white-space:pre;display:none}
+  #notice{left:8px;bottom:8px;font-size:11px;font-weight:400;padding:3px 8px;border-radius:8px;display:none}
+  #loading{inset:0;display:flex;align-items:center;justify-content:center;background:#2b2f36;font-size:18px;z-index:10}
+  #back{left:50%;bottom:22px;transform:translateX(-50%);display:none;pointer-events:auto;
+    border-radius:22px;padding:10px 22px;font:400 15px var(--ui-font);letter-spacing:.06em;cursor:pointer}
+  #stick{left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border-width:1.5px;
+    pointer-events:auto;touch-action:none;display:none}
+  #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.62);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+  /* WP47: 最初の絵（始まりの位置の画面を前もって撮った JPG。縦長の画面のときだけ。画角は縦 95° で同じなので高さに合わせて左右を切る）と細い進み具合の線。
+     最初の絵を出している間は「読み込み中」の幕を透明にして字だけ下に出す。3D の最初のコマが出たら viewer.js が 0.35 秒で消す */
+  #pv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:9;pointer-events:none;transition:opacity .35s;display:none}
+  body.pv #pv{display:block}
+  body.pv #loading{background:transparent;align-items:flex-end;padding-bottom:calc(36px + env(safe-area-inset-bottom));font-size:13px;text-shadow:var(--ui-text-shadow)}
+  #pbar{position:fixed;left:0;top:0;height:2px;width:0;background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(255,255,255,.6);z-index:11;pointer-events:none;transition:width .25s linear,opacity .4s;display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<img id="pv" alt="">
+<div id="pbar"></div>
+<script>
+// WP47: 最初の絵と進み具合の線（window.__boot があるときだけ）。横長の画面は画角が違うので最初の絵は出さない（線だけ）
+(function () {
+  var B = window.__boot; if (!B) return;
+  document.getElementById('pbar').style.display = 'block'; B.setBar(0.03);
+  var im = B.pvImg; if (!im) return; // head で読み始めた最初の絵（縦長の画面のときだけ）
+  im.id = 'pv'; im.alt = ''; document.getElementById('pv').replaceWith(im);
+  var show = function () { if (B.done || !im.naturalWidth) return; B.pvAt = performance.now() / 1000; document.body.classList.add('pv'); };
+  if (im.complete) show(); else im.onload = show;
+})();
+</script>
+<div id="help" class="ui"></div>
+<div id="bar" class="ui">
+  <button id="btn-storage" type="button" style="display:none">収納</button>
+  <button id="btn-pano" type="button" style="display:none">360度の写真</button>
+  <button id="reset" type="button">最初の位置</button>
+</div>
+<div id="stmenu" class="ui"></div>
+<button id="back" class="ui">3Dで歩く</button>
+<div id="toast" class="ui"></div>
+<div id="debug" class="ui"></div>
+<div id="notice" class="ui"></div>
+<div id="stick" class="ui"><div id="knob"></div></div>
+<div id="loading" class="ui">読み込み中… 0%</div>
+<script>
+// three.js（CDN）や viewer.js の読み込み失敗・15秒たっても始まらない場合の表示
+(function () {
+  function fail() {
+    if (window.__viewerStarted) return;
+    document.body.classList.remove('pv'); // WP47: 最初の絵を出していたら外す
+    var l = document.getElementById('loading');
+    l.style.padding = '0 24px'; l.style.textAlign = 'center'; l.style.fontSize = '16px';
+    l.textContent = '読み込めませんでした。通信を確かめて再読み込みしてください';
+  }
+  window.__viewerFail = fail;
+  setTimeout(fail, 15000);
+})();
+</script>
+<script type="module" src="./viewer.js" onerror="__viewerFail()"></script>
+</body>
+</html>

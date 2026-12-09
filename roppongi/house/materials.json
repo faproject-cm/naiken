@@ -1,0 +1,1687 @@
+{
+ "_lm_scale": 5.5,
+ "_exposure": 0.6,
+ "_lightmaps": {
+  "arch0": "f18_lm_arch0.jpg",
+  "arch1": "f18_lm_arch1.jpg",
+  "arch2": "f18_lm_arch2.jpg",
+  "arch3": "f18_lm_arch3.jpg",
+  "detail0": "f18_lm_detail0.jpg",
+  "detail1": "f18_lm_detail1.jpg",
+  "detail2": "f18_lm_detail2.jpg",
+  "detail3": "f18_lm_detail3.jpg",
+  "detail4": "f18_lm_detail4.jpg"
+ },
+ "_formula": "glTF の材の名前 <材>@<頁>。線形の色 = srgb_to_linear(絵(TEXCOORD_0)) × srgb_to_linear(color×tint/255) × srgb_to_linear(ライトマップ(TEXCOORD_1)) × _lm_scale。表示はトーンマップ AgX・toneMappingExposure=_exposure(Blender の確かめの絵は表示変換 AgX・ルック無し・露出 log2(_exposure) 段)。emit がある材はライトマップを掛けず emit の色(tex があれば絵 × emit/255。窓の外の景色の板 deco_outside_*)。glass はガラス(透明。窓の面 wall_win_*_pane は window_glass)",
+ "_notes": {
+  "window_glass": "窓の面は焼きの時だけ sky の発光(光源)。glb では window_glass(ガラス)",
+  "outside": "deco_outside_W/N/S/E は家のまわりを囲む景色の箱の4面(窓から 15m 前後。f6)。焼きに入れていない(TEXCOORD_1 は 0)",
+  "door_extras": "部屋の扉のノードの extras: door_angle_deg(いまの開き角、閉=0)・door_sign(開く向き ±1)"
+ },
+ "mats": {
+  "alu_bronze": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    110,
+    96,
+    78
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 1,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "alu_silver": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    196,
+    198,
+    200
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 1,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "alu_white": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    235,
+    235,
+    232
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "black": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    22,
+    22,
+    22
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "brass": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    200,
+    160,
+    82
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 1,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "brass_pwd": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    210,
+    172,
+    92
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.25,
+   "metal": 0.7,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "cabinet_kitchen": {
+   "tex": "tex/v3_cabinet_kitchen_albedo.jpg",
+   "size_m": [
+    1.83,
+    1.83
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": 0.2,
+   "src": "tex_v3 oak_veneer_01",
+   "normal": "tex/v3_cabinet_kitchen_normal.jpg",
+   "rough_tex": "tex/v3_cabinet_kitchen_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.83,
+    1.83
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "cabinet_light": {
+   "tex": "tex/v3_cabinet_light_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": null,
+   "src": "tex_v3 white_maple_veneer",
+   "normal": "tex/v3_cabinet_light_normal.jpg",
+   "rough_tex": "tex/v3_cabinet_light_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "cabinet_maple": {
+   "tex": "tex/v3_cabinet_maple_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": null,
+   "src": "tex_v3 white_maple_veneer",
+   "normal": "tex/v3_cabinet_maple_normal.jpg",
+   "rough_tex": "tex/v3_cabinet_maple_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "carpet": {
+   "tex": "tex/v3_carpet_albedo.jpg",
+   "size_m": [
+    0.4,
+    0.4
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 1.0,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Carpet012",
+   "normal": "tex/v3_carpet_normal.jpg",
+   "rough_tex": "tex/v3_carpet_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    0.4,
+    0.4
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "ceiling": {
+   "tex": "tex/v3_ceiling_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    295,
+    295,
+    295
+   ],
+   "rough": 0.9,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Wallpaper002A",
+   "normal": "tex/v3_ceiling_normal.jpg",
+   "rough_tex": "tex/v3_ceiling_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "normal_scale": 0.4
+  },
+  "chrome": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    165,
+    167,
+    170
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.15,
+   "metal": 1,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "chrome_pwd": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    205,
+    207,
+    211
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.1,
+   "metal": 0.7,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "door_ent": {
+   "tex": "tex/v3_door_ent_albedo.jpg",
+   "size_m": [
+    1.83,
+    1.83
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.45,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": null,
+   "src": "tex_v3 oak_veneer_01",
+   "normal": "tex/v3_door_ent_normal.jpg",
+   "rough_tex": "tex/v3_door_ent_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.83,
+    1.83
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "floor_dark": {
+   "tex": "tex/floor_dark.jpg",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": 0.3,
+   "src": "仮(v1 の絵)"
+  },
+  "floor_kitchen": {
+   "tex": "tex/v3_floor_kitchen_albedo.jpg",
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": 0.1,
+   "src": "tex_v3 white_maple_veneer＋板の並び（WP33）",
+   "normal": "tex/v3_floor_kitchen_normal.jpg",
+   "rough_tex": "tex/v3_floor_kitchen_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.8,
+    1.8
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 3
+  },
+  "floor_maple": {
+   "tex": "tex/v3_floor_maple_albedo.jpg",
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": 0.1,
+   "src": "tex_v3 white_maple_veneer＋板の並び（WP33）",
+   "normal": "tex/v3_floor_maple_normal.jpg",
+   "rough_tex": "tex/v3_floor_maple_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.8,
+    1.8
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 3
+  },
+  "frame_wood": {
+   "tex": "tex/v3_frame_wood_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.45,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "v",
+   "refl": null,
+   "src": "tex_v3 romantic_veneer",
+   "normal": "tex/v3_frame_wood_normal.jpg",
+   "rough_tex": "tex/v3_frame_wood_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "frp_cream": {
+   "tex": "tex/v3_frp_cream_albedo.jpg",
+   "size_m": [
+    0.5,
+    0.5
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.15,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Plastic013A",
+   "normal": "tex/v3_frp_cream_normal.jpg",
+   "rough_tex": "tex/v3_frp_cream_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    0.5,
+    0.5
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 2.5
+  },
+  "glass": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    215,
+    225,
+    228
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.05,
+   "metal": 0,
+   "emit": null,
+   "glass": true,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "glass_frost": {
+   "tex": "tex/glass_frost.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    236,
+    238,
+    238
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "emit": null,
+   "glass": true,
+   "grain": "none",
+   "refl": null,
+   "src": "景色の絵 work/outside/frost_door.jpg"
+  },
+  "granite_black": {
+   "tex": "tex/v3_granite_black_albedo.jpg",
+   "size_m": [
+    0.3,
+    0.3
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.25,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": 0.12,
+   "src": "tex_v3 Granite002A",
+   "normal": "tex/v3_granite_black_normal.jpg",
+   "rough_tex": "tex/v3_granite_black_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    0.3,
+    0.3
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "granite_blue": {
+   "tex": "tex/v3_granite_blue_albedo.jpg",
+   "size_m": [
+    0.5,
+    0.5
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.25,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": 0.12,
+   "src": "tex_v3 実写から作った御影石（WP39 granite_lav）",
+   "normal": "tex/v3_granite_blue_normal.jpg",
+   "rough_tex": "tex/v3_granite_blue_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    0.5,
+    0.5
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "led_box": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    244,
+    228
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    244,
+    228
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_box_pwd": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    244,
+    228
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    244,
+    228
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_closet": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    236,
+    210
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    236,
+    210
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_neutral": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    244,
+    230
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    244,
+    230
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_off": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    250,
+    246,
+    238
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_panel": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    248,
+    236
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_warm": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    230,
+    200
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    230,
+    200
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "led_warm_pwd": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    230,
+    200
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    230,
+    200
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "louver_bronze": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    78,
+    62,
+    46
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.4,
+   "metal": 1,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "mirror": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    200,
+    205,
+    205
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.1,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "outside_north": {
+   "tex": "tex/outside_north.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    255,
+    255
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "景色の絵 work/outside/north.jpg",
+   "env_emit": 3
+  },
+  "outside_west": {
+   "tex": "tex/outside_west.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    255,
+    255,
+    255
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "景色の絵 work/outside/west.jpg",
+   "env_emit": 3
+  },
+  "shelf_white": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    228,
+    228,
+    224
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.6,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "steel": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    200,
+    202,
+    205
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 1,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "stone_cream": {
+   "tex": "tex/v3_stone_cream_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": 0.25,
+   "src": "tex_v3 Marble018",
+   "normal": "tex/v3_stone_cream_normal.jpg",
+   "rough_tex": "tex/v3_stone_cream_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "tile_balcony": {
+   "tex": "tex/v3_tile_balcony_albedo.jpg",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.6,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Tiles039",
+   "normal": "tex/v3_tile_balcony_normal.jpg",
+   "rough_tex": "tex/v3_tile_balcony_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.2,
+    1.2
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "tile_entry": {
+   "tex": "tex/v3_tile_entry_albedo.jpg",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.4,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": 0.18,
+   "src": "tex_v3 Tiles141",
+   "normal": "tex/v3_tile_entry_normal.jpg",
+   "rough_tex": "tex/v3_tile_entry_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.2,
+    1.2
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "tile_ext": {
+   "tex": "tex/tile_ext.jpg",
+   "size_m": [
+    0.45,
+    0.45
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.7,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v2(tile_entry の絵)"
+  },
+  "tile_white": {
+   "tex": "tex/v3_tile_white_albedo.jpg",
+   "size_m": [
+    1.6,
+    1.6
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": 0.15,
+   "src": "tex_v3 Tiles107",
+   "normal": "tex/v3_tile_white_normal.jpg",
+   "rough_tex": "tex/v3_tile_white_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.6,
+    1.6
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "toilet_blue": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    96,
+    152,
+    222
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "ub_apron": {
+   "tex": "tex/v3_ub_apron_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.35,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Plaster001",
+   "normal": "tex/v3_ub_apron_normal.jpg",
+   "rough_tex": "tex/v3_ub_apron_rough.jpg",
+   "rough_scale": 0.4,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 2
+  },
+  "ub_band": {
+   "tex": "tex/v3_ub_band_albedo.jpg",
+   "size_m": [
+    0.22,
+    0.22
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.4,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Granite002A",
+   "normal": "tex/v3_ub_band_normal.jpg",
+   "rough_tex": "tex/v3_ub_band_rough.jpg",
+   "rough_scale": 0.4,
+   "size_m_glb": [
+    0.22,
+    0.22
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 2
+  },
+  "ub_ceil": {
+   "tex": "tex/v3_ub_ceil_albedo.jpg",
+   "size_m": [
+    0.6,
+    0.6
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Plastic010",
+   "normal": "tex/v3_ub_ceil_normal.jpg",
+   "rough_tex": "tex/v3_ub_ceil_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    0.6,
+    0.6
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "ub_counter": {
+   "tex": "tex/v3_ub_counter_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Marble025",
+   "normal": "tex/v3_ub_counter_normal.jpg",
+   "rough_tex": "tex/v3_ub_counter_rough.jpg",
+   "rough_scale": 0.4,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 2
+  },
+  "ub_floor": {
+   "tex": "tex/v3_ub_floor_albedo.jpg",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Tiles039",
+   "normal": "tex/v3_ub_floor_normal.jpg",
+   "rough_tex": "tex/v3_ub_floor_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.2,
+    1.2
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 0.6
+  },
+  "ub_wall": {
+   "tex": "tex/v3_ub_wall_albedo.jpg",
+   "size_m": [
+    0.3,
+    0.3
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.4,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Granite002A",
+   "normal": "tex/v3_ub_wall_normal.jpg",
+   "rough_tex": "tex/v3_ub_wall_rough.jpg",
+   "rough_scale": 0.4,
+   "size_m_glb": [
+    0.3,
+    0.3
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "env_intensity": 2
+  },
+  "wall_white": {
+   "tex": "tex/v3_wall_white_albedo.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.9,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Wallpaper001A",
+   "normal": "tex/v3_wall_white_normal.jpg",
+   "rough_tex": "tex/v3_wall_white_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    1.0,
+    1.0
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ],
+   "normal_scale": 0.4
+  },
+  "white_appl": {
+   "tex": "tex/v3_white_appl_albedo.jpg",
+   "size_m": [
+    0.6,
+    0.6
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.3,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "tex_v3 Plastic010",
+   "normal": "tex/v3_white_appl_normal.jpg",
+   "rough_tex": "tex/v3_white_appl_rough.jpg",
+   "rough_scale": 1.0,
+   "size_m_glb": [
+    0.6,
+    0.6
+   ],
+   "uv_repeat": [
+    1.0,
+    1.0
+   ]
+  },
+  "white_ceramic": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    246,
+    246,
+    244
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.12,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "white_frame": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    240,
+    240,
+    236
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.4,
+   "metal": 0,
+   "emit": null,
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  },
+  "window_frost": {
+   "tex": "tex/window_frost.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    242,
+    245,
+    248
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "emit": [
+    242,
+    245,
+    248
+   ],
+   "glass": false,
+   "grain": "none",
+   "refl": null,
+   "src": "景色の絵 work/outside/frost_bath.jpg",
+   "env_emit": 5
+  },
+  "window_glass": {
+   "tex": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "color": [
+    215,
+    225,
+    230
+   ],
+   "tint": [
+    255,
+    255,
+    255
+   ],
+   "rough": 0.05,
+   "metal": 0,
+   "emit": null,
+   "glass": true,
+   "grain": "none",
+   "refl": null,
+   "src": "単色"
+  }
+ },
+ "_sun": {
+  "dir_three": [
+   -0.72692,
+   0.52992,
+   0.43678
+  ],
+  "srgb": [
+   255,
+   250,
+   242
+  ],
+  "color_linear": [
+   1.0,
+   0.95597,
+   0.88792
+  ],
+  "strength": 25.5,
+  "angle_deg": 0.5,
+  "azimuth_deg": 172,
+  "altitude_deg": 32,
+  "_説明": "dir_three = 部屋から太陽への向き(three.js の座標 X=図面 x(右)・Y=上・Z=図面 y(下向き))。strength は Blender の SUN の強さ(W/㎡)。焼きの日だまりはこの太陽"
+ },
+ "_sky_bake": {
+  "exr": "../work/hdri/homecoming_center_rooftop/sky_nosun_2k.exr",
+  "strength": 15.335,
+  "rot_z_deg": 112.88,
+  "saturation": 0.4,
+  "src": "https://polyhaven.com/a/homecoming_center_rooftop (Dario Barresi, 2k .hdr)",
+  "license": "CC0",
+  "portals": 8
+ }
+}

@@ -1,0 +1,7216 @@
+{
+ "doors": [
+  {
+   "name": "leaf_BR1",
+   "hinge_mm": [
+    9028,
+    3885
+   ],
+   "zf": 0,
+   "yaw0_deg": 0.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 824.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-BR1",
+   "collide": true
+  },
+  {
+   "name": "leaf_BR2",
+   "hinge_mm": [
+    11773,
+    3885
+   ],
+   "zf": 0,
+   "yaw0_deg": 0.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 824.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-BR2",
+   "collide": true
+  },
+  {
+   "name": "leaf_PWD",
+   "hinge_mm": [
+    7328,
+    5585
+   ],
+   "zf": 0,
+   "yaw0_deg": 0.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 729.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-PWD",
+   "collide": true
+  },
+  {
+   "name": "leaf_MBR",
+   "hinge_mm": [
+    14575,
+    5167
+   ],
+   "zf": 0,
+   "yaw0_deg": 90.0,
+   "sign": -1,
+   "angle_deg": 0,
+   "w": 824.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-MBR",
+   "collide": true
+  },
+  {
+   "name": "leaf_WIC",
+   "hinge_mm": [
+    16517,
+    5240
+   ],
+   "zf": 0,
+   "yaw0_deg": 180.0,
+   "sign": -1,
+   "angle_deg": 0,
+   "w": 689.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-WIC",
+   "collide": true
+  },
+  {
+   "name": "leaf_UB",
+   "hinge_mm": [
+    8102,
+    2605
+   ],
+   "zf": 0,
+   "yaw0_deg": 180.0,
+   "sign": -1,
+   "angle_deg": 0,
+   "w": 684.0,
+   "h": 1937,
+   "t": 30,
+   "opening": "D-UB",
+   "collide": true
+  },
+  {
+   "name": "leaf_LD_a",
+   "hinge_mm": [
+    3850,
+    5973
+   ],
+   "zf": 0,
+   "yaw0_deg": -90.0,
+   "sign": -1,
+   "angle_deg": 0,
+   "w": 800,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-LD",
+   "collide": true
+  },
+  {
+   "name": "leaf_LD_b",
+   "hinge_mm": [
+    3850,
+    7092
+   ],
+   "zf": 0,
+   "yaw0_deg": 90.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 316.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-LD",
+   "collide": true
+  },
+  {
+   "name": "leaf_LAV1",
+   "hinge_mm": [
+    5948,
+    5905
+   ],
+   "zf": 0,
+   "yaw0_deg": 0.0,
+   "sign": -1,
+   "angle_deg": 0,
+   "w": 729.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-LAV1",
+   "collide": true
+  },
+  {
+   "name": "leaf_STO",
+   "hinge_mm": [
+    11428,
+    5220
+   ],
+   "zf": 0,
+   "yaw0_deg": 0.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 684.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-STO",
+   "collide": true
+  },
+  {
+   "name": "leaf_LAV2",
+   "hinge_mm": [
+    13153,
+    5220
+   ],
+   "zf": 0,
+   "yaw0_deg": 0.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 599.0,
+   "h": 2030,
+   "t": 40,
+   "opening": "D-LAV2",
+   "collide": true
+  },
+  {
+   "name": "door_ent",
+   "hinge_mm": [
+    4198,
+    9810
+   ],
+   "zf": -30,
+   "yaw0_deg": 0.0,
+   "sign": 1,
+   "angle_deg": 0,
+   "w": 1000,
+   "h": 2130,
+   "t": 40,
+   "opening": null,
+   "collide": true
+  }
+ ],
+ "storages": [
+  {
+   "id": "clo_br1",
+   "label": "洋室1 クローゼット",
+   "room": "BR1",
+   "rect": [
+    8360,
+    965,
+    8965,
+    3065
+   ],
+   "front": "E",
+   "recess": true,
+   "z": [
+    0,
+    2350
+   ],
+   "dface": -20,
+   "W": 2100,
+   "D": 605,
+   "front_center_mm": [
+    8985.0,
+    2015.0
+   ],
+   "normal_plan": [
+    1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_clo_br1_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 348.5,
+     "hinge_mm": [
+      8985.0,
+      3063.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 347.0,
+     "open_deg": -100
+    },
+    {
+     "node": "leaf_clo_br1_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 351.5,
+     "u1": 698.5,
+     "hinge_mm": [
+      8985.0,
+      2366.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 347.0,
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_clo_br1_3",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 701.5,
+     "u1": 1048.5,
+     "hinge_mm": [
+      8985.0,
+      2363.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 347.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_clo_br1_4",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1051.5,
+     "u1": 1398.5,
+     "hinge_mm": [
+      8985.0,
+      1666.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 347.0,
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_clo_br1_5",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1401.5,
+     "u1": 1748.4999999999998,
+     "hinge_mm": [
+      8985.0,
+      1663.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 346.9999999999998,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_clo_br1_6",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1751.4999999999998,
+     "u1": 2098.5,
+     "hinge_mm": [
+      8985.0,
+      966.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 347.0000000000002,
+     "open_deg": 100
+    }
+   ],
+   "photos": [
+    8757,
+    8758,
+    8759,
+    8760
+   ],
+   "door_z": [
+    70,
+    2340
+   ]
+  },
+  {
+   "id": "shoe_gen",
+   "label": "玄関 下足入れ",
+   "room": "GEN",
+   "rect": [
+    5470,
+    7955,
+    6075,
+    9855
+   ],
+   "front": "W",
+   "recess": false,
+   "z": [
+    -30,
+    990
+   ],
+   "dface": 0,
+   "W": 1900,
+   "D": 605,
+   "front_center_mm": [
+    5470.0,
+    8905.0
+   ],
+   "normal_plan": [
+    -1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_shoe_gen_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 473.5,
+     "hinge_mm": [
+      5470.0,
+      7956.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 472.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_shoe_gen_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 476.5,
+     "u1": 948.5,
+     "hinge_mm": [
+      5470.0,
+      8903.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 472.0,
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_shoe_gen_3",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 951.5,
+     "u1": 1423.5,
+     "hinge_mm": [
+      5470.0,
+      8906.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 472.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_shoe_gen_4",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1426.5,
+     "u1": 1898.5,
+     "hinge_mm": [
+      5470.0,
+      9853.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 472.0,
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8779,
+    8780,
+    8781,
+    8782
+   ],
+   "door_z": [
+    60,
+    915
+   ]
+  },
+  {
+   "id": "coat_gen",
+   "label": "玄関 コート入れ",
+   "room": "HALL1",
+   "rect": [
+    5430,
+    7095,
+    6075,
+    7955
+   ],
+   "front": "W",
+   "recess": false,
+   "z": [
+    0,
+    2350
+   ],
+   "dface": 0,
+   "W": 860,
+   "D": 645,
+   "front_center_mm": [
+    5430.0,
+    7525.0
+   ],
+   "normal_plan": [
+    -1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_coat_gen_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 428.5,
+     "hinge_mm": [
+      5430.0,
+      7096.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 427.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_coat_gen_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 431.5,
+     "u1": 858.5,
+     "hinge_mm": [
+      5430.0,
+      7953.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 427.0,
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8777,
+    8778
+   ],
+   "door_z": [
+    40,
+    2340
+   ]
+  },
+  {
+   "id": "clo_br2",
+   "label": "洋室2 クローゼット",
+   "room": "BR2",
+   "rect": [
+    12825,
+    3270,
+    14445,
+    3885
+   ],
+   "front": "N",
+   "recess": true,
+   "z": [
+    0,
+    2350
+   ],
+   "dface": -20,
+   "W": 1620,
+   "D": 615,
+   "front_center_mm": [
+    13635.0,
+    3250.0
+   ],
+   "normal_plan": [
+    0,
+    -1
+   ],
+   "leaves": [
+    {
+     "node": "leaf_clo_br2_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 403.5,
+     "hinge_mm": [
+      14443.5,
+      3250.0
+     ],
+     "yaw0_deg": 180.0,
+     "w": 402.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_clo_br2_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 406.5,
+     "u1": 808.5,
+     "hinge_mm": [
+      13636.5,
+      3250.0
+     ],
+     "yaw0_deg": 0.0,
+     "w": 402.0,
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_clo_br2_3",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 811.5,
+     "u1": 1213.5,
+     "hinge_mm": [
+      13633.5,
+      3250.0
+     ],
+     "yaw0_deg": 180.0,
+     "w": 402.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_clo_br2_4",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1216.5,
+     "u1": 1618.5,
+     "hinge_mm": [
+      12826.5,
+      3250.0
+     ],
+     "yaw0_deg": 0.0,
+     "w": 402.0,
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8702,
+    8703,
+    8704,
+    8705
+   ],
+   "door_z": [
+    70,
+    2340
+   ]
+  },
+  {
+   "id": "lin_pwd",
+   "label": "洗面 白い収納",
+   "room": "PWD",
+   "rect": [
+    6620,
+    2780,
+    7155,
+    3985
+   ],
+   "front": "E",
+   "recess": true,
+   "z": [
+    0,
+    2200
+   ],
+   "dface": -20,
+   "W": 1205,
+   "D": 535,
+   "front_center_mm": [
+    7175.0,
+    3382.5
+   ],
+   "normal_plan": [
+    1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_lin_pwd_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 601.0,
+     "hinge_mm": [
+      7175.0,
+      3983.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 599.5,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_lin_pwd_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 604.0,
+     "u1": 1203.5,
+     "hinge_mm": [
+      7175.0,
+      2781.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 599.5,
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8769,
+    8770,
+    8771,
+    8772
+   ],
+   "door_z": [
+    60,
+    2190
+   ]
+  },
+  {
+   "id": "hall_end",
+   "label": "廊下 突き当たりの収納",
+   "room": "HALL2",
+   "rect": [
+    10090,
+    5340,
+    10640,
+    7050
+   ],
+   "front": "W",
+   "recess": true,
+   "z": [
+    0,
+    2300
+   ],
+   "dface": -20,
+   "W": 1710,
+   "D": 550,
+   "front_center_mm": [
+    10070.0,
+    6195.0
+   ],
+   "normal_plan": [
+    -1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_hall_end_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 568.5,
+     "hinge_mm": [
+      10070.0,
+      5341.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 567.0,
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_hall_end_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 571.5,
+     "u1": 1138.5,
+     "hinge_mm": [
+      10070.0,
+      6478.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 567.0,
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_hall_end_3",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1141.5,
+     "u1": 1708.5,
+     "hinge_mm": [
+      10070.0,
+      7048.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 567.0,
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8765,
+    8766,
+    8767,
+    8768
+   ],
+   "door_z": [
+    60,
+    2290
+   ]
+  },
+  {
+   "id": "utl_l",
+   "label": "収納廊下 左の収納（中は推定）",
+   "room": "UTL",
+   "rect": [
+    3960,
+    4090,
+    4540,
+    5800
+   ],
+   "front": "E",
+   "recess": false,
+   "z": [
+    0,
+    2300
+   ],
+   "dface": 0,
+   "W": 1710,
+   "D": 580,
+   "front_center_mm": [
+    4540.0,
+    4945.0
+   ],
+   "normal_plan": [
+    1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_utl_l_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 528.0,
+     "hinge_mm": [
+      4540.0,
+      5798.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 526.5,
+     "z": [
+      61.5,
+      2298.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_l_2",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 531.0,
+     "u1": 1057.5,
+     "hinge_mm": [
+      4540.0,
+      4742.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 526.5,
+     "z": [
+      61.5,
+      2298.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_l_3",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1060.5,
+     "u1": 1383.0000000000002,
+     "hinge_mm": [
+      4540.0,
+      4739.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 322.5000000000002,
+     "z": [
+      61.5,
+      884.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_l_4",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1060.5,
+     "u1": 1383.0000000000002,
+     "hinge_mm": [
+      4540.0,
+      4739.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 322.5000000000002,
+     "z": [
+      887.5,
+      1607.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_l_5",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1060.5,
+     "u1": 1383.0000000000002,
+     "hinge_mm": [
+      4540.0,
+      4739.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 322.5000000000002,
+     "z": [
+      1612.5,
+      2298.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_l_6",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1386.0000000000002,
+     "u1": 1708.5,
+     "hinge_mm": [
+      4540.0,
+      4091.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 322.4999999999998,
+     "z": [
+      61.5,
+      884.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_l_7",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1386.0000000000002,
+     "u1": 1708.5,
+     "hinge_mm": [
+      4540.0,
+      4091.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 322.4999999999998,
+     "z": [
+      887.5,
+      1607.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_l_8",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1386.0000000000002,
+     "u1": 1708.5,
+     "hinge_mm": [
+      4540.0,
+      4091.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 322.4999999999998,
+     "z": [
+      1612.5,
+      2298.5
+     ],
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8635,
+    8636,
+    8637,
+    8638
+   ],
+   "door_z": [
+    60,
+    2300
+   ],
+   "cabinet": true
+  },
+  {
+   "id": "utl_r",
+   "label": "収納廊下 右の収納（中は推定）",
+   "room": "UTL",
+   "rect": [
+    5410,
+    4090,
+    5755,
+    5800
+   ],
+   "front": "W",
+   "recess": false,
+   "z": [
+    0,
+    2300
+   ],
+   "dface": 0,
+   "W": 1710,
+   "D": 345,
+   "front_center_mm": [
+    5410.0,
+    4945.0
+   ],
+   "normal_plan": [
+    -1,
+    0
+   ],
+   "leaves": [
+    {
+     "node": "leaf_utl_r_1",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 399.5,
+     "hinge_mm": [
+      5410.0,
+      4091.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 398.0,
+     "z": [
+      61.5,
+      884.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_r_2",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 399.5,
+     "hinge_mm": [
+      5410.0,
+      4091.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 398.0,
+     "z": [
+      887.5,
+      1607.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_r_3",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 1.5,
+     "u1": 399.5,
+     "hinge_mm": [
+      5410.0,
+      4091.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 398.0,
+     "z": [
+      1612.5,
+      2298.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_r_4",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 402.5,
+     "u1": 800.5,
+     "hinge_mm": [
+      5410.0,
+      4890.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 398.0,
+     "z": [
+      61.5,
+      884.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_r_5",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 402.5,
+     "u1": 800.5,
+     "hinge_mm": [
+      5410.0,
+      4890.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 398.0,
+     "z": [
+      887.5,
+      1607.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_r_6",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 402.5,
+     "u1": 800.5,
+     "hinge_mm": [
+      5410.0,
+      4890.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 398.0,
+     "z": [
+      1612.5,
+      2298.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_r_7",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 803.5,
+     "u1": 1254.4999999999998,
+     "hinge_mm": [
+      5410.0,
+      4893.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 450.9999999999998,
+     "z": [
+      61.5,
+      884.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_r_8",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 803.5,
+     "u1": 1254.4999999999998,
+     "hinge_mm": [
+      5410.0,
+      4893.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 450.9999999999998,
+     "z": [
+      887.5,
+      1607.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_r_9",
+     "hinge": "L",
+     "sign": -1,
+     "u0": 803.5,
+     "u1": 1254.4999999999998,
+     "hinge_mm": [
+      5410.0,
+      4893.5
+     ],
+     "yaw0_deg": -90.0,
+     "w": 450.9999999999998,
+     "z": [
+      1612.5,
+      2298.5
+     ],
+     "open_deg": -90
+    },
+    {
+     "node": "leaf_utl_r_10",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1257.4999999999998,
+     "u1": 1708.5,
+     "hinge_mm": [
+      5410.0,
+      5798.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 451.0000000000002,
+     "z": [
+      61.5,
+      884.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_r_11",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1257.4999999999998,
+     "u1": 1708.5,
+     "hinge_mm": [
+      5410.0,
+      5798.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 451.0000000000002,
+     "z": [
+      887.5,
+      1607.5
+     ],
+     "open_deg": 90
+    },
+    {
+     "node": "leaf_utl_r_12",
+     "hinge": "R",
+     "sign": 1,
+     "u0": 1257.4999999999998,
+     "u1": 1708.5,
+     "hinge_mm": [
+      5410.0,
+      5798.5
+     ],
+     "yaw0_deg": 90.0,
+     "w": 451.0000000000002,
+     "z": [
+      1612.5,
+      2298.5
+     ],
+     "open_deg": 90
+    }
+   ],
+   "photos": [
+    8635,
+    8636,
+    8637,
+    8638
+   ],
+   "door_z": [
+    60,
+    2300
+   ],
+   "cabinet": true
+  }
+ ],
+ "trim_boxes": [
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_LD",
+   "lo": [
+    3840,
+    5895,
+    0
+   ],
+   "hi": [
+    3850,
+    5940,
+    2125
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_LD",
+   "lo": [
+    3835,
+    5940,
+    0
+   ],
+   "hi": [
+    3850,
+    5970,
+    2080
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_LD",
+   "lo": [
+    3840,
+    7125,
+    0
+   ],
+   "hi": [
+    3850,
+    7170,
+    2125
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_LD",
+   "lo": [
+    3835,
+    7095,
+    0
+   ],
+   "hi": [
+    3850,
+    7125,
+    2080
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_LD",
+   "lo": [
+    3835,
+    5970,
+    2050
+   ],
+   "hi": [
+    3850,
+    7095,
+    2080
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": null,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_LD",
+   "lo": [
+    3840,
+    5940,
+    2080
+   ],
+   "hi": [
+    3850,
+    7125,
+    2125
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": null,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_HALL1",
+   "lo": [
+    3960,
+    5905,
+    0
+   ],
+   "hi": [
+    3970,
+    5940,
+    2125
+   ],
+   "back": [
+    0,
+    3960
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_HALL1",
+   "lo": [
+    3960,
+    5940,
+    0
+   ],
+   "hi": [
+    3975,
+    5970,
+    2080
+   ],
+   "back": [
+    0,
+    3960
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_HALL1",
+   "lo": [
+    3960,
+    7125,
+    0
+   ],
+   "hi": [
+    3970,
+    7170,
+    2125
+   ],
+   "back": [
+    0,
+    3960
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_HALL1",
+   "lo": [
+    3960,
+    7095,
+    0
+   ],
+   "hi": [
+    3975,
+    7125,
+    2080
+   ],
+   "back": [
+    0,
+    3960
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_HALL1",
+   "lo": [
+    3960,
+    5970,
+    2050
+   ],
+   "hi": [
+    3975,
+    7095,
+    2080
+   ],
+   "back": [
+    0,
+    3960
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLD_HALL1",
+   "lo": [
+    3960,
+    5940,
+    2080
+   ],
+   "hi": [
+    3970,
+    7125,
+    2125
+   ],
+   "back": [
+    0,
+    3960
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_LD",
+   "lo": [
+    3840,
+    3070,
+    0
+   ],
+   "hi": [
+    3850,
+    3135,
+    2200
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_LD",
+   "lo": [
+    3835,
+    3135,
+    0
+   ],
+   "hi": [
+    3850,
+    3165,
+    2080
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_LD",
+   "lo": [
+    3840,
+    3975,
+    0
+   ],
+   "hi": [
+    3850,
+    4040,
+    2200
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_LD",
+   "lo": [
+    3835,
+    3945,
+    0
+   ],
+   "hi": [
+    3850,
+    3975,
+    2080
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_LD",
+   "lo": [
+    3835,
+    3165,
+    2050
+   ],
+   "hi": [
+    3850,
+    3945,
+    2080
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": null,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_LD",
+   "lo": [
+    3840,
+    3135,
+    2080
+   ],
+   "hi": [
+    3850,
+    3975,
+    2200
+   ],
+   "back": [
+    0,
+    3850
+   ],
+   "floor_z": null,
+   "room": "LD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_KIT",
+   "lo": [
+    4045,
+    3070,
+    0
+   ],
+   "hi": [
+    4055,
+    3135,
+    2200
+   ],
+   "back": [
+    0,
+    4045
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_KIT",
+   "lo": [
+    4045,
+    3135,
+    0
+   ],
+   "hi": [
+    4060,
+    3165,
+    2080
+   ],
+   "back": [
+    0,
+    4045
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_KIT",
+   "lo": [
+    4045,
+    3975,
+    0
+   ],
+   "hi": [
+    4055,
+    3985,
+    2200
+   ],
+   "back": [
+    0,
+    4045
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_KIT",
+   "lo": [
+    4045,
+    3945,
+    0
+   ],
+   "hi": [
+    4060,
+    3975,
+    2080
+   ],
+   "back": [
+    0,
+    4045
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_KIT",
+   "lo": [
+    4045,
+    3165,
+    2050
+   ],
+   "hi": [
+    4060,
+    3945,
+    2080
+   ],
+   "back": [
+    0,
+    4045
+   ],
+   "floor_z": null,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLDK_KIT",
+   "lo": [
+    4045,
+    3135,
+    2080
+   ],
+   "hi": [
+    4055,
+    3975,
+    2200
+   ],
+   "back": [
+    0,
+    4045
+   ],
+   "floor_z": null,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_KIT",
+   "lo": [
+    4515,
+    3975,
+    0
+   ],
+   "hi": [
+    4580,
+    3985,
+    2200
+   ],
+   "back": [
+    1,
+    3985
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_KIT",
+   "lo": [
+    4580,
+    3970,
+    0
+   ],
+   "hi": [
+    4610,
+    3985,
+    2080
+   ],
+   "back": [
+    1,
+    3985
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_KIT",
+   "lo": [
+    5415,
+    3975,
+    0
+   ],
+   "hi": [
+    5480,
+    3985,
+    2200
+   ],
+   "back": [
+    1,
+    3985
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_KIT",
+   "lo": [
+    5385,
+    3970,
+    0
+   ],
+   "hi": [
+    5415,
+    3985,
+    2080
+   ],
+   "back": [
+    1,
+    3985
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_KIT",
+   "lo": [
+    4610,
+    3970,
+    2050
+   ],
+   "hi": [
+    5385,
+    3985,
+    2080
+   ],
+   "back": [
+    1,
+    3985
+   ],
+   "floor_z": null,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_KIT",
+   "lo": [
+    4580,
+    3975,
+    2080
+   ],
+   "hi": [
+    5415,
+    3985,
+    2200
+   ],
+   "back": [
+    1,
+    3985
+   ],
+   "floor_z": null,
+   "room": "KIT"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_UTL",
+   "lo": [
+    4515,
+    4090,
+    0
+   ],
+   "hi": [
+    4580,
+    4100,
+    2200
+   ],
+   "back": [
+    1,
+    4090
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_UTL",
+   "lo": [
+    4580,
+    4090,
+    0
+   ],
+   "hi": [
+    4610,
+    4105,
+    2080
+   ],
+   "back": [
+    1,
+    4090
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_UTL",
+   "lo": [
+    5415,
+    4090,
+    0
+   ],
+   "hi": [
+    5480,
+    4100,
+    2200
+   ],
+   "back": [
+    1,
+    4090
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_UTL",
+   "lo": [
+    5385,
+    4090,
+    0
+   ],
+   "hi": [
+    5415,
+    4105,
+    2080
+   ],
+   "back": [
+    1,
+    4090
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_UTL",
+   "lo": [
+    4610,
+    4090,
+    2050
+   ],
+   "hi": [
+    5385,
+    4105,
+    2080
+   ],
+   "back": [
+    1,
+    4090
+   ],
+   "floor_z": null,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DKU_UTL",
+   "lo": [
+    4580,
+    4090,
+    2080
+   ],
+   "hi": [
+    5415,
+    4100,
+    2200
+   ],
+   "back": [
+    1,
+    4090
+   ],
+   "floor_z": null,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_LAV1",
+   "lo": [
+    5870,
+    5790,
+    0
+   ],
+   "hi": [
+    5915,
+    5800,
+    2125
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_LAV1",
+   "lo": [
+    5915,
+    5785,
+    0
+   ],
+   "hi": [
+    5945,
+    5800,
+    2080
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_LAV1",
+   "lo": [
+    6710,
+    5790,
+    0
+   ],
+   "hi": [
+    6755,
+    5800,
+    2125
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_LAV1",
+   "lo": [
+    6680,
+    5785,
+    0
+   ],
+   "hi": [
+    6710,
+    5800,
+    2080
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_LAV1",
+   "lo": [
+    5945,
+    5785,
+    2050
+   ],
+   "hi": [
+    6680,
+    5800,
+    2080
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": null,
+   "room": "LAV1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_LAV1",
+   "lo": [
+    5915,
+    5790,
+    2080
+   ],
+   "hi": [
+    6710,
+    5800,
+    2125
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": null,
+   "room": "LAV1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_HALL1",
+   "lo": [
+    5870,
+    5905,
+    0
+   ],
+   "hi": [
+    5915,
+    5915,
+    2125
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_HALL1",
+   "lo": [
+    5915,
+    5905,
+    0
+   ],
+   "hi": [
+    5945,
+    5920,
+    2080
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_HALL1",
+   "lo": [
+    6710,
+    5905,
+    0
+   ],
+   "hi": [
+    6755,
+    5915,
+    2125
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_HALL1",
+   "lo": [
+    6680,
+    5905,
+    0
+   ],
+   "hi": [
+    6710,
+    5920,
+    2080
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_HALL1",
+   "lo": [
+    5945,
+    5905,
+    2050
+   ],
+   "hi": [
+    6680,
+    5920,
+    2080
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV1_HALL1",
+   "lo": [
+    5915,
+    5905,
+    2080
+   ],
+   "hi": [
+    6710,
+    5915,
+    2125
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL1",
+   "lo": [
+    7085,
+    5920,
+    0
+   ],
+   "hi": [
+    7110,
+    5985,
+    2200
+   ],
+   "back": [
+    0,
+    7110
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL1",
+   "lo": [
+    7080,
+    5985,
+    0
+   ],
+   "hi": [
+    7110,
+    6015,
+    2080
+   ],
+   "back": [
+    0,
+    7110
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL1",
+   "lo": [
+    7085,
+    6995,
+    0
+   ],
+   "hi": [
+    7110,
+    7060,
+    2200
+   ],
+   "back": [
+    0,
+    7110
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL1",
+   "lo": [
+    7080,
+    6965,
+    0
+   ],
+   "hi": [
+    7110,
+    6995,
+    2080
+   ],
+   "back": [
+    0,
+    7110
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL1",
+   "lo": [
+    7080,
+    6015,
+    2050
+   ],
+   "hi": [
+    7110,
+    6965,
+    2080
+   ],
+   "back": [
+    0,
+    7110
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL1",
+   "lo": [
+    7085,
+    5985,
+    2080
+   ],
+   "hi": [
+    7110,
+    6995,
+    2200
+   ],
+   "back": [
+    0,
+    7110
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL2",
+   "lo": [
+    7195,
+    5920,
+    0
+   ],
+   "hi": [
+    7220,
+    5985,
+    2200
+   ],
+   "back": [
+    0,
+    7195
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL2",
+   "lo": [
+    7195,
+    5985,
+    0
+   ],
+   "hi": [
+    7225,
+    6015,
+    2080
+   ],
+   "back": [
+    0,
+    7195
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL2",
+   "lo": [
+    7195,
+    6995,
+    0
+   ],
+   "hi": [
+    7220,
+    7060,
+    2200
+   ],
+   "back": [
+    0,
+    7195
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL2",
+   "lo": [
+    7195,
+    6965,
+    0
+   ],
+   "hi": [
+    7225,
+    6995,
+    2080
+   ],
+   "back": [
+    0,
+    7195
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL2",
+   "lo": [
+    7195,
+    6015,
+    2050
+   ],
+   "hi": [
+    7225,
+    6965,
+    2080
+   ],
+   "back": [
+    0,
+    7195
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DHALL_HALL2",
+   "lo": [
+    7195,
+    5985,
+    2080
+   ],
+   "hi": [
+    7220,
+    6995,
+    2200
+   ],
+   "back": [
+    0,
+    7195
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_PWD",
+   "lo": [
+    7250,
+    5575,
+    0
+   ],
+   "hi": [
+    7295,
+    5585,
+    2125
+   ],
+   "back": [
+    1,
+    5585
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_PWD",
+   "lo": [
+    7295,
+    5570,
+    0
+   ],
+   "hi": [
+    7325,
+    5585,
+    2080
+   ],
+   "back": [
+    1,
+    5585
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_PWD",
+   "lo": [
+    8090,
+    5575,
+    0
+   ],
+   "hi": [
+    8135,
+    5585,
+    2125
+   ],
+   "back": [
+    1,
+    5585
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_PWD",
+   "lo": [
+    8060,
+    5570,
+    0
+   ],
+   "hi": [
+    8090,
+    5585,
+    2080
+   ],
+   "back": [
+    1,
+    5585
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_PWD",
+   "lo": [
+    7325,
+    5570,
+    2050
+   ],
+   "hi": [
+    8060,
+    5585,
+    2080
+   ],
+   "back": [
+    1,
+    5585
+   ],
+   "floor_z": null,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_PWD",
+   "lo": [
+    7295,
+    5575,
+    2080
+   ],
+   "hi": [
+    8090,
+    5585,
+    2125
+   ],
+   "back": [
+    1,
+    5585
+   ],
+   "floor_z": null,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_HALL2",
+   "lo": [
+    7250,
+    5670,
+    0
+   ],
+   "hi": [
+    7295,
+    5680,
+    2125
+   ],
+   "back": [
+    1,
+    5670
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_HALL2",
+   "lo": [
+    7295,
+    5670,
+    0
+   ],
+   "hi": [
+    7325,
+    5685,
+    2080
+   ],
+   "back": [
+    1,
+    5670
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_HALL2",
+   "lo": [
+    8090,
+    5670,
+    0
+   ],
+   "hi": [
+    8135,
+    5680,
+    2125
+   ],
+   "back": [
+    1,
+    5670
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_HALL2",
+   "lo": [
+    8060,
+    5670,
+    0
+   ],
+   "hi": [
+    8090,
+    5685,
+    2080
+   ],
+   "back": [
+    1,
+    5670
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_HALL2",
+   "lo": [
+    7325,
+    5670,
+    2050
+   ],
+   "hi": [
+    8060,
+    5685,
+    2080
+   ],
+   "back": [
+    1,
+    5670
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DPWD_HALL2",
+   "lo": [
+    7295,
+    5670,
+    2080
+   ],
+   "hi": [
+    8090,
+    5680,
+    2125
+   ],
+   "back": [
+    1,
+    5670
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUB_PWD",
+   "lo": [
+    7340,
+    2690,
+    0
+   ],
+   "hi": [
+    7385,
+    2700,
+    2025
+   ],
+   "back": [
+    1,
+    2690
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUB_PWD",
+   "lo": [
+    7385,
+    2690,
+    0
+   ],
+   "hi": [
+    7415,
+    2705,
+    1980
+   ],
+   "back": [
+    1,
+    2690
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUB_PWD",
+   "lo": [
+    8135,
+    2690,
+    0
+   ],
+   "hi": [
+    8180,
+    2700,
+    2025
+   ],
+   "back": [
+    1,
+    2690
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUB_PWD",
+   "lo": [
+    8105,
+    2690,
+    0
+   ],
+   "hi": [
+    8135,
+    2705,
+    1980
+   ],
+   "back": [
+    1,
+    2690
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUB_PWD",
+   "lo": [
+    7415,
+    2690,
+    1950
+   ],
+   "hi": [
+    8105,
+    2705,
+    1980
+   ],
+   "back": [
+    1,
+    2690
+   ],
+   "floor_z": null,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUB_PWD",
+   "lo": [
+    7385,
+    2690,
+    1980
+   ],
+   "hi": [
+    8135,
+    2700,
+    2025
+   ],
+   "back": [
+    1,
+    2690
+   ],
+   "floor_z": null,
+   "room": "PWD"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_BR1",
+   "lo": [
+    8965,
+    3875,
+    0
+   ],
+   "hi": [
+    8995,
+    3885,
+    2125
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_BR1",
+   "lo": [
+    8995,
+    3870,
+    0
+   ],
+   "hi": [
+    9025,
+    3885,
+    2080
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_BR1",
+   "lo": [
+    9885,
+    3875,
+    0
+   ],
+   "hi": [
+    9930,
+    3885,
+    2125
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_BR1",
+   "lo": [
+    9855,
+    3870,
+    0
+   ],
+   "hi": [
+    9885,
+    3885,
+    2080
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_BR1",
+   "lo": [
+    9025,
+    3870,
+    2050
+   ],
+   "hi": [
+    9855,
+    3885,
+    2080
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": null,
+   "room": "BR1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_BR1",
+   "lo": [
+    8995,
+    3875,
+    2080
+   ],
+   "hi": [
+    9885,
+    3885,
+    2125
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": null,
+   "room": "BR1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_HALL2",
+   "lo": [
+    8965,
+    4015,
+    0
+   ],
+   "hi": [
+    8995,
+    4025,
+    2125
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_HALL2",
+   "lo": [
+    8995,
+    4015,
+    0
+   ],
+   "hi": [
+    9025,
+    4030,
+    2080
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_HALL2",
+   "lo": [
+    9885,
+    4015,
+    0
+   ],
+   "hi": [
+    9930,
+    4025,
+    2125
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_HALL2",
+   "lo": [
+    9855,
+    4015,
+    0
+   ],
+   "hi": [
+    9885,
+    4030,
+    2080
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_HALL2",
+   "lo": [
+    9025,
+    4015,
+    2050
+   ],
+   "hi": [
+    9855,
+    4030,
+    2080
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR1_HALL2",
+   "lo": [
+    8995,
+    4015,
+    2080
+   ],
+   "hi": [
+    9885,
+    4025,
+    2125
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_BR2",
+   "lo": [
+    11695,
+    3875,
+    0
+   ],
+   "hi": [
+    11740,
+    3885,
+    2125
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_BR2",
+   "lo": [
+    11740,
+    3870,
+    0
+   ],
+   "hi": [
+    11770,
+    3885,
+    2080
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_BR2",
+   "lo": [
+    12630,
+    3875,
+    0
+   ],
+   "hi": [
+    12675,
+    3885,
+    2125
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_BR2",
+   "lo": [
+    12600,
+    3870,
+    0
+   ],
+   "hi": [
+    12630,
+    3885,
+    2080
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_BR2",
+   "lo": [
+    11770,
+    3870,
+    2050
+   ],
+   "hi": [
+    12600,
+    3885,
+    2080
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": null,
+   "room": "BR2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_BR2",
+   "lo": [
+    11740,
+    3875,
+    2080
+   ],
+   "hi": [
+    12630,
+    3885,
+    2125
+   ],
+   "back": [
+    1,
+    3885
+   ],
+   "floor_z": null,
+   "room": "BR2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_HALL2",
+   "lo": [
+    11695,
+    4015,
+    0
+   ],
+   "hi": [
+    11740,
+    4025,
+    2125
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_HALL2",
+   "lo": [
+    11740,
+    4015,
+    0
+   ],
+   "hi": [
+    11770,
+    4030,
+    2080
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_HALL2",
+   "lo": [
+    12630,
+    4015,
+    0
+   ],
+   "hi": [
+    12675,
+    4025,
+    2125
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_HALL2",
+   "lo": [
+    12600,
+    4015,
+    0
+   ],
+   "hi": [
+    12630,
+    4030,
+    2080
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_HALL2",
+   "lo": [
+    11770,
+    4015,
+    2050
+   ],
+   "hi": [
+    12600,
+    4030,
+    2080
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DBR2_HALL2",
+   "lo": [
+    11740,
+    4015,
+    2080
+   ],
+   "hi": [
+    12630,
+    4025,
+    2125
+   ],
+   "back": [
+    1,
+    4015
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_MBR",
+   "lo": [
+    14575,
+    4265,
+    0
+   ],
+   "hi": [
+    14585,
+    4310,
+    2125
+   ],
+   "back": [
+    0,
+    14575
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_MBR",
+   "lo": [
+    14575,
+    4310,
+    0
+   ],
+   "hi": [
+    14590,
+    4340,
+    2080
+   ],
+   "back": [
+    0,
+    14575
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_MBR",
+   "lo": [
+    14575,
+    5200,
+    0
+   ],
+   "hi": [
+    14585,
+    5240,
+    2125
+   ],
+   "back": [
+    0,
+    14575
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_MBR",
+   "lo": [
+    14575,
+    5170,
+    0
+   ],
+   "hi": [
+    14590,
+    5200,
+    2080
+   ],
+   "back": [
+    0,
+    14575
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_MBR",
+   "lo": [
+    14575,
+    4340,
+    2050
+   ],
+   "hi": [
+    14590,
+    5170,
+    2080
+   ],
+   "back": [
+    0,
+    14575
+   ],
+   "floor_z": null,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_MBR",
+   "lo": [
+    14575,
+    4310,
+    2080
+   ],
+   "hi": [
+    14585,
+    5200,
+    2125
+   ],
+   "back": [
+    0,
+    14575
+   ],
+   "floor_z": null,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_HALL2",
+   "lo": [
+    14435,
+    4265,
+    0
+   ],
+   "hi": [
+    14445,
+    4310,
+    2125
+   ],
+   "back": [
+    0,
+    14445
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_HALL2",
+   "lo": [
+    14430,
+    4310,
+    0
+   ],
+   "hi": [
+    14445,
+    4340,
+    2080
+   ],
+   "back": [
+    0,
+    14445
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_HALL2",
+   "lo": [
+    14435,
+    5200,
+    0
+   ],
+   "hi": [
+    14445,
+    5220,
+    2125
+   ],
+   "back": [
+    0,
+    14445
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_HALL2",
+   "lo": [
+    14430,
+    5170,
+    0
+   ],
+   "hi": [
+    14445,
+    5200,
+    2080
+   ],
+   "back": [
+    0,
+    14445
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_HALL2",
+   "lo": [
+    14430,
+    4340,
+    2050
+   ],
+   "hi": [
+    14445,
+    5170,
+    2080
+   ],
+   "back": [
+    0,
+    14445
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DMBR_HALL2",
+   "lo": [
+    14435,
+    4310,
+    2080
+   ],
+   "hi": [
+    14445,
+    5200,
+    2125
+   ],
+   "back": [
+    0,
+    14445
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_MBR",
+   "lo": [
+    15750,
+    5230,
+    0
+   ],
+   "hi": [
+    15795,
+    5240,
+    2125
+   ],
+   "back": [
+    1,
+    5240
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_MBR",
+   "lo": [
+    15795,
+    5225,
+    0
+   ],
+   "hi": [
+    15825,
+    5240,
+    2080
+   ],
+   "back": [
+    1,
+    5240
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_MBR",
+   "lo": [
+    16550,
+    5230,
+    0
+   ],
+   "hi": [
+    16595,
+    5240,
+    2125
+   ],
+   "back": [
+    1,
+    5240
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_MBR",
+   "lo": [
+    16520,
+    5225,
+    0
+   ],
+   "hi": [
+    16550,
+    5240,
+    2080
+   ],
+   "back": [
+    1,
+    5240
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_MBR",
+   "lo": [
+    15825,
+    5225,
+    2050
+   ],
+   "hi": [
+    16520,
+    5240,
+    2080
+   ],
+   "back": [
+    1,
+    5240
+   ],
+   "floor_z": null,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_MBR",
+   "lo": [
+    15795,
+    5230,
+    2080
+   ],
+   "hi": [
+    16550,
+    5240,
+    2125
+   ],
+   "back": [
+    1,
+    5240
+   ],
+   "floor_z": null,
+   "room": "MBR"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_WIC",
+   "lo": [
+    15750,
+    5370,
+    0
+   ],
+   "hi": [
+    15795,
+    5380,
+    2125
+   ],
+   "back": [
+    1,
+    5370
+   ],
+   "floor_z": 0,
+   "room": "WIC"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_WIC",
+   "lo": [
+    15795,
+    5370,
+    0
+   ],
+   "hi": [
+    15825,
+    5385,
+    2080
+   ],
+   "back": [
+    1,
+    5370
+   ],
+   "floor_z": 0,
+   "room": "WIC"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_WIC",
+   "lo": [
+    15825,
+    5370,
+    2050
+   ],
+   "hi": [
+    16520,
+    5385,
+    2080
+   ],
+   "back": [
+    1,
+    5370
+   ],
+   "floor_z": null,
+   "room": "WIC"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DWIC_WIC",
+   "lo": [
+    15795,
+    5370,
+    2080
+   ],
+   "hi": [
+    16520,
+    5380,
+    2125
+   ],
+   "back": [
+    1,
+    5370
+   ],
+   "floor_z": null,
+   "room": "WIC"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_STO",
+   "lo": [
+    11350,
+    5325,
+    0
+   ],
+   "hi": [
+    11395,
+    5335,
+    2125
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_STO",
+   "lo": [
+    11395,
+    5325,
+    0
+   ],
+   "hi": [
+    11425,
+    5340,
+    2080
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_STO",
+   "lo": [
+    12145,
+    5325,
+    0
+   ],
+   "hi": [
+    12190,
+    5335,
+    2125
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_STO",
+   "lo": [
+    12115,
+    5325,
+    0
+   ],
+   "hi": [
+    12145,
+    5340,
+    2080
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_STO",
+   "lo": [
+    11425,
+    5325,
+    2050
+   ],
+   "hi": [
+    12115,
+    5340,
+    2080
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": null,
+   "room": "STO"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_STO",
+   "lo": [
+    11395,
+    5325,
+    2080
+   ],
+   "hi": [
+    12145,
+    5335,
+    2125
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": null,
+   "room": "STO"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_HALL2",
+   "lo": [
+    11350,
+    5210,
+    0
+   ],
+   "hi": [
+    11395,
+    5220,
+    2125
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_HALL2",
+   "lo": [
+    11395,
+    5205,
+    0
+   ],
+   "hi": [
+    11425,
+    5220,
+    2080
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_HALL2",
+   "lo": [
+    12145,
+    5210,
+    0
+   ],
+   "hi": [
+    12190,
+    5220,
+    2125
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_HALL2",
+   "lo": [
+    12115,
+    5205,
+    0
+   ],
+   "hi": [
+    12145,
+    5220,
+    2080
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_HALL2",
+   "lo": [
+    11425,
+    5205,
+    2050
+   ],
+   "hi": [
+    12115,
+    5220,
+    2080
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DSTO_HALL2",
+   "lo": [
+    11395,
+    5210,
+    2080
+   ],
+   "hi": [
+    12145,
+    5220,
+    2125
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_LAV2",
+   "lo": [
+    13075,
+    5325,
+    0
+   ],
+   "hi": [
+    13120,
+    5335,
+    2125
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_LAV2",
+   "lo": [
+    13120,
+    5325,
+    0
+   ],
+   "hi": [
+    13150,
+    5340,
+    2080
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_LAV2",
+   "lo": [
+    13785,
+    5325,
+    0
+   ],
+   "hi": [
+    13830,
+    5335,
+    2125
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_LAV2",
+   "lo": [
+    13755,
+    5325,
+    0
+   ],
+   "hi": [
+    13785,
+    5340,
+    2080
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_LAV2",
+   "lo": [
+    13150,
+    5325,
+    2050
+   ],
+   "hi": [
+    13755,
+    5340,
+    2080
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": null,
+   "room": "LAV2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_LAV2",
+   "lo": [
+    13120,
+    5325,
+    2080
+   ],
+   "hi": [
+    13785,
+    5335,
+    2125
+   ],
+   "back": [
+    1,
+    5325
+   ],
+   "floor_z": null,
+   "room": "LAV2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_HALL2",
+   "lo": [
+    13075,
+    5210,
+    0
+   ],
+   "hi": [
+    13120,
+    5220,
+    2125
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_HALL2",
+   "lo": [
+    13120,
+    5205,
+    0
+   ],
+   "hi": [
+    13150,
+    5220,
+    2080
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_HALL2",
+   "lo": [
+    13785,
+    5210,
+    0
+   ],
+   "hi": [
+    13830,
+    5220,
+    2125
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_HALL2",
+   "lo": [
+    13755,
+    5205,
+    0
+   ],
+   "hi": [
+    13785,
+    5220,
+    2080
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_HALL2",
+   "lo": [
+    13150,
+    5205,
+    2050
+   ],
+   "hi": [
+    13755,
+    5220,
+    2080
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DLAV2_HALL2",
+   "lo": [
+    13120,
+    5210,
+    2080
+   ],
+   "hi": [
+    13785,
+    5220,
+    2125
+   ],
+   "back": [
+    1,
+    5220
+   ],
+   "floor_z": null,
+   "room": "HALL2"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_UTL",
+   "lo": [
+    4555,
+    5775,
+    0
+   ],
+   "hi": [
+    4620,
+    5800,
+    2200
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_UTL",
+   "lo": [
+    4620,
+    5770,
+    0
+   ],
+   "hi": [
+    4650,
+    5800,
+    2080
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_UTL",
+   "lo": [
+    5370,
+    5775,
+    0
+   ],
+   "hi": [
+    5435,
+    5800,
+    2200
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_UTL",
+   "lo": [
+    5340,
+    5770,
+    0
+   ],
+   "hi": [
+    5370,
+    5800,
+    2080
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_UTL",
+   "lo": [
+    4650,
+    5770,
+    2050
+   ],
+   "hi": [
+    5340,
+    5800,
+    2080
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": null,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_UTL",
+   "lo": [
+    4620,
+    5775,
+    2080
+   ],
+   "hi": [
+    5370,
+    5800,
+    2200
+   ],
+   "back": [
+    1,
+    5800
+   ],
+   "floor_z": null,
+   "room": "UTL"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_HALL1",
+   "lo": [
+    4555,
+    5905,
+    0
+   ],
+   "hi": [
+    4620,
+    5930,
+    2200
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_HALL1",
+   "lo": [
+    4620,
+    5905,
+    0
+   ],
+   "hi": [
+    4650,
+    5935,
+    2080
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_HALL1",
+   "lo": [
+    5370,
+    5905,
+    0
+   ],
+   "hi": [
+    5435,
+    5930,
+    2200
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_HALL1",
+   "lo": [
+    5340,
+    5905,
+    0
+   ],
+   "hi": [
+    5370,
+    5935,
+    2080
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_HALL1",
+   "lo": [
+    4650,
+    5905,
+    2050
+   ],
+   "hi": [
+    5340,
+    5935,
+    2080
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "casing",
+   "name": "deco_case_DUH_HALL1",
+   "lo": [
+    4620,
+    5905,
+    2080
+   ],
+   "hi": [
+    5370,
+    5930,
+    2200
+   ],
+   "back": [
+    1,
+    5905
+   ],
+   "floor_z": null,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    4045.0,
+    260.0,
+    0
+   ],
+   "hi": [
+    4055.0,
+    3070,
+    60
+   ],
+   "back": [
+    0,
+    4045.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    6540.0,
+    260.0,
+    0
+   ],
+   "hi": [
+    6550.0,
+    924,
+    60
+   ],
+   "back": [
+    0,
+    6550.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    6540.0,
+    3081,
+    0
+   ],
+   "hi": [
+    6550.0,
+    3975.0,
+    60
+   ],
+   "back": [
+    0,
+    6550.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    9180.0,
+    400.0,
+    0
+   ],
+   "hi": [
+    9190.0,
+    935.0,
+    60
+   ],
+   "back": [
+    0,
+    9180.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    11570.0,
+    400.0,
+    0
+   ],
+   "hi": [
+    11580.0,
+    3875.0,
+    60
+   ],
+   "back": [
+    0,
+    11580.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    11665.0,
+    400.0,
+    0
+   ],
+   "hi": [
+    11675.0,
+    3875.0,
+    60
+   ],
+   "back": [
+    0,
+    11665.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    14480.0,
+    400.0,
+    0
+   ],
+   "hi": [
+    14490.0,
+    3260.0,
+    60
+   ],
+   "back": [
+    0,
+    14490.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    15310.0,
+    400.0,
+    0
+   ],
+   "hi": [
+    15320.0,
+    1020.0,
+    60
+   ],
+   "back": [
+    0,
+    15310.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    18190.0,
+    400.0,
+    0
+   ],
+   "hi": [
+    18200.0,
+    5230.0,
+    60
+   ],
+   "back": [
+    0,
+    18200.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    8965.0,
+    935.0,
+    0
+   ],
+   "hi": [
+    8975.0,
+    964,
+    60
+   ],
+   "back": [
+    0,
+    8965.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    8965.0,
+    3066,
+    0
+   ],
+   "hi": [
+    8975.0,
+    3885.0,
+    60
+   ],
+   "back": [
+    0,
+    8965.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    14575.0,
+    1020.0,
+    0
+   ],
+   "hi": [
+    14585.0,
+    4265,
+    60
+   ],
+   "back": [
+    0,
+    14575.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    2700.0,
+    0
+   ],
+   "hi": [
+    260.0,
+    2755.0,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    3510.0,
+    0
+   ],
+   "hi": [
+    260.0,
+    3790.0,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    4635.0,
+    0
+   ],
+   "hi": [
+    260.0,
+    4865.0,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    5765.0,
+    0
+   ],
+   "hi": [
+    260.0,
+    6575.0,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    10935.0,
+    0
+   ],
+   "hi": [
+    260.0,
+    11915.0,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    3840.0,
+    2700.0,
+    0
+   ],
+   "hi": [
+    3850.0,
+    3070,
+    60
+   ],
+   "back": [
+    0,
+    3850.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    3840.0,
+    4040,
+    0
+   ],
+   "hi": [
+    3850.0,
+    5895,
+    60
+   ],
+   "back": [
+    0,
+    3850.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    3840.0,
+    7170,
+    0
+   ],
+   "hi": [
+    3850.0,
+    11915.0,
+    60
+   ],
+   "back": [
+    0,
+    3850.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    7155.0,
+    2700.0,
+    0
+   ],
+   "hi": [
+    7165.0,
+    2779,
+    60
+   ],
+   "back": [
+    0,
+    7155.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    7155.0,
+    3986,
+    0
+   ],
+   "hi": [
+    7165.0,
+    5575.0,
+    60
+   ],
+   "back": [
+    0,
+    7155.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8180.0,
+    2700.0,
+    0
+   ],
+   "hi": [
+    8190.0,
+    3350.0,
+    60
+   ],
+   "back": [
+    0,
+    8190.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8180.0,
+    4885.0,
+    0
+   ],
+   "hi": [
+    8190.0,
+    5575.0,
+    60
+   ],
+   "back": [
+    0,
+    8190.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    12755.0,
+    3260.0,
+    0
+   ],
+   "hi": [
+    12765.0,
+    3875.0,
+    60
+   ],
+   "back": [
+    0,
+    12765.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8825.0,
+    3350.0,
+    0
+   ],
+   "hi": [
+    8835.0,
+    4885.0,
+    60
+   ],
+   "back": [
+    0,
+    8835.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    8965.0,
+    4015.0,
+    0
+   ],
+   "hi": [
+    8975.0,
+    5870.0,
+    60
+   ],
+   "back": [
+    0,
+    8965.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    14435.0,
+    4025.0,
+    0
+   ],
+   "hi": [
+    14445.0,
+    4265,
+    60
+   ],
+   "back": [
+    0,
+    14445.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_UTL",
+   "lo": [
+    3960.0,
+    4100.0,
+    0
+   ],
+   "hi": [
+    3970.0,
+    5790.0,
+    60
+   ],
+   "back": [
+    0,
+    3960.0
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_UTL",
+   "lo": [
+    5745.0,
+    4100.0,
+    0
+   ],
+   "hi": [
+    5755.0,
+    5790.0,
+    60
+   ],
+   "back": [
+    0,
+    5755.0
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV1",
+   "lo": [
+    5860.0,
+    4125.0,
+    0
+   ],
+   "hi": [
+    5870.0,
+    5790.0,
+    60
+   ],
+   "back": [
+    0,
+    5860.0
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV1",
+   "lo": [
+    7060.0,
+    4125.0,
+    0
+   ],
+   "hi": [
+    7070.0,
+    5790.0,
+    60
+   ],
+   "back": [
+    0,
+    7070.0
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    830.0,
+    4865.0,
+    0
+   ],
+   "hi": [
+    840.0,
+    5765.0,
+    60
+   ],
+   "back": [
+    0,
+    830.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    10080.0,
+    5210.0,
+    0
+   ],
+   "hi": [
+    10090.0,
+    5339,
+    60
+   ],
+   "back": [
+    0,
+    10090.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    10080.0,
+    7051,
+    0
+   ],
+   "hi": [
+    10090.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    10090.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_WIC",
+   "lo": [
+    16510.0,
+    5370,
+    0
+   ],
+   "hi": [
+    16520.0,
+    7600.0,
+    60
+   ],
+   "back": [
+    0,
+    16520.0
+   ],
+   "floor_z": 0,
+   "room": "WIC"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_STO",
+   "lo": [
+    10690.0,
+    5335.0,
+    0
+   ],
+   "hi": [
+    10700.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    10690.0
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_STO",
+   "lo": [
+    12840.0,
+    5335.0,
+    0
+   ],
+   "hi": [
+    12850.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    12850.0
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV2",
+   "lo": [
+    12935.0,
+    5335.0,
+    0
+   ],
+   "hi": [
+    12945.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    12935.0
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV2",
+   "lo": [
+    14135.0,
+    5335.0,
+    0
+   ],
+   "hi": [
+    14145.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    14145.0
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_WIC",
+   "lo": [
+    15335.0,
+    5380.0,
+    0
+   ],
+   "hi": [
+    15345.0,
+    7600.0,
+    60
+   ],
+   "back": [
+    0,
+    15335.0
+   ],
+   "floor_z": 0,
+   "room": "WIC"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    7195.0,
+    5680.0,
+    0
+   ],
+   "hi": [
+    7205.0,
+    5920,
+    60
+   ],
+   "back": [
+    0,
+    7195.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    7195.0,
+    7060,
+    0
+   ],
+   "hi": [
+    7205.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    7195.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    8180.0,
+    5680.0,
+    0
+   ],
+   "hi": [
+    8190.0,
+    5870.0,
+    60
+   ],
+   "back": [
+    0,
+    8190.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    3960.0,
+    7170,
+    0
+   ],
+   "hi": [
+    3970.0,
+    8170,
+    60
+   ],
+   "back": [
+    0,
+    3960.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    7100.0,
+    5915.0,
+    0
+   ],
+   "hi": [
+    7110.0,
+    5920,
+    60
+   ],
+   "back": [
+    0,
+    7110.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    7100.0,
+    7060,
+    0
+   ],
+   "hi": [
+    7110.0,
+    7085.0,
+    60
+   ],
+   "back": [
+    0,
+    7110.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    2755,
+    0
+   ],
+   "hi": [
+    260.0,
+    3510,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    3790,
+    0
+   ],
+   "hi": [
+    260.0,
+    4635,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250.0,
+    6575,
+    0
+   ],
+   "hi": [
+    260.0,
+    10935,
+    60
+   ],
+   "back": [
+    0,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    4045,
+    250.0,
+    0
+   ],
+   "hi": [
+    4865.0,
+    260.0,
+    60
+   ],
+   "back": [
+    1,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    6160.0,
+    250.0,
+    0
+   ],
+   "hi": [
+    6550,
+    260.0,
+    60
+   ],
+   "back": [
+    1,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    9180,
+    390.0,
+    0
+   ],
+   "hi": [
+    9270.0,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    10650.0,
+    390.0,
+    0
+   ],
+   "hi": [
+    11580,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    11665,
+    390.0,
+    0
+   ],
+   "hi": [
+    12030.0,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    13495.0,
+    390.0,
+    0
+   ],
+   "hi": [
+    14490,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    15310,
+    390.0,
+    0
+   ],
+   "hi": [
+    15525.0,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    17250.0,
+    390.0,
+    0
+   ],
+   "hi": [
+    18200,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    14575,
+    1010.0,
+    0
+   ],
+   "hi": [
+    15310.0,
+    1020.0,
+    60
+   ],
+   "back": [
+    1,
+    1010.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    8965,
+    925.0,
+    0
+   ],
+   "hi": [
+    9180.0,
+    935.0,
+    60
+   ],
+   "back": [
+    1,
+    925.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250,
+    2690.0,
+    0
+   ],
+   "hi": [
+    855.0,
+    2700.0,
+    60
+   ],
+   "back": [
+    1,
+    2690.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    3140.0,
+    2690.0,
+    0
+   ],
+   "hi": [
+    3850,
+    2700.0,
+    60
+   ],
+   "back": [
+    1,
+    2690.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    7155,
+    2690.0,
+    0
+   ],
+   "hi": [
+    7340,
+    2700.0,
+    60
+   ],
+   "back": [
+    1,
+    2690.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8180,
+    2690.0,
+    0
+   ],
+   "hi": [
+    8190,
+    2700.0,
+    60
+   ],
+   "back": [
+    1,
+    2690.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8190.0,
+    3340.0,
+    0
+   ],
+   "hi": [
+    8835,
+    3350.0,
+    60
+   ],
+   "back": [
+    1,
+    3340.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    12765.0,
+    3260.0,
+    0
+   ],
+   "hi": [
+    12824,
+    3270.0,
+    60
+   ],
+   "back": [
+    1,
+    3270.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    14446,
+    3260.0,
+    0
+   ],
+   "hi": [
+    14490,
+    3270.0,
+    60
+   ],
+   "back": [
+    1,
+    3270.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    9930,
+    3875.0,
+    0
+   ],
+   "hi": [
+    11580,
+    3885.0,
+    60
+   ],
+   "back": [
+    1,
+    3885.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    9930,
+    4015.0,
+    0
+   ],
+   "hi": [
+    11695,
+    4025.0,
+    60
+   ],
+   "back": [
+    1,
+    4015.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    12675,
+    4015.0,
+    0
+   ],
+   "hi": [
+    14445,
+    4025.0,
+    60
+   ],
+   "back": [
+    1,
+    4015.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    11665,
+    3875.0,
+    0
+   ],
+   "hi": [
+    11695,
+    3885.0,
+    60
+   ],
+   "back": [
+    1,
+    3885.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    12675,
+    3875.0,
+    0
+   ],
+   "hi": [
+    12765,
+    3885.0,
+    60
+   ],
+   "back": [
+    1,
+    3885.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    4045,
+    3975.0,
+    0
+   ],
+   "hi": [
+    4515,
+    3985.0,
+    60
+   ],
+   "back": [
+    1,
+    3985.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    5480,
+    3975.0,
+    0
+   ],
+   "hi": [
+    6550,
+    3985.0,
+    60
+   ],
+   "back": [
+    1,
+    3985.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_UTL",
+   "lo": [
+    3960,
+    4090.0,
+    0
+   ],
+   "hi": [
+    4515,
+    4100.0,
+    60
+   ],
+   "back": [
+    1,
+    4090.0
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_UTL",
+   "lo": [
+    5480,
+    4090.0,
+    0
+   ],
+   "hi": [
+    5755,
+    4100.0,
+    60
+   ],
+   "back": [
+    1,
+    4090.0
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV1",
+   "lo": [
+    5860,
+    4115.0,
+    0
+   ],
+   "hi": [
+    7070,
+    4125.0,
+    60
+   ],
+   "back": [
+    1,
+    4115.0
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250,
+    4865.0,
+    0
+   ],
+   "hi": [
+    830.0,
+    4875.0,
+    60
+   ],
+   "back": [
+    1,
+    4875.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250,
+    5755.0,
+    0
+   ],
+   "hi": [
+    830.0,
+    5765.0,
+    60
+   ],
+   "back": [
+    1,
+    5755.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8190.0,
+    4885.0,
+    0
+   ],
+   "hi": [
+    8835,
+    4895.0,
+    60
+   ],
+   "back": [
+    1,
+    4895.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    10090.0,
+    5210.0,
+    0
+   ],
+   "hi": [
+    10160.0,
+    5220.0,
+    60
+   ],
+   "back": [
+    1,
+    5220.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    10520.0,
+    5210.0,
+    0
+   ],
+   "hi": [
+    11350,
+    5220.0,
+    60
+   ],
+   "back": [
+    1,
+    5220.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    12190,
+    5210.0,
+    0
+   ],
+   "hi": [
+    13075,
+    5220.0,
+    60
+   ],
+   "back": [
+    1,
+    5220.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    13830,
+    5210.0,
+    0
+   ],
+   "hi": [
+    14445,
+    5220.0,
+    60
+   ],
+   "back": [
+    1,
+    5220.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_STO",
+   "lo": [
+    10690,
+    5325.0,
+    0
+   ],
+   "hi": [
+    11350,
+    5335.0,
+    60
+   ],
+   "back": [
+    1,
+    5325.0
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_STO",
+   "lo": [
+    12190,
+    5325.0,
+    0
+   ],
+   "hi": [
+    12850,
+    5335.0,
+    60
+   ],
+   "back": [
+    1,
+    5325.0
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV2",
+   "lo": [
+    12935,
+    5325.0,
+    0
+   ],
+   "hi": [
+    13075,
+    5335.0,
+    60
+   ],
+   "back": [
+    1,
+    5325.0
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV2",
+   "lo": [
+    13830,
+    5325.0,
+    0
+   ],
+   "hi": [
+    14145,
+    5335.0,
+    60
+   ],
+   "back": [
+    1,
+    5325.0
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    14575,
+    5230.0,
+    0
+   ],
+   "hi": [
+    15750,
+    5240.0,
+    60
+   ],
+   "back": [
+    1,
+    5240.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    16595,
+    5230.0,
+    0
+   ],
+   "hi": [
+    18200,
+    5240.0,
+    60
+   ],
+   "back": [
+    1,
+    5240.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_WIC",
+   "lo": [
+    15335,
+    5370.0,
+    0
+   ],
+   "hi": [
+    15750,
+    5380.0,
+    60
+   ],
+   "back": [
+    1,
+    5370.0
+   ],
+   "floor_z": 0,
+   "room": "WIC"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    7155,
+    5575.0,
+    0
+   ],
+   "hi": [
+    7250,
+    5585.0,
+    60
+   ],
+   "back": [
+    1,
+    5585.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_PWD",
+   "lo": [
+    8135,
+    5575.0,
+    0
+   ],
+   "hi": [
+    8190,
+    5585.0,
+    60
+   ],
+   "back": [
+    1,
+    5585.0
+   ],
+   "floor_z": 0,
+   "room": "PWD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    7195,
+    5670.0,
+    0
+   ],
+   "hi": [
+    7250,
+    5680.0,
+    60
+   ],
+   "back": [
+    1,
+    5670.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    8135,
+    5670.0,
+    0
+   ],
+   "hi": [
+    8190,
+    5680.0,
+    60
+   ],
+   "back": [
+    1,
+    5670.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    8190.0,
+    5860.0,
+    0
+   ],
+   "hi": [
+    8965.0,
+    5870.0,
+    60
+   ],
+   "back": [
+    1,
+    5860.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_UTL",
+   "lo": [
+    3960,
+    5790.0,
+    0
+   ],
+   "hi": [
+    4555,
+    5800.0,
+    60
+   ],
+   "back": [
+    1,
+    5800.0
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_UTL",
+   "lo": [
+    5435,
+    5790.0,
+    0
+   ],
+   "hi": [
+    5755,
+    5800.0,
+    60
+   ],
+   "back": [
+    1,
+    5800.0
+   ],
+   "floor_z": 0,
+   "room": "UTL"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    3960,
+    5905.0,
+    0
+   ],
+   "hi": [
+    4555,
+    5915.0,
+    60
+   ],
+   "back": [
+    1,
+    5905.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    5435,
+    5905.0,
+    0
+   ],
+   "hi": [
+    5870,
+    5915.0,
+    60
+   ],
+   "back": [
+    1,
+    5905.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    6755,
+    5905.0,
+    0
+   ],
+   "hi": [
+    7110,
+    5915.0,
+    60
+   ],
+   "back": [
+    1,
+    5905.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV1",
+   "lo": [
+    5860,
+    5790.0,
+    0
+   ],
+   "hi": [
+    5870,
+    5800.0,
+    60
+   ],
+   "back": [
+    1,
+    5800.0
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV1",
+   "lo": [
+    6755,
+    5790.0,
+    0
+   ],
+   "hi": [
+    7070,
+    5800.0,
+    60
+   ],
+   "back": [
+    1,
+    5800.0
+   ],
+   "floor_z": 0,
+   "room": "LAV1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL1",
+   "lo": [
+    6076,
+    7085.0,
+    0
+   ],
+   "hi": [
+    7110,
+    7095.0,
+    60
+   ],
+   "back": [
+    1,
+    7095.0
+   ],
+   "floor_z": 0,
+   "room": "HALL1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_HALL2",
+   "lo": [
+    7195,
+    7085.0,
+    0
+   ],
+   "hi": [
+    10090,
+    7095.0,
+    60
+   ],
+   "back": [
+    1,
+    7095.0
+   ],
+   "floor_z": 0,
+   "room": "HALL2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_STO",
+   "lo": [
+    10690,
+    7085.0,
+    0
+   ],
+   "hi": [
+    12850,
+    7095.0,
+    60
+   ],
+   "back": [
+    1,
+    7095.0
+   ],
+   "floor_z": 0,
+   "room": "STO"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LAV2",
+   "lo": [
+    12935,
+    7085.0,
+    0
+   ],
+   "hi": [
+    14145,
+    7095.0,
+    60
+   ],
+   "back": [
+    1,
+    7095.0
+   ],
+   "floor_z": 0,
+   "room": "LAV2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_WIC",
+   "lo": [
+    15335,
+    7600.0,
+    0
+   ],
+   "hi": [
+    16520,
+    7610.0,
+    60
+   ],
+   "back": [
+    1,
+    7610.0
+   ],
+   "floor_z": 0,
+   "room": "WIC"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_LD",
+   "lo": [
+    250,
+    11915.0,
+    0
+   ],
+   "hi": [
+    3850,
+    11925.0,
+    60
+   ],
+   "back": [
+    1,
+    11925.0
+   ],
+   "floor_z": 0,
+   "room": "LD"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_KIT",
+   "lo": [
+    4865,
+    250.0,
+    0
+   ],
+   "hi": [
+    6160,
+    260.0,
+    60
+   ],
+   "back": [
+    1,
+    250.0
+   ],
+   "floor_z": 0,
+   "room": "KIT"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR1",
+   "lo": [
+    9270,
+    390.0,
+    0
+   ],
+   "hi": [
+    10650,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "BR1"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_BR2",
+   "lo": [
+    12030,
+    390.0,
+    0
+   ],
+   "hi": [
+    13495,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "BR2"
+  },
+  {
+   "kind": "baseboard",
+   "name": "trim_MBR",
+   "lo": [
+    15525,
+    390.0,
+    0
+   ],
+   "hi": [
+    17250,
+    400.0,
+    60
+   ],
+   "back": [
+    1,
+    390.0
+   ],
+   "floor_z": 0,
+   "room": "MBR"
+  },
+  {
+   "kind": "kamachi",
+   "name": "deco_kamachi_GEN",
+   "lo": [
+    3960,
+    8110,
+    -30
+   ],
+   "hi": [
+    6075,
+    8171.0,
+    1.5
+   ],
+   "back": null,
+   "floor_z": -30,
+   "room": "GEN"
+  },
+  {
+   "kind": "sill",
+   "name": "deco_sill_DLAV1",
+   "lo": [
+    5945,
+    5800,
+    0
+   ],
+   "hi": [
+    6680,
+    5905,
+    4
+   ],
+   "back": null,
+   "floor_z": 0,
+   "room": null
+  },
+  {
+   "kind": "sill",
+   "name": "deco_sill_DUB",
+   "lo": [
+    7415,
+    2605,
+    0
+   ],
+   "hi": [
+    8105,
+    2690,
+    4
+   ],
+   "back": null,
+   "floor_z": 0,
+   "room": null
+  },
+  {
+   "kind": "sill",
+   "name": "deco_sill_DBR1",
+   "lo": [
+    9025,
+    3885,
+    0
+   ],
+   "hi": [
+    9855,
+    4015,
+    4
+   ],
+   "back": null,
+   "floor_z": 0,
+   "room": null
+  },
+  {
+   "kind": "sill",
+   "name": "deco_sill_DBR2",
+   "lo": [
+    11770,
+    3885,
+    0
+   ],
+   "hi": [
+    12600,
+    4015,
+    4
+   ],
+   "back": null,
+   "floor_z": 0,
+   "room": null
+  },
+  {
+   "kind": "sill",
+   "name": "deco_sill_DMBR",
+   "lo": [
+    14445,
+    4340,
+    0
+   ],
+   "hi": [
+    14575,
+    5170,
+    4
+   ],
+   "back": null,
+   "floor_z": 0,
+   "room": null
+  },
+  {
+   "kind": "sill",
+   "name": "deco_sill_DSTO",
+   "lo": [
+    11425,
+    5220,
+    0
+   ],
+   "hi": [
+    12115,
+    5325,
+    4
+   ],
+   "back": null,
+   "floor_z": 0,
+   "room": null
+  }
+ ],
+ "outside_cover": [
+  {
+   "window": "W-LDA",
+   "rays": 71633,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 39012,
+   "z_hit": [
+    -9188,
+    31767
+   ],
+   "blocked": 10015,
+   "covered": true
+  },
+  {
+   "window": "W-LDC",
+   "rays": 87864,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 40914,
+   "z_hit": [
+    -9188,
+    31767
+   ],
+   "blocked": 16464,
+   "covered": true
+  },
+  {
+   "window": "W-LDS",
+   "rays": 118593,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 41576,
+   "z_hit": [
+    -9930,
+    31767
+   ],
+   "blocked": 43407,
+   "covered": true
+  },
+  {
+   "window": "W-LDB",
+   "rays": 64811,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 47743,
+   "z_hit": [
+    -29800,
+    28172
+   ],
+   "blocked": 97189,
+   "covered": true
+  },
+  {
+   "window": "W-KIT",
+   "rays": 162000,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 40178,
+   "z_hit": [
+    -21642,
+    21511
+   ],
+   "covered": true
+  },
+  {
+   "window": "W-BR1",
+   "rays": 162000,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 42256,
+   "z_hit": [
+    -26288,
+    30566
+   ],
+   "covered": true
+  },
+  {
+   "window": "W-BR2",
+   "rays": 162000,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 43926,
+   "z_hit": [
+    -26288,
+    30566
+   ],
+   "covered": true
+  },
+  {
+   "window": "W-MBR",
+   "rays": 162000,
+   "miss_z": 0,
+   "beyond_far": 0,
+   "max_dist": 46536,
+   "z_hit": [
+    -26288,
+    30566
+   ],
+   "covered": true
+  }
+ ],
+ "item_moves": [
+  {
+   "id": "ld_sw_kit",
+   "type": "switch_2gang",
+   "room": "LD",
+   "axis": "y",
+   "from_mm": 3018,
+   "to_mm": 2965.0,
+   "moved_mm": -53.0
+  },
+  {
+   "id": "v07_rc3",
+   "type": "remote",
+   "room": "LD",
+   "axis": "y",
+   "from_mm": 7479,
+   "to_mm": 7504.0,
+   "moved_mm": 25.0
+  },
+  {
+   "id": "mbr_sw_wic",
+   "type": "switch_1gang",
+   "room": "MBR",
+   "axis": "x",
+   "from_mm": 15757,
+   "to_mm": 15658.0,
+   "moved_mm": -99.0
+  }
+ ],
+ "niche_items": [
+  "v20_rc"
+ ],
+ "zfight_pushed": [
+  "deco_balcony_rail",
+  "deco_br1_win_sash",
+  "deco_br2_win_sash",
+  "deco_case_DLDK_KIT",
+  "deco_crown_GEN_3a",
+  "deco_crown_LD_0a",
+  "deco_crown_LD_0b",
+  "deco_crown_LD_1a",
+  "deco_crown_LD_1b",
+  "deco_crown_MBR_2a",
+  "deco_crown_MBR_2b",
+  "deco_gen_skirting_s1",
+  "deco_gen_skirting_s2",
+  "deco_item_v01_vent",
+  "deco_kit_win_sash",
+  "deco_ld_win_a_casing",
+  "deco_ld_win_a_sash",
+  "deco_ld_win_b_sash",
+  "deco_ld_win_c_casing",
+  "deco_ld_win_c_sash",
+  "deco_ld_win_s_sash",
+  "deco_mbr_win_sash",
+  "deco_ub_taps",
+  "deco_ub_win_sash",
+  "furn_clo_br1_body",
+  "furn_lav1_top",
+  "trim_HALL2",
+  "trim_KIT",
+  "trim_LAV1",
+  "trim_LAV2",
+  "trim_LD",
+  "trim_UTL",
+  "win_W-UB_frame_mid"
+ ],
+ "zfight_deleted": {
+  "deco_br1_win_sash": 24,
+  "deco_br2_win_sash": 24,
+  "deco_crown_GEN_3a": 8,
+  "deco_crown_LD_0a": 8,
+  "deco_crown_LD_0b": 8,
+  "deco_crown_LD_1a": 8,
+  "deco_crown_LD_1b": 8,
+  "deco_crown_MBR_2a": 8,
+  "deco_crown_MBR_2b": 8,
+  "deco_kit_win_sash": 24,
+  "deco_ld_win_a_sash": 16,
+  "deco_ld_win_b_sash": 24,
+  "deco_ld_win_c_sash": 16,
+  "deco_ld_win_s_sash": 32,
+  "deco_mbr_win_sash": 24,
+  "deco_ub_win_sash": 24
+ },
+ "sun": {
+  "dir_three": [
+   -0.72692,
+   0.52992,
+   0.43678
+  ],
+  "srgb": [
+   255,
+   250,
+   242
+  ],
+  "color_linear": [
+   1.0,
+   0.95597,
+   0.88792
+  ],
+  "strength": 25.5,
+  "angle_deg": 0.5,
+  "azimuth_deg": 172,
+  "altitude_deg": 32,
+  "_説明": "dir_three = 部屋から太陽への向き(three.js の座標 X=図面 x(右)・Y=上・Z=図面 y(下向き))。strength は Blender の SUN の強さ(W/㎡)。焼きの日だまりはこの太陽"
+ },
+ "sky": {
+  "exr": "../work/hdri/homecoming_center_rooftop/sky_nosun_2k.exr",
+  "strength": 15.335,
+  "rot_z_deg": 112.88,
+  "saturation": 0.4,
+  "src": "https://polyhaven.com/a/homecoming_center_rooftop (Dario Barresi, 2k .hdr)",
+  "license": "CC0",
+  "portals": 8
+ },
+ "room_fill": [
+  {
+   "storage": "clo_br1",
+   "room": "BR1",
+   "center_mm": [
+    9135,
+    2015,
+    1325
+   ],
+   "size_mm": [
+    1500,
+    1850
+   ],
+   "energy_w": 10.24,
+   "factor": 0.358,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  },
+  {
+   "storage": "shoe_gen",
+   "room": "GEN",
+   "center_mm": [
+    5320,
+    8905,
+    642
+   ],
+   "size_mm": [
+    1300,
+    485
+   ],
+   "energy_w": 3.62,
+   "factor": 0.371,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  },
+  {
+   "storage": "coat_gen",
+   "room": "HALL1",
+   "center_mm": [
+    5280,
+    7525,
+    1250
+   ],
+   "size_mm": [
+    400,
+    1700
+   ],
+   "energy_w": 5.83,
+   "factor": 0.491,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  },
+  {
+   "storage": "clo_br2",
+   "room": "BR2",
+   "center_mm": [
+    13635,
+    3100,
+    1325
+   ],
+   "size_mm": [
+    1020,
+    1850
+   ],
+   "energy_w": 8.63,
+   "factor": 0.391,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  },
+  {
+   "storage": "hall_end",
+   "room": "HALL2",
+   "center_mm": [
+    9920,
+    6195,
+    1250
+   ],
+   "size_mm": [
+    1110,
+    1700
+   ],
+   "energy_w": 6.29,
+   "factor": 0.275,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  },
+  {
+   "panel": "hall2_east",
+   "room": "HALL2",
+   "rect_mm": [
+    12400,
+    4317.5,
+    14145,
+    4917.5
+   ],
+   "z_mm": 1700,
+   "facing": "up",
+   "energy_w": 1.56,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  },
+  {
+   "panel": "hall2_mid",
+   "room": "HALL2",
+   "rect_mm": [
+    9265,
+    4317.5,
+    11800,
+    4917.5
+   ],
+   "z_mm": 1700,
+   "facing": "up",
+   "energy_w": 1.3,
+   "color": [
+    1.0,
+    0.95,
+    0.986
+   ]
+  }
+ ],
+ "light_moves": [
+  [
+   "light_down_UTL_1",
+   "utl_dl",
+   182
+  ],
+  [
+   "light_down_HALL1_3",
+   "v01_dl1",
+   183
+  ],
+  [
+   "light_down_MBR_2",
+   "mbr_dl1",
+   194
+  ],
+  [
+   "light_down_HALL1_1",
+   "v04_dl1",
+   245
+  ],
+  [
+   "light_down_WIC_2",
+   "v27_dl",
+   271
+  ],
+  [
+   "light_down_GEN_2",
+   "v01_dl4",
+   391
+  ],
+  [
+   "light_ceil_MBR_1",
+   "mbr_cl",
+   432
+  ],
+  [
+   "light_ceil_LD_1",
+   "v06_cl1",
+   437
+  ],
+  [
+   "light_panel_KIT_1",
+   "v13_cl",
+   655
+  ],
+  [
+   "light_down_HALL2_5",
+   "v01_dl5",
+   667
+  ],
+  [
+   "light_down_GEN_1",
+   "v01_dl2",
+   812
+  ],
+  [
+   "light_down_STO_2",
+   "v28_dl",
+   829
+  ],
+  [
+   "light_down_MBR_5",
+   "mbr_dl3",
+   873
+  ],
+  [
+   "light_ceil_LD_2",
+   "v08_cl",
+   878
+  ],
+  [
+   "light_ceil_BR2_1",
+   "light_overrides",
+   0
+  ],
+  [
+   "light_down_HALL2_5",
+   "wall_clearance",
+   143
+  ],
+  [
+   "light_down_STO_2",
+   "wall_clearance",
+   34
+  ]
+ ],
+ "counts": {
+  "fixtures_v3": 114,
+  "lights_merged": 17,
+  "cabinets": 10,
+  "equip": 19,
+  "outside": 4,
+  "wall_items": 66,
+  "mirror_frames": 0,
+  "coffer_boxes": 16,
+  "crowns": 7,
+  "toilets": 0,
+  "casing_boxes": 160,
+  "baseboards": 113,
+  "kamachi": 1,
+  "sills": 6,
+  "doors": 12,
+  "storage_objects": 48,
+  "objects": 507,
+  "polygons": 127898
+ }
+}

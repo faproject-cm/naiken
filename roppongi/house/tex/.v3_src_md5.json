@@ -1,0 +1,290 @@
+{
+"tex/v3_ub_wall_albedo.jpg": [
+"8ddafbbcb617770af3052f60b3e02af7",
+"1024"
+],
+"tex/v3_ub_wall_normal.jpg": [
+"d8fe5767425b894f769d574a3d43e017",
+"1024"
+],
+"tex/v3_ub_wall_rough.jpg": [
+"8e9dd68952e8710bb6ff067f579bc91c",
+"1024"
+],
+"tex/v3_ub_band_albedo.jpg": [
+"9dc6fdebdccad3198a21dcf0f324b1f3",
+"1024"
+],
+"tex/v3_ub_band_normal.jpg": [
+"d8fe5767425b894f769d574a3d43e017",
+"1024"
+],
+"tex/v3_ub_band_rough.jpg": [
+"8e9dd68952e8710bb6ff067f579bc91c",
+"1024"
+],
+"tex/v3_ub_floor_albedo.jpg": [
+"5ffe8c853d851e229924a2806141eeae",
+"1024"
+],
+"tex/v3_ub_floor_normal.jpg": [
+"736c76a5ef8064667fff6a193cf0ddb4",
+"1024"
+],
+"tex/v3_ub_floor_rough.jpg": [
+"242db764f8c9a95c491343d639788e43",
+"1024"
+],
+"tex/v3_ub_apron_albedo.jpg": [
+"eaeb734adf9b71e0fe3ea3dd982a2859",
+"1024"
+],
+"tex/v3_ub_apron_normal.jpg": [
+"6663c24d74857b3fb2d02b6656c5b501",
+"1024"
+],
+"tex/v3_ub_apron_rough.jpg": [
+"ccac39067614feb446d6dc9d55cb4b8d",
+"1024"
+],
+"tex/v3_ub_counter_albedo.jpg": [
+"7ab75a697140e6d811c4b679b03779ff",
+"1024"
+],
+"tex/v3_ub_counter_normal.jpg": [
+"e049267c0666a43dab78648ead223ae4",
+"1024"
+],
+"tex/v3_ub_counter_rough.jpg": [
+"f97730fba48d0991c0596f39708c32b3",
+"1024"
+],
+"tex/v3_frp_cream_albedo.jpg": [
+"990c310ba40274317fca917b484ed63a",
+"1024"
+],
+"tex/v3_frp_cream_normal.jpg": [
+"8486233cb579f40d455c45a5b8099931",
+"1024"
+],
+"tex/v3_frp_cream_rough.jpg": [
+"cd5efb5ee8833b292fbca21912ab5b6e",
+"1024"
+],
+"tex/v3_granite_blue_albedo.jpg": [
+"0e523fd2b4220936b866c0f2c27b1a6b",
+"1024"
+],
+"tex/v3_granite_blue_normal.jpg": [
+"7a7d83d5562def600600b3bd19430749",
+"1024"
+],
+"tex/v3_granite_blue_rough.jpg": [
+"af90ad4c6670712cc7a7c415b929dc7f",
+"1024"
+],
+"tex/v3_tile_white_albedo.jpg": [
+"fe1a4fe4fba5e39b5c76278ced956b81",
+"2048"
+],
+"tex/v3_tile_white_normal.jpg": [
+"0b74f10afdc4a936b0c1d300615076b1",
+"1024"
+],
+"tex/v3_tile_white_rough.jpg": [
+"f42296df331b387fb3f24adbe5a39950",
+"1024"
+],
+"tex/v3_floor_maple_albedo.jpg": [
+"fff1b9b0085d0f91688a709ac8f4ba7d",
+"2048"
+],
+"tex/v3_floor_maple_normal.jpg": [
+"1cf1299f37a7657727e1636be3393007",
+"1024"
+],
+"tex/v3_floor_maple_rough.jpg": [
+"1bf8ad2cdc39bde1535c295a2976430e",
+"1024"
+],
+"tex/v3_wall_white_albedo.jpg": [
+"b8b6a6ff2a4d9e29b20b6310ef9a1cd6",
+"1024"
+],
+"tex/v3_wall_white_normal.jpg": [
+"4f45c58e2fd38c69d74b94223f03db43",
+"1024"
+],
+"tex/v3_wall_white_rough.jpg": [
+"3d6e76943e62f85a4daf5eb9213c5c34",
+"1024"
+],
+"tex/v3_white_appl_albedo.jpg": [
+"b6c8e21e67dd64c1759e8b7f4c86a967",
+"1024"
+],
+"tex/v3_white_appl_normal.jpg": [
+"b8e24ae0e13e266f11e534d368300246",
+"1024"
+],
+"tex/v3_white_appl_rough.jpg": [
+"1b2b06c1516bc92bc56c5ad183d19f52",
+"1024"
+],
+"tex/v3_ceiling_albedo.jpg": [
+"16d96e67aae1a1d196a746cfc57b4dab",
+"1024"
+],
+"tex/v3_ceiling_normal.jpg": [
+"8338d2503563d5489317dba43f269218",
+"1024"
+],
+"tex/v3_ceiling_rough.jpg": [
+"30b08e81d320cd7592600d9f65cc0e2d",
+"1024"
+],
+"tex/v3_ub_ceil_albedo.jpg": [
+"76e4ca4f8037bca035103cb06e6ae981",
+"1024"
+],
+"tex/v3_ub_ceil_normal.jpg": [
+"b8e24ae0e13e266f11e534d368300246",
+"1024"
+],
+"tex/v3_ub_ceil_rough.jpg": [
+"e0282ed1f796ec6ec666bf2498229ff7",
+"1024"
+],
+"tex/v3_floor_kitchen_albedo.jpg": [
+"6799c6e61b902b05c4c539b064e7781d",
+"2048"
+],
+"tex/v3_floor_kitchen_normal.jpg": [
+"74596d3f7b5f790af88cc9e43a949c04",
+"1024"
+],
+"tex/v3_floor_kitchen_rough.jpg": [
+"cf8638c10154a89be4f6ea7b2ea4bba8",
+"1024"
+],
+"tex/v3_granite_black_albedo.jpg": [
+"2985889d208d6088aeaa91dd39ac3a75",
+"1024"
+],
+"tex/v3_granite_black_normal.jpg": [
+"d8fe5767425b894f769d574a3d43e017",
+"1024"
+],
+"tex/v3_granite_black_rough.jpg": [
+"7f6bb1d5ba0f37fa7a58da6daaed498d",
+"1024"
+],
+"tex/v3_stone_cream_albedo.jpg": [
+"76b360fa0051eaae5d32e8641af28bf3",
+"1024"
+],
+"tex/v3_stone_cream_normal.jpg": [
+"86eca0a33dddf7d611a32dc6ebdd2d8f",
+"1024"
+],
+"tex/v3_stone_cream_rough.jpg": [
+"4784cc9a3ebbf6ec75729d4378b3cc21",
+"1024"
+],
+"tex/v3_tile_entry_albedo.jpg": [
+"7278014405602e6693e5e5cba3e3f177",
+"1024"
+],
+"tex/v3_tile_entry_normal.jpg": [
+"f646b09adc8bb2f1efa98545512caeac",
+"1024"
+],
+"tex/v3_tile_entry_rough.jpg": [
+"aa5a6fecba8ac7d2fee4869d18610acd",
+"1024"
+],
+"tex/v3_tile_balcony_albedo.jpg": [
+"229c286629b2ef3eb626aef7ca40412f",
+"1024"
+],
+"tex/v3_tile_balcony_normal.jpg": [
+"596fc9804d506b3106a8aa8e49335039",
+"1024"
+],
+"tex/v3_tile_balcony_rough.jpg": [
+"242db764f8c9a95c491343d639788e43",
+"1024"
+],
+"tex/v3_carpet_albedo.jpg": [
+"b7d5552fa6af816326e526f3bd88c290",
+"1024"
+],
+"tex/v3_carpet_normal.jpg": [
+"ec76d874d1f7b2f59658df0cd01cf25c",
+"1024"
+],
+"tex/v3_carpet_rough.jpg": [
+"f965d6ae0a25fc0c990d21588f94ab0c",
+"1024"
+],
+"tex/v3_cabinet_light_albedo.jpg": [
+"eaf4449b5aa3e4fb717793fd25b7f25f",
+"1024"
+],
+"tex/v3_cabinet_light_normal.jpg": [
+"536dcb1ad9251a3a43c26b833409b14f",
+"1024"
+],
+"tex/v3_cabinet_light_rough.jpg": [
+"59df1610128ed5301e8ca441844cf0f2",
+"1024"
+],
+"tex/v3_cabinet_maple_albedo.jpg": [
+"8a918ef0b21819c65a7347a19ac81ec3",
+"1024"
+],
+"tex/v3_cabinet_maple_normal.jpg": [
+"9f20ffd80b1203227c42f8058317b7be",
+"1024"
+],
+"tex/v3_cabinet_maple_rough.jpg": [
+"ef2d3ebdcd5801d9de017bc174397f57",
+"1024"
+],
+"tex/v3_cabinet_kitchen_albedo.jpg": [
+"075f14997d6f4fd273518326a2e8eca4",
+"2048"
+],
+"tex/v3_cabinet_kitchen_normal.jpg": [
+"6c5c25fc89217fbd716827b8a1868fd0",
+"1024"
+],
+"tex/v3_cabinet_kitchen_rough.jpg": [
+"c7ef08c9342f3288579da319b9a7b967",
+"1024"
+],
+"tex/v3_frame_wood_albedo.jpg": [
+"7a2f6f5a1725a218d2acafa8f94a6b8c",
+"1024"
+],
+"tex/v3_frame_wood_normal.jpg": [
+"8d8306ef44ce767be78c9994d8151579",
+"1024"
+],
+"tex/v3_frame_wood_rough.jpg": [
+"3d6ee34c017ea04ffb73275bb66fc22c",
+"1024"
+],
+"tex/v3_door_ent_albedo.jpg": [
+"b9cf744d4d61a8db8e4d5811fcdb1f8e",
+"2048"
+],
+"tex/v3_door_ent_normal.jpg": [
+"d8c27a77e57790adf2e64ff5c69f913e",
+"1024"
+],
+"tex/v3_door_ent_rough.jpg": [
+"d2b6172abcd58f89e01e7adb355655fe",
+"1024"
+]
+}

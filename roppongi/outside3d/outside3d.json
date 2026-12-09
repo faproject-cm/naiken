@@ -1,0 +1,214 @@
+{
+ "version": 2,
+ "made": "2026-12-07 WP36 work/outside3d/build36.py",
+ "image": [
+  1536,
+  1024
+ ],
+ "cx": 768.0,
+ "cy": 512.0,
+ "grid": "grid.b64.txt",
+ "box_m": {
+  "x": [
+   -15.0,
+   33.2
+  ],
+  "y": [
+   -30.0,
+   36.0
+  ],
+  "z": [
+   -15.0,
+   27.0
+  ]
+ },
+ "dirs": [
+  {
+   "name": "W",
+   "f": 921.6,
+   "C": [
+    1.8,
+    1.5,
+    6.845
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "right": [
+    0,
+    0,
+    -1
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "H_eye": 9.0,
+   "layers": [
+    {
+     "id": "w_back",
+     "proj": "cyl",
+     "tex": "w_mid.jpg",
+     "alpha": "w_back_a.png",
+     "tex_size": [
+      2171,
+      1024
+     ],
+     "cx": 1286.7963509103793,
+     "cy": 512.0,
+     "order": -3,
+     "rows": 75,
+     "cols": 136,
+     "offset": 0,
+     "zmin": 2.69,
+     "zmax": 48.74,
+     "verts": 2063
+    },
+    {
+     "id": "w_front",
+     "proj": "cyl",
+     "tex": "w_mid.jpg",
+     "alpha": "w_front_a.png",
+     "tex_size": [
+      2171,
+      1024
+     ],
+     "cx": 1286.7963509103793,
+     "cy": 512.0,
+     "order": -2,
+     "rows": 75,
+     "cols": 136,
+     "offset": 21244,
+     "zmin": 2.69,
+     "zmax": 55.0,
+     "verts": 7192
+    },
+    {
+     "id": "w_near",
+     "proj": "plane",
+     "tex": "w_near.jpg",
+     "alpha": "w_near_a.png",
+     "tex_size": [
+      1536,
+      1024
+     ],
+     "cx": 768.0,
+     "cy": 512.0,
+     "order": -1,
+     "rows": 141,
+     "cols": 193,
+     "offset": 42488,
+     "zmin": 11.2,
+     "zmax": 11.2,
+     "verts": 2438
+    }
+   ]
+  },
+  {
+   "name": "N",
+   "f": 1004.3,
+   "C": [
+    9.05,
+    1.5,
+    2.0
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "right": [
+    1,
+    0,
+    0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "H_eye": 8.2,
+   "layers": [
+    {
+     "id": "n_mid",
+     "proj": "cyl",
+     "tex": "n_mid.jpg",
+     "alpha": "n_mid_a.png",
+     "tex_size": [
+      2314,
+      1536
+     ],
+     "cx": 1086.757184022301,
+     "cy": 512.0,
+     "order": -3,
+     "rows": 106,
+     "cols": 145,
+     "offset": 98252,
+     "zmin": 2.67,
+     "zmax": 55.0,
+     "verts": 13294
+    },
+    {
+     "id": "n_tree",
+     "proj": "plane",
+     "tex": "n_tree.jpg",
+     "alpha": "n_tree_a.png",
+     "tex_size": [
+      1536,
+      1024
+     ],
+     "cx": 768.0,
+     "cy": 512.0,
+     "order": -2,
+     "rows": 129,
+     "cols": 193,
+     "offset": 129996,
+     "zmin": 17.02,
+     "zmax": 40.0,
+     "verts": 7168
+    },
+    {
+     "id": "n_near",
+     "proj": "plane",
+     "tex": "n_near.jpg",
+     "alpha": "n_near_a.png",
+     "tex_size": [
+      1536,
+      1024
+     ],
+     "cx": 768.0,
+     "cy": 512.0,
+     "order": -1,
+     "rows": 129,
+     "cols": 193,
+     "offset": 181080,
+     "zmin": 17.6,
+     "zmax": 19.56,
+     "verts": 669
+    }
+   ]
+  }
+ ],
+ "far": {
+  "type": "pano",
+  "tex": "far_pano.jpg",
+  "size": [
+   4096,
+   1024
+  ],
+  "C0": [
+   8.0,
+   1.5,
+   4.0
+  ],
+  "R": 110.0,
+  "f": 921.6,
+  "cy": 512.0,
+  "yaw_max": 175.0,
+  "px_per_deg": 16.084954386379742
+ },
+ "_phone_note_wp47": "スマホ用（tools/make_phone.sh）: .bin（grid など）を b64 の文字に、幅 4096 を超える絵は 4096 に（端末の絵の大きさの上限）"
+}

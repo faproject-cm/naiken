@@ -1,0 +1,401 @@
+{
+ "title": "3D内覧 ハイレーゼ六本木三河台",
+ "glb": "./house/house_f18.glb.b64.txt",
+ "storage_key": "roppongi_v2_map_zoom",
+ "start": {
+  "spot": 401
+ },
+ "doors": {
+  "start": "closed"
+ },
+ "auto_exposure": {
+  "key": 0.45,
+  "min": 0.6,
+  "max": 3.0,
+  "speed": 1.2
+ },
+ "minimap": {
+  "plan": [
+   "./plan/plan_v2.json",
+   "./plan/plan.json"
+  ],
+  "transform": "./plan/transform.json"
+ },
+ "reflect": {
+  "budget_ms": 6,
+  "probes": [
+   {
+    "name": "リビング・ダイニング",
+    "pos_m": [
+     2.05,
+     1.2,
+     8.84
+    ],
+    "box_min_m": [
+     0.25,
+     0,
+     2.69
+    ],
+    "box_max_m": [
+     3.85,
+     2.55,
+     11.925
+    ]
+   },
+   {
+    "name": "キッチン",
+    "pos_m": [
+     5.2975,
+     1.2,
+     2.1175
+    ],
+    "box_min_m": [
+     4.045,
+     0,
+     0.25
+    ],
+    "box_max_m": [
+     6.55,
+     2.4,
+     3.985
+    ]
+   },
+   {
+    "name": "収納廊下",
+    "pos_m": [
+     4.8575,
+     1.2,
+     4.945
+    ],
+    "box_min_m": [
+     3.96,
+     0,
+     4.09
+    ],
+    "box_max_m": [
+     5.755,
+     2.3,
+     5.8
+    ]
+   },
+   {
+    "name": "トイレ",
+    "pos_m": [
+     6.465,
+     1.2,
+     4.9575
+    ],
+    "box_min_m": [
+     5.86,
+     0,
+     4.115
+    ],
+    "box_max_m": [
+     7.07,
+     2.3,
+     5.8
+    ]
+   },
+   {
+    "name": "浴室",
+    "pos_m": [
+     7.475,
+     1.2,
+     1.655
+    ],
+    "box_min_m": [
+     6.785,
+     0,
+     0.705
+    ],
+    "box_max_m": [
+     8.165,
+     2.25,
+     2.605
+    ]
+   },
+   {
+    "name": "洗面室",
+    "pos_m": [
+     7.995,
+     1.2,
+     4.1175
+    ],
+    "box_min_m": [
+     7.155,
+     0,
+     2.69
+    ],
+    "box_max_m": [
+     8.835,
+     2.3,
+     5.585
+    ]
+   },
+   {
+    "name": "廊下（玄関側）",
+    "pos_m": [
+     5.535,
+     1.2,
+     6.5
+    ],
+    "box_min_m": [
+     3.96,
+     0,
+     5.905
+    ],
+    "box_max_m": [
+     7.11,
+     2.35,
+     8.17
+    ]
+   },
+   {
+    "name": "玄関",
+    "pos_m": [
+     5.0175,
+     1.17,
+     9.0125
+    ],
+    "box_min_m": [
+     3.96,
+     -0.03,
+     8.17
+    ],
+    "box_max_m": [
+     6.075,
+     2.35,
+     9.855
+    ]
+   },
+   {
+    "name": "廊下（寝室側）",
+    "pos_m": [
+     11.705,
+     1.2,
+     4.6175
+    ],
+    "box_min_m": [
+     7.195,
+     0,
+     4.015
+    ],
+    "box_max_m": [
+     14.445,
+     2.35,
+     7.095
+    ]
+   },
+   {
+    "name": "洋室1",
+    "pos_m": [
+     10.2725,
+     1.2,
+     2.405
+    ],
+    "box_min_m": [
+     8.965,
+     0,
+     0.39
+    ],
+    "box_max_m": [
+     11.58,
+     2.5,
+     3.885
+    ]
+   },
+   {
+    "name": "洋室2",
+    "pos_m": [
+     13.0775,
+     1.2,
+     1.83
+    ],
+    "box_min_m": [
+     11.665,
+     0,
+     0.39
+    ],
+    "box_max_m": [
+     14.49,
+     2.5,
+     3.885
+    ]
+   },
+   {
+    "name": "主寝室",
+    "pos_m": [
+     16.3875,
+     1.2,
+     3.125
+    ],
+    "box_min_m": [
+     14.575,
+     0,
+     0.39
+    ],
+    "box_max_m": [
+     18.2,
+     2.5,
+     5.24
+    ]
+   },
+   {
+    "name": "ウォークインクローゼット",
+    "pos_m": [
+     15.9275,
+     1.2,
+     6.49
+    ],
+    "box_min_m": [
+     15.335,
+     0,
+     5.37
+    ],
+    "box_max_m": [
+     16.52,
+     2.3,
+     7.61
+    ]
+   },
+   {
+    "name": "納戸",
+    "pos_m": [
+     11.77,
+     1.2,
+     6.21
+    ],
+    "box_min_m": [
+     10.69,
+     0,
+     5.325
+    ],
+    "box_max_m": [
+     12.85,
+     2.3,
+     7.095
+    ]
+   },
+   {
+    "name": "トイレ（寝室側）",
+    "pos_m": [
+     13.54,
+     1.2,
+     6.21
+    ],
+    "box_min_m": [
+     12.935,
+     0,
+     5.325
+    ],
+    "box_max_m": [
+     14.145,
+     2.3,
+     7.095
+    ]
+   }
+  ]
+ },
+ "post": {
+  "warm": [
+   1,
+   1,
+   1
+  ],
+  "tone": {
+   "mode": "agx_chroma",
+   "chroma": 0.75,
+   "knee": 0.9,
+   "lo": 0,
+   "hi": 0,
+   "sat_lo": 0.7,
+   "sat_hi": 0.85,
+   "contrast": 1.25,
+   "pivot": 0.3
+  },
+  "grain": 0.006,
+  "dither": true,
+  "bloom": {
+   "scale": 0.5
+  }
+ },
+ "floor_reflect": {
+  "on": true,
+  "scale": 0.5,
+  "lo": 0.6,
+  "hi": 1.2,
+  "blur": 0.12,
+  "warp": 0.06,
+  "stretch": 2,
+  "dist": 1,
+  "out": 2,
+  "fill": 0
+ },
+ "outside3d": {
+  "on": true,
+  "gain": 1.6,
+  "haze_max": 0.15,
+  "haze_m": 80,
+  "dir": "./outside_cg/",
+  "_note_1208": "確認用ページは西の窓を ?outside=photo の組（実写1枚＋電柱・建物の板）で始める。元は ./outside3d/",
+  "_note_1209": "12/09 依頼者「写真の外は汚い・バグる、Blenderで組んで」→ 窓の外は WP49 の CG（./outside_cg/）。スマホ用の絵は outside_cg/phone/ の物を make_phone.sh の後に写す"
+ },
+ "lightmaps": {
+  "dir": "lm/",
+  "format": "ktx2",
+  "pc": "j2k",
+  "mobile": "j2k",
+  "sets": {
+   "pc": {
+    "size": 2048,
+    "pages": {
+     "arch0": 4096
+    }
+   },
+   "m": {
+    "size": 1024,
+    "pages": {
+     "arch0": 2048,
+     "arch1": 2048,
+     "arch2": 2048,
+     "arch3": 2048
+    }
+   },
+   "2k": {
+    "size": 2048
+   },
+   "4k": {
+    "size": 4096
+   },
+   "1k": {
+    "size": 1024
+   },
+   "j2k": {
+    "size": 2048,
+    "format": "jpg"
+   }
+  },
+  "_phone_note": "スマホ共有ページ（Artifact）は .ktx2 を置けないので、PC・スマホとも JPG 2048（j2k）。KTX2 を載せるときは b64 で読む直しが要る（WP35 の報告）"
+ },
+ "mobile": {
+  "detect": {
+   "max_short_px": 900,
+   "max_memory_gb": 4
+  },
+  "pixel_ratio": 2.0,
+  "floor_reflect_scale": 0.25,
+  "bloom": {
+   "scale": 0.25
+  },
+  "tex_dir": "tex_m/",
+  "outside3d_later": true,
+  "first": {
+   "lm_size": 512,
+   "lm_dir": "lm/",
+   "tex_dir": "tex_s/"
+  },
+  "_note_1208": "スマホ: 描く倍率の上限 2.0（遅ければ自動で 0.85 倍ずつ下げる）、繰り返しの絵は tex_m/（縦横半分）",
+  "_note_wp46": "outside3d_later: 窓の外の奥行き（outside3d/ 約 3.4MB）は最初の画面の後で読む（それまでは景色の板）。glb は Draco で縮めた物（tools/make_phone_glb.sh）",
+  "_note_wp47": "first: 最初の画面は小さいライトマップ（lm/<tag>_lm_<頁>_<lm_size>.jpg）と小さい絵（tex_s/）で出し、最初の画面の後で本番（lm の 2048・tex_m）へ近い順に差し替える（WP47）"
+ }
+}

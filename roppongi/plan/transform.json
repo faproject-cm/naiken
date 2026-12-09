@@ -1,0 +1,14 @@
+{
+ "origin_px": [
+  226.03128621089223,
+  83.03128621089223
+ ],
+ "scale_mm_per_px": 8.63,
+ "snap_mm": 5.0,
+ "image": "src/plan.png",
+ "image_size": [
+  2490,
+  1680
+ ],
+ "formula": "mm = (px - origin_px) * scale_mm_per_px (snap_mm で丸め)"
+}

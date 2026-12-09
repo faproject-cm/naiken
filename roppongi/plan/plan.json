@@ -1,0 +1,2194 @@
+{
+ "_説明": "ハイレーゼ六本木三河台 3LDK。step1/src/plan.png（販売図面の写真から切り出し・3倍）の上で読み取った座標。px（x=右、y=下）。部屋は壁の内側の面をたどった多角形（軸に平行な辺だけ）。開口は壁の上の2点。これを scripts/plan2csv.py が mm の壁表・開口表・params.json に直す。",
+ "image": "src/plan.png",
+ "scale_mm_per_px": 8.63,
+ "scale_basis": "壁芯の外周多角形 約1,887,000 px² = 専有面積 140.55㎡ → 8.63mm/px（帖数からの見当は 8.6〜9.3mm/px）",
+ "ext_wall_mm": 250,
+ "snap_mm": 5,
+ "z": {
+  "bottom": -100,
+  "top": 2600
+ },
+ "defaults": {
+  "room": {
+   "zf": 0,
+   "zc": 2400,
+   "floor_mat": "floor_maple",
+   "wall_mat": "wall_white",
+   "ceil_mat": "ceiling",
+   "baseboard": true
+  },
+  "door": {
+   "sill": 0,
+   "head": 2050,
+   "mat": "frame_wood",
+   "floor_mat": "floor_maple",
+   "zf": 0
+  },
+  "open": {
+   "sill": 0,
+   "head": 2050,
+   "mat": "frame_wood",
+   "floor_mat": "floor_maple",
+   "zf": 0
+  },
+  "window": {
+   "sill": 850,
+   "head": 2000,
+   "mat": "frame_wood",
+   "pane": true
+  }
+ },
+ "rooms": {
+  "LD": {
+   "name": "リビング・ダイニング",
+   "zc": 2550,
+   "poly": [
+    [
+     255,
+     395
+    ],
+    [
+     672,
+     395
+    ],
+    [
+     672,
+     1465
+    ],
+    [
+     255,
+     1465
+    ],
+    [
+     255,
+     750
+    ],
+    [
+     322,
+     750
+    ],
+    [
+     322,
+     648
+    ],
+    [
+     255,
+     648
+    ]
+   ],
+   "lights": [
+    {
+     "px": [
+      465,
+      800
+     ],
+     "kind": "ceiling"
+    },
+    {
+     "px": [
+      465,
+      1150
+     ],
+     "kind": "ceiling"
+    },
+    {
+     "px": [
+      465,
+      480
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      465,
+      1380
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      330,
+      950
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      600,
+      950
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      600,
+      620
+     ],
+     "kind": "down"
+    }
+   ]
+  },
+  "KIT": {
+   "name": "キッチン",
+   "zc": 2400,
+   "poly": [
+    [
+     695,
+     112
+    ],
+    [
+     985,
+     112
+    ],
+    [
+     985,
+     545
+    ],
+    [
+     695,
+     545
+    ]
+   ],
+   "lights": [
+    {
+     "px": [
+      840,
+      330
+     ],
+     "kind": "ceiling"
+    },
+    {
+     "px": [
+      840,
+      480
+     ],
+     "kind": "down"
+    }
+   ]
+  },
+  "UTL": {
+   "name": "収納廊下",
+   "zc": 2300,
+   "poly": [
+    [
+     685,
+     557
+    ],
+    [
+     893,
+     557
+    ],
+    [
+     893,
+     755
+    ],
+    [
+     685,
+     755
+    ]
+   ]
+  },
+  "LAV1": {
+   "name": "トイレ",
+   "zc": 2300,
+   "poly": [
+    [
+     905,
+     560
+    ],
+    [
+     1045,
+     560
+    ],
+    [
+     1045,
+     755
+    ],
+    [
+     905,
+     755
+    ]
+   ],
+   "floor_mat": "tile_white"
+  },
+  "UB": {
+   "name": "浴室",
+   "zc": 2150,
+   "floor_mat": "ub_floor",
+   "wall_mat": "ub_wall",
+   "ceil_mat": "ub_ceil",
+   "baseboard": false,
+   "poly": [
+    [
+     1012,
+     165
+    ],
+    [
+     1172,
+     165
+    ],
+    [
+     1172,
+     385
+    ],
+    [
+     1012,
+     385
+    ]
+   ]
+  },
+  "PWD": {
+   "name": "洗面室",
+   "zc": 2300,
+   "poly": [
+    [
+     1055,
+     395
+    ],
+    [
+     1175,
+     395
+    ],
+    [
+     1175,
+     470
+    ],
+    [
+     1250,
+     470
+    ],
+    [
+     1250,
+     650
+    ],
+    [
+     1175,
+     650
+    ],
+    [
+     1175,
+     730
+    ],
+    [
+     1055,
+     730
+    ]
+   ],
+   "wall_mat": "tile_white"
+  },
+  "HALL1": {
+   "name": "廊下（玄関側）",
+   "zc": 2350,
+   "poly": [
+    [
+     685,
+     767
+    ],
+    [
+     1050,
+     767
+    ],
+    [
+     1050,
+     905
+    ],
+    [
+     930,
+     905
+    ],
+    [
+     930,
+     1030
+    ],
+    [
+     685,
+     1030
+    ]
+   ]
+  },
+  "GEN": {
+   "name": "玄関",
+   "zf": -30,
+   "zc": 2350,
+   "floor_mat": "tile_entry",
+   "baseboard": false,
+   "poly": [
+    [
+     685,
+     1030
+    ],
+    [
+     930,
+     1030
+    ],
+    [
+     930,
+     1225
+    ],
+    [
+     685,
+     1225
+    ]
+   ]
+  },
+  "HALL2": {
+   "name": "廊下（寝室側）",
+   "zc": 2350,
+   "poly": [
+    [
+     1060,
+     740
+    ],
+    [
+     1175,
+     740
+    ],
+    [
+     1175,
+     762
+    ],
+    [
+     1265,
+     762
+    ],
+    [
+     1265,
+     548
+    ],
+    [
+     1900,
+     548
+    ],
+    [
+     1900,
+     688
+    ],
+    [
+     1395,
+     688
+    ],
+    [
+     1395,
+     905
+    ],
+    [
+     1060,
+     905
+    ]
+   ]
+  },
+  "BR1": {
+   "name": "洋室1",
+   "zc": 2500,
+   "floor_mat": "carpet",
+   "poly": [
+    [
+     1290,
+     128
+    ],
+    [
+     1568,
+     128
+    ],
+    [
+     1568,
+     533
+    ],
+    [
+     1265,
+     533
+    ],
+    [
+     1265,
+     190
+    ],
+    [
+     1290,
+     190
+    ]
+   ],
+   "lights": [
+    {
+     "px": [
+      1420,
+      330
+     ],
+     "kind": "ceiling"
+    }
+   ]
+  },
+  "BR2": {
+   "name": "洋室2",
+   "zc": 2500,
+   "floor_mat": "carpet",
+   "poly": [
+    [
+     1578,
+     128
+    ],
+    [
+     1905,
+     128
+    ],
+    [
+     1905,
+     462
+    ],
+    [
+     1705,
+     462
+    ],
+    [
+     1705,
+     533
+    ],
+    [
+     1578,
+     533
+    ]
+   ],
+   "lights": [
+    {
+     "px": [
+      1740,
+      300
+     ],
+     "kind": "ceiling"
+    }
+   ]
+  },
+  "MBR": {
+   "name": "主寝室",
+   "zc": 2500,
+   "floor_mat": "carpet",
+   "poly": [
+    [
+     2000,
+     128
+    ],
+    [
+     2335,
+     128
+    ],
+    [
+     2335,
+     690
+    ],
+    [
+     1915,
+     690
+    ],
+    [
+     1915,
+     200
+    ],
+    [
+     2000,
+     200
+    ]
+   ],
+   "lights": [
+    {
+     "px": [
+      2125,
+      410
+     ],
+     "kind": "ceiling"
+    },
+    {
+     "px": [
+      2000,
+      300
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      2250,
+      300
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      2000,
+      600
+     ],
+     "kind": "down"
+    },
+    {
+     "px": [
+      2250,
+      600
+     ],
+     "kind": "down"
+    }
+   ]
+  },
+  "WIC": {
+   "name": "ウォークインクローゼット",
+   "zc": 2300,
+   "floor_mat": "carpet",
+   "poly": [
+    [
+     2003,
+     705
+    ],
+    [
+     2140,
+     705
+    ],
+    [
+     2140,
+     965
+    ],
+    [
+     2003,
+     965
+    ]
+   ]
+  },
+  "STO": {
+   "name": "納戸",
+   "zc": 2300,
+   "floor_mat": "floor_dark",
+   "poly": [
+    [
+     1465,
+     700
+    ],
+    [
+     1715,
+     700
+    ],
+    [
+     1715,
+     905
+    ],
+    [
+     1465,
+     905
+    ]
+   ]
+  },
+  "LAV2": {
+   "name": "トイレ（寝室側）",
+   "zc": 2300,
+   "poly": [
+    [
+     1725,
+     700
+    ],
+    [
+     1865,
+     700
+    ],
+    [
+     1865,
+     905
+    ],
+    [
+     1725,
+     905
+    ]
+   ]
+  }
+ },
+ "openings": [
+  {
+   "id": "D-LD",
+   "kind": "door",
+   "a": [
+    678,
+    775
+   ],
+   "b": [
+    678,
+    905
+   ],
+   "rooms": [
+    "LD",
+    "HALL1"
+   ],
+   "note": "親子ドア（ガラス入り）"
+  },
+  {
+   "id": "D-LDK",
+   "kind": "open",
+   "a": [
+    683,
+    450
+   ],
+   "b": [
+    683,
+    540
+   ],
+   "rooms": [
+    "LD",
+    "KIT"
+   ],
+   "note": "木枠の開口"
+  },
+  {
+   "id": "D-KU",
+   "kind": "open",
+   "a": [
+    760,
+    551
+   ],
+   "b": [
+    850,
+    551
+   ],
+   "rooms": [
+    "KIT",
+    "UTL"
+   ],
+   "note": "写真で要確認"
+  },
+  {
+   "id": "D-LAV1",
+   "kind": "door",
+   "a": [
+    915,
+    761
+   ],
+   "b": [
+    1000,
+    761
+   ],
+   "rooms": [
+    "LAV1",
+    "HALL1"
+   ]
+  },
+  {
+   "id": "D-HALL",
+   "kind": "open",
+   "a": [
+    1055,
+    780
+   ],
+   "b": [
+    1055,
+    890
+   ],
+   "rooms": [
+    "HALL1",
+    "HALL2"
+   ],
+   "note": "写真で要確認。間取り図では線1本"
+  },
+  {
+   "id": "D-PWD",
+   "kind": "door",
+   "a": [
+    1075,
+    735
+   ],
+   "b": [
+    1160,
+    735
+   ],
+   "rooms": [
+    "PWD",
+    "HALL2"
+   ]
+  },
+  {
+   "id": "D-UB",
+   "kind": "door",
+   "a": [
+    1085,
+    390
+   ],
+   "b": [
+    1165,
+    390
+   ],
+   "rooms": [
+    "UB",
+    "PWD"
+   ],
+   "head": 1950,
+   "floor_mat": "ub_floor",
+   "mat": "white_appl"
+  },
+  {
+   "id": "D-BR1",
+   "kind": "door",
+   "a": [
+    1272,
+    540
+   ],
+   "b": [
+    1382,
+    540
+   ],
+   "rooms": [
+    "BR1",
+    "HALL2"
+   ]
+  },
+  {
+   "id": "D-BR2",
+   "kind": "door",
+   "a": [
+    1590,
+    540
+   ],
+   "b": [
+    1695,
+    540
+   ],
+   "rooms": [
+    "BR2",
+    "HALL2"
+   ]
+  },
+  {
+   "id": "D-MBR",
+   "kind": "door",
+   "a": [
+    1908,
+    572
+   ],
+   "b": [
+    1908,
+    682
+   ],
+   "rooms": [
+    "MBR",
+    "HALL2"
+   ]
+  },
+  {
+   "id": "D-WIC",
+   "kind": "door",
+   "a": [
+    2060,
+    698
+   ],
+   "b": [
+    2140,
+    698
+   ],
+   "rooms": [
+    "MBR",
+    "WIC"
+   ],
+   "floor_mat": "carpet"
+  },
+  {
+   "id": "D-STO",
+   "kind": "door",
+   "a": [
+    1550,
+    694
+   ],
+   "b": [
+    1630,
+    694
+   ],
+   "rooms": [
+    "STO",
+    "HALL2"
+   ]
+  },
+  {
+   "id": "D-LAV2",
+   "kind": "door",
+   "a": [
+    1750,
+    694
+   ],
+   "b": [
+    1820,
+    694
+   ],
+   "rooms": [
+    "LAV2",
+    "HALL2"
+   ]
+  },
+  {
+   "id": "W-LDB",
+   "kind": "window",
+   "a": [
+    325,
+    380
+   ],
+   "b": [
+    590,
+    380
+   ],
+   "rooms": [
+    "LD",
+    null
+   ],
+   "sill": 50,
+   "head": 2100,
+   "note": "バルコニーへの掃き出し（引き違い）"
+  },
+  {
+   "id": "W-LDA",
+   "kind": "window",
+   "a": [
+    245,
+    402
+   ],
+   "b": [
+    245,
+    490
+   ],
+   "rooms": [
+    "LD",
+    null
+   ],
+   "sill": 800,
+   "head": 2050,
+   "note": "縦長の開き窓。下に石天板の低い収納"
+  },
+  {
+   "id": "W-LDC",
+   "kind": "window",
+   "a": [
+    245,
+    522
+   ],
+   "b": [
+    245,
+    620
+   ],
+   "rooms": [
+    "LD",
+    null
+   ],
+   "sill": 800,
+   "head": 2050
+  },
+  {
+   "id": "W-LDS",
+   "kind": "window",
+   "a": [
+    245,
+    845
+   ],
+   "b": [
+    245,
+    1350
+   ],
+   "rooms": [
+    "LD",
+    null
+   ],
+   "sill": 450,
+   "head": 2050,
+   "note": "サービスバルコニー側の横長の窓"
+  },
+  {
+   "id": "W-KIT",
+   "kind": "window",
+   "a": [
+    790,
+    105
+   ],
+   "b": [
+    940,
+    105
+   ],
+   "rooms": [
+    "KIT",
+    null
+   ],
+   "sill": 1000,
+   "head": 1700,
+   "note": "流しの上"
+  },
+  {
+   "id": "W-BR1",
+   "kind": "window",
+   "a": [
+    1300,
+    112
+   ],
+   "b": [
+    1460,
+    112
+   ],
+   "rooms": [
+    "BR1",
+    null
+   ]
+  },
+  {
+   "id": "W-BR2",
+   "kind": "window",
+   "a": [
+    1620,
+    112
+   ],
+   "b": [
+    1790,
+    112
+   ],
+   "rooms": [
+    "BR2",
+    null
+   ]
+  },
+  {
+   "id": "W-MBR",
+   "kind": "window",
+   "a": [
+    2060,
+    112
+   ],
+   "b": [
+    2250,
+    112
+   ],
+   "rooms": [
+    "MBR",
+    null
+   ]
+  },
+  {
+   "id": "D-UH",
+   "kind": "open",
+   "a": [
+    765,
+    761
+   ],
+   "b": [
+    845,
+    761
+   ],
+   "rooms": [
+    "UTL",
+    "HALL1"
+   ],
+   "note": "収納廊下と玄関側の廊下の間の引き戸（戸袋に引き込み）"
+  },
+  {
+   "id": "W-UB",
+   "kind": "window",
+   "a": [
+    1040,
+    150
+   ],
+   "b": [
+    1140,
+    150
+   ],
+   "rooms": [
+    "UB",
+    null
+   ],
+   "sill": 1000,
+   "head": 1700,
+   "note": "すりガラスの引き違い"
+  }
+ ],
+ "fixtures_px": [
+  {
+   "name": "furn_ld_lowcab",
+   "px": [
+    255,
+    398,
+    318,
+    640
+   ],
+   "z": [
+    0,
+    760
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_ld_lowcab_top",
+   "px": [
+    255,
+    396,
+    324,
+    642
+   ],
+   "z": [
+    760,
+    800
+   ],
+   "mat": "stone_cream"
+  },
+  {
+   "name": "furn_kitchen_tall",
+   "px": [
+    695,
+    352,
+    765,
+    445
+   ],
+   "z": [
+    0,
+    2300
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_kitchen_l",
+   "px": [
+    695,
+    187,
+    768,
+    352
+   ],
+   "z": [
+    0,
+    850
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_kitchen_top_l",
+   "px": [
+    695,
+    187,
+    771,
+    352
+   ],
+   "z": [
+    850,
+    890
+   ],
+   "mat": "granite_black"
+  },
+  {
+   "name": "furn_kitchen_n",
+   "px": [
+    695,
+    112,
+    985,
+    187
+   ],
+   "z": [
+    0,
+    850
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_kitchen_top_n",
+   "px": [
+    695,
+    112,
+    985,
+    190
+   ],
+   "z": [
+    850,
+    890
+   ],
+   "mat": "granite_black"
+  },
+  {
+   "name": "furn_kitchen_r",
+   "px": [
+    912,
+    187,
+    985,
+    440
+   ],
+   "z": [
+    0,
+    850
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_kitchen_top_r",
+   "px": [
+    909,
+    187,
+    985,
+    440
+   ],
+   "z": [
+    850,
+    890
+   ],
+   "mat": "granite_black"
+  },
+  {
+   "name": "furn_kitchen_cooktop",
+   "px": [
+    703,
+    235,
+    762,
+    320
+   ],
+   "z": [
+    890,
+    900
+   ],
+   "mat": "black",
+   "collide": false
+  },
+  {
+   "name": "furn_hood_body",
+   "px": [
+    695,
+    225,
+    765,
+    330
+   ],
+   "z": [
+    1600,
+    1760
+   ],
+   "mat": "black",
+   "collide": false
+  },
+  {
+   "name": "furn_kitchen_sink",
+   "px": [
+    795,
+    124,
+    885,
+    176
+   ],
+   "z": [
+    888,
+    893
+   ],
+   "mat": "steel",
+   "collide": false
+  },
+  {
+   "name": "furn_kitchen_upper_r",
+   "px": [
+    945,
+    190,
+    985,
+    440
+   ],
+   "z": [
+    1400,
+    2150
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "furn_kitchen_upper_n",
+   "px": [
+    775,
+    112,
+    985,
+    150
+   ],
+   "z": [
+    1750,
+    2300
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "furn_kitchen_refside",
+   "px": [
+    878,
+    440,
+    886,
+    545
+   ],
+   "z": [
+    0,
+    2300
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_utl_cab_l",
+   "px": [
+    685,
+    557,
+    752,
+    755
+   ],
+   "z": [
+    0,
+    2300
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_utl_cab_r",
+   "px": [
+    853,
+    557,
+    893,
+    755
+   ],
+   "z": [
+    0,
+    2300
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_coat_closet",
+   "px": [
+    855,
+    905,
+    930,
+    1005
+   ],
+   "z": [
+    0,
+    2350
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_shoe_cab",
+   "px": [
+    860,
+    1005,
+    930,
+    1225
+   ],
+   "z": [
+    -30,
+    950
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_shoe_cab_top",
+   "px": [
+    857,
+    1005,
+    930,
+    1225
+   ],
+   "z": [
+    950,
+    990
+   ],
+   "mat": "stone_cream"
+  },
+  {
+   "name": "door_ent",
+   "px": [
+    712,
+    1219,
+    828,
+    1225
+   ],
+   "z": [
+    -30,
+    2100
+   ],
+   "mat": "door_ent"
+  },
+  {
+   "name": "furn_lav1_counter",
+   "px": [
+    1003,
+    600,
+    1045,
+    755
+   ],
+   "z": [
+    0,
+    800
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_lav1_top",
+   "px": [
+    1000,
+    600,
+    1045,
+    755
+   ],
+   "z": [
+    800,
+    840
+   ],
+   "mat": "granite_black"
+  },
+  {
+   "name": "mirror_lav1",
+   "px": [
+    1042,
+    600,
+    1045,
+    755
+   ],
+   "z": [
+    950,
+    1900
+   ],
+   "mat": "mirror",
+   "collide": false
+  },
+  {
+   "name": "furn_lav1_toilet",
+   "px": [
+    920,
+    572,
+    968,
+    652
+   ],
+   "z": [
+    0,
+    390
+   ],
+   "mat": "white_appl",
+   "bevel": 40
+  },
+  {
+   "name": "furn_lav2_counter",
+   "px": [
+    1823,
+    705,
+    1865,
+    905
+   ],
+   "z": [
+    0,
+    800
+   ],
+   "mat": "cabinet_maple"
+  },
+  {
+   "name": "furn_lav2_top",
+   "px": [
+    1820,
+    705,
+    1865,
+    905
+   ],
+   "z": [
+    800,
+    840
+   ],
+   "mat": "stone_cream"
+  },
+  {
+   "name": "mirror_lav2",
+   "px": [
+    1862,
+    740,
+    1865,
+    880
+   ],
+   "z": [
+    950,
+    1900
+   ],
+   "mat": "mirror",
+   "collide": false
+  },
+  {
+   "name": "furn_lav2_toilet",
+   "px": [
+    1745,
+    815,
+    1793,
+    895
+   ],
+   "z": [
+    0,
+    390
+   ],
+   "mat": "white_appl",
+   "bevel": 40
+  },
+  {
+   "name": "furn_vanity",
+   "px": [
+    1182,
+    472,
+    1250,
+    648
+   ],
+   "z": [
+    0,
+    800
+   ],
+   "mat": "white_appl"
+  },
+  {
+   "name": "furn_vanity_top",
+   "px": [
+    1179,
+    470,
+    1250,
+    650
+   ],
+   "z": [
+    800,
+    840
+   ],
+   "mat": "granite_black"
+  },
+  {
+   "name": "mirror_vanity",
+   "px": [
+    1247,
+    472,
+    1250,
+    648
+   ],
+   "z": [
+    950,
+    2000
+   ],
+   "mat": "mirror",
+   "collide": false
+  },
+  {
+   "name": "furn_lin_doors",
+   "px": [
+    1055,
+    405,
+    1058,
+    545
+   ],
+   "z": [
+    0,
+    2200
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "furn_ub_tub",
+   "px": [
+    1012,
+    165,
+    1172,
+    247
+   ],
+   "z": [
+    0,
+    520
+   ],
+   "mat": "stone_cream",
+   "bevel": 30
+  },
+  {
+   "name": "furn_clo_hall",
+   "px": [
+    1392,
+    702,
+    1395,
+    900
+   ],
+   "z": [
+    0,
+    2200
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "furn_clo_br1",
+   "px": [
+    1265,
+    195,
+    1268,
+    440
+   ],
+   "z": [
+    0,
+    2300
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "furn_clo_br2",
+   "px": [
+    1710,
+    459,
+    1900,
+    462
+   ],
+   "z": [
+    0,
+    2300
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "door_LAV1",
+   "px": [
+    915,
+    759,
+    1000,
+    763
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey"
+  },
+  {
+   "name": "door_STO",
+   "px": [
+    1550,
+    692,
+    1630,
+    696
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey"
+  },
+  {
+   "name": "door_LAV2",
+   "px": [
+    1750,
+    692,
+    1820,
+    696
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey"
+  },
+  {
+   "name": "leaf_PWD",
+   "px": [
+    1075,
+    640,
+    1080,
+    730
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey",
+   "collide": false
+  },
+  {
+   "name": "leaf_BR1",
+   "px": [
+    1267,
+    438,
+    1272,
+    533
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey",
+   "collide": false
+  },
+  {
+   "name": "leaf_BR2",
+   "px": [
+    1585,
+    438,
+    1590,
+    533
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey",
+   "collide": false
+  },
+  {
+   "name": "leaf_MBR",
+   "px": [
+    1915,
+    682,
+    2015,
+    687
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey",
+   "collide": false
+  },
+  {
+   "name": "leaf_WIC",
+   "px": [
+    2140,
+    605,
+    2145,
+    690
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_n",
+   "px": [
+    255,
+    395,
+    672,
+    470
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_s",
+   "px": [
+    255,
+    1390,
+    672,
+    1465
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_mid",
+   "px": [
+    322,
+    640,
+    672,
+    758
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_w1",
+   "px": [
+    255,
+    470,
+    330,
+    640
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_w2",
+   "px": [
+    255,
+    758,
+    330,
+    1390
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_e1",
+   "px": [
+    597,
+    470,
+    672,
+    640
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_ld_coffer_e2",
+   "px": [
+    597,
+    758,
+    672,
+    1390
+   ],
+   "z": [
+    2430,
+    2550
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_mbr_coffer_n",
+   "px": [
+    2000,
+    128,
+    2335,
+    213
+   ],
+   "z": [
+    2380,
+    2500
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_mbr_coffer_s",
+   "px": [
+    1915,
+    605,
+    2335,
+    690
+   ],
+   "z": [
+    2380,
+    2500
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_mbr_coffer_w",
+   "px": [
+    1915,
+    200,
+    2000,
+    605
+   ],
+   "z": [
+    2380,
+    2500
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_mbr_coffer_e",
+   "px": [
+    2250,
+    213,
+    2335,
+    605
+   ],
+   "z": [
+    2380,
+    2500
+   ],
+   "mat": "ceiling",
+   "collide": false
+  },
+  {
+   "name": "deco_wic_shelf_w",
+   "px": [
+    2003,
+    705,
+    2045,
+    965
+   ],
+   "z": [
+    1740,
+    1780
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "deco_wic_shelf_s",
+   "px": [
+    2045,
+    923,
+    2140,
+    965
+   ],
+   "z": [
+    1740,
+    1780
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "deco_wic_apron_w",
+   "px": [
+    2042,
+    705,
+    2046,
+    923
+   ],
+   "z": [
+    1640,
+    1740
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "deco_wic_apron_s",
+   "px": [
+    2046,
+    920,
+    2140,
+    924
+   ],
+   "z": [
+    1640,
+    1740
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "deco_wic_pipe_w",
+   "px": [
+    2028,
+    705,
+    2032,
+    940
+   ],
+   "z": [
+    1585,
+    1615
+   ],
+   "mat": "steel",
+   "collide": false
+  },
+  {
+   "name": "deco_wic_pipe_s",
+   "px": [
+    2032,
+    938,
+    2140,
+    942
+   ],
+   "z": [
+    1585,
+    1615
+   ],
+   "mat": "steel",
+   "collide": false
+  },
+  {
+   "name": "leaf_LD_a",
+   "px": [
+    579,
+    775,
+    672,
+    780
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey",
+   "collide": false
+  },
+  {
+   "name": "door_LD_b",
+   "px": [
+    676,
+    868,
+    680,
+    905
+   ],
+   "z": [
+    0,
+    2030
+   ],
+   "mat": "door_honey"
+  },
+  {
+   "name": "deco_ld_ac",
+   "px": [
+    603,
+    401,
+    667,
+    465
+   ],
+   "z": [
+    2418,
+    2430
+   ],
+   "mat": "white_appl",
+   "collide": false
+  },
+  {
+   "name": "deco_hall_panel",
+   "px": [
+    1397,
+    686,
+    1463,
+    688
+   ],
+   "z": [
+    0,
+    2350
+   ],
+   "mat": "cabinet_maple",
+   "collide": false
+  },
+  {
+   "name": "deco_hall_niche",
+   "px": [
+    1414,
+    684,
+    1448,
+    686
+   ],
+   "z": [
+    1050,
+    1500
+   ],
+   "mat": "white_appl",
+   "collide": false
+  },
+  {
+   "name": "leaf_UB",
+   "px": [
+    1163,
+    305,
+    1167,
+    385
+   ],
+   "z": [
+    0,
+    1950
+   ],
+   "mat": "white_appl",
+   "collide": false
+  }
+ ],
+ "spots": [
+  {
+   "id": 401,
+   "name": "玄関",
+   "px": [
+    790,
+    1110
+   ]
+  },
+  {
+   "id": 402,
+   "name": "玄関ホール",
+   "px": [
+    860,
+    835
+   ]
+  },
+  {
+   "id": 403,
+   "name": "リビング（南）",
+   "px": [
+    465,
+    1220
+   ]
+  },
+  {
+   "id": 404,
+   "name": "リビング（中央）",
+   "px": [
+    470,
+    860
+   ]
+  },
+  {
+   "id": 405,
+   "name": "リビング（窓側）",
+   "px": [
+    490,
+    530
+   ]
+  },
+  {
+   "id": 406,
+   "name": "キッチン",
+   "px": [
+    840,
+    350
+   ]
+  },
+  {
+   "id": 407,
+   "name": "収納廊下",
+   "px": [
+    802,
+    655
+   ]
+  },
+  {
+   "id": 408,
+   "name": "トイレ（中央）",
+   "px": [
+    955,
+    700
+   ],
+   "kind": "door",
+   "stand_px": [
+    957,
+    832
+   ],
+   "label_px": [
+    957,
+    765
+   ],
+   "label_z": 1750,
+   "door": "door_LAV1"
+  },
+  {
+   "id": 409,
+   "name": "洗面室",
+   "px": [
+    1112,
+    570
+   ]
+  },
+  {
+   "id": 410,
+   "name": "浴室",
+   "px": [
+    1092,
+    320
+   ]
+  },
+  {
+   "id": 411,
+   "name": "廊下（洗面の前）",
+   "px": [
+    1215,
+    835
+   ]
+  },
+  {
+   "id": 412,
+   "name": "廊下（寝室の前）",
+   "px": [
+    1480,
+    618
+   ]
+  },
+  {
+   "id": 413,
+   "name": "廊下（主寝室の前）",
+   "px": [
+    1790,
+    618
+   ]
+  },
+  {
+   "id": 414,
+   "name": "洋室1",
+   "px": [
+    1420,
+    340
+   ]
+  },
+  {
+   "id": 415,
+   "name": "洋室2",
+   "px": [
+    1740,
+    300
+   ]
+  },
+  {
+   "id": 416,
+   "name": "主寝室",
+   "px": [
+    2125,
+    410
+   ]
+  },
+  {
+   "id": 417,
+   "name": "ウォークインクローゼット",
+   "px": [
+    2070,
+    835
+   ]
+  },
+  {
+   "id": 418,
+   "name": "納戸",
+   "px": [
+    1590,
+    800
+   ],
+   "kind": "door",
+   "stand_px": [
+    1590,
+    620
+   ],
+   "label_px": [
+    1590,
+    690
+   ],
+   "label_z": 1750,
+   "door": "door_STO"
+  },
+  {
+   "id": 419,
+   "name": "トイレ（寝室側）",
+   "px": [
+    1790,
+    775
+   ],
+   "kind": "door",
+   "stand_px": [
+    1785,
+    620
+   ],
+   "label_px": [
+    1785,
+    690
+   ],
+   "label_z": 1750,
+   "door": "door_LAV2"
+  }
+ ],
+ "cam_h_mm": 1400,
+ "north": {
+  "plan_up_azimuth_deg": 293,
+  "_説明": "図面の上方向の方位角（北=0、東=90、時計回り）。図面の方位記号から読んだ"
+ },
+ "sun": {
+  "azimuth_deg": 178,
+  "altitude_deg": 32,
+  "strength": 40.0,
+  "srgb": [
+   255,
+   244,
+   226
+  ],
+  "angle_deg": 1.0,
+  "_説明": "撮影の日時（2026-12-04 11:50 東京）の太陽。日だまりの向きを写真と合わせるため"
+ }
+}

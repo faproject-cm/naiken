@@ -1,0 +1,238 @@
+{
+ "version": 3,
+ "made": "2026-12-09 10:54 WP49 work/outside_cg（site_cg.json・tag p6）",
+ "box_m": {
+  "x": [
+   -15.0,
+   33.2
+  ],
+  "y": [
+   -30.0,
+   36.0
+  ],
+  "z": [
+   -15.0,
+   27.0
+  ]
+ },
+ "far": {
+  "type": "pano",
+  "tex": "far_pano.jpg",
+  "size": [
+   2048,
+   749
+  ],
+  "C0": [
+   8.0,
+   1.5,
+   4.0
+  ],
+  "R": 250.0,
+  "f": 434.5885,
+  "cy": 556.248,
+  "yaw_max": 180.0,
+  "px_per_deg": 7.585,
+  "enc": 11.0527
+ },
+ "cam_far_m": 400.0,
+ "cg": {
+  "mesh": "cg.bin.b64.txt",
+  "gain": 0.34,
+  "group_gain": {
+   "west": 4.0,
+   "own": 3.6,
+   "b10": 0.46,
+   "tall": 0.56,
+   "north": 0.56,
+   "trees": 1.0,
+   "ground": 1.0,
+   "far": 0.9
+  },
+  "saturation": 1.0,
+  "haze": {
+   "max": 0.12,
+   "m": 200.0,
+   "start": 60.0
+  },
+  "groups": [
+   {
+    "id": "b10",
+    "verts": 14408,
+    "tris": 7204,
+    "center": [
+     38.27902,
+     38.6,
+     -32.0877
+    ],
+    "half": [
+     30.52402,
+     45.9,
+     11.9737
+    ],
+    "pos_off": 0,
+    "uv_off": 86448,
+    "idx_off": 144080,
+    "idx": "u16",
+    "pos_err_mm": 0.68,
+    "tex": "cg_b10.jpg",
+    "enc": 3.6187,
+    "tex_px": 2048,
+    "enc_k": 0.46
+   },
+   {
+    "id": "ground",
+    "verts": 9151,
+    "tris": 3137,
+    "center": [
+     4.0,
+     -6.4754,
+     2.0
+    ],
+    "half": [
+     124.0,
+     3.437,
+     122.0
+    ],
+    "pos_off": 187304,
+    "uv_off": 242212,
+    "idx_off": 278816,
+    "idx": "u16",
+    "pos_err_mm": 1.89,
+    "tex": "cg_ground.jpg",
+    "enc": 2.8362,
+    "tex_px": 1024,
+    "enc_k": 1.0
+   },
+   {
+    "id": "north",
+    "verts": 11862,
+    "tris": 5976,
+    "center": [
+     2.5,
+     6.8238,
+     6.53428
+    ],
+    "half": [
+     97.5,
+     17.2762,
+     66.53428
+    ],
+    "pos_off": 297640,
+    "uv_off": 368812,
+    "idx_off": 416260,
+    "idx": "u16",
+    "pos_err_mm": 1.48,
+    "tex": "cg_north.jpg",
+    "enc": 4.5157,
+    "tex_px": 512,
+    "enc_k": 0.56
+   },
+   {
+    "id": "own",
+    "verts": 1500,
+    "tris": 750,
+    "center": [
+     7.845,
+     4.7896,
+     10.5
+    ],
+    "half": [
+     10.745,
+     13.5104,
+     10.5
+    ],
+    "pos_off": 452116,
+    "uv_off": 461116,
+    "idx_off": 467116,
+    "idx": "u16",
+    "pos_err_mm": 0.2,
+    "tex": "cg_own.jpg",
+    "enc": 9.5755,
+    "tex_px": 512,
+    "enc_k": 3.6
+   },
+   {
+    "id": "tall",
+    "verts": 2624,
+    "tris": 1312,
+    "center": [
+     -63.96662,
+     54.0,
+     -89.76563
+    ],
+    "half": [
+     30.0,
+     61.3,
+     22.0
+    ],
+    "pos_off": 471616,
+    "uv_off": 487360,
+    "idx_off": 497856,
+    "idx": "u16",
+    "pos_err_mm": 0.93,
+    "tex": "cg_tall.jpg",
+    "enc": 3.4499,
+    "tex_px": 512,
+    "enc_k": 0.56
+   },
+   {
+    "id": "trees",
+    "verts": 312,
+    "tris": 156,
+    "center": [
+     22.48627,
+     -0.20169,
+     -4.6801
+    ],
+    "half": [
+     58.70284,
+     7.83578,
+     24.90041
+    ],
+    "pos_off": 505728,
+    "uv_off": 507600,
+    "idx_off": 508848,
+    "idx": "u16",
+    "pos_err_mm": 0.89,
+    "tex": "cg_trees.jpg",
+    "enc": 1.0315,
+    "tex_px": 1024,
+    "alpha": "cg_trees_a.png",
+    "alpha_test": 0.5,
+    "enc_k": 1.0
+   },
+   {
+    "id": "west",
+    "verts": 17876,
+    "tris": 10332,
+    "center": [
+     -35.47302,
+     4.32387,
+     15.2105
+    ],
+    "half": [
+     34.52698,
+     12.75493,
+     24.7895
+    ],
+    "pos_off": 509784,
+    "uv_off": 617040,
+    "idx_off": 688544,
+    "idx": "u16",
+    "pos_err_mm": 0.53,
+    "tex": "cg_west.jpg",
+    "enc": 11.993,
+    "tex_px": 2048,
+    "enc_k": 4.0
+   }
+  ],
+  "tris": 28867,
+  "render_order": 1
+ },
+ "dirs": [],
+ "sun": [
+  -0.72692,
+  0.52992,
+  0.43678
+ ]
+}

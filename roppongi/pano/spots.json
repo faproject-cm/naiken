@@ -1,0 +1,435 @@
+{
+ "_note": "plan2csv.py が plan.json の spots から作った地点。pos_mm は図面の mm(x=右, y=下)。three.js では X=x/1000, Z=y/1000。yaw_deg は正距円筒の中心が向く方位(0=北=図面の上)。",
+ "cam_h_mm": 1400,
+ "spots": [
+  {
+   "id": 401,
+   "file": "R0010401",
+   "name": "玄関",
+   "kind": "walk",
+   "pos_mm": [
+    4865,
+    8865
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010401_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 402,
+   "file": "R0010402",
+   "name": "玄関ホール",
+   "kind": "walk",
+   "pos_mm": [
+    5470,
+    6490
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010402_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 403,
+   "file": "R0010403",
+   "name": "リビング（南）",
+   "kind": "walk",
+   "pos_mm": [
+    2060,
+    9810
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010403_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 404,
+   "file": "R0010404",
+   "name": "リビング（中央）",
+   "kind": "walk",
+   "pos_mm": [
+    2105,
+    6705
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010404_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 405,
+   "file": "R0010405",
+   "name": "リビング（窓側）",
+   "kind": "walk",
+   "pos_mm": [
+    2280,
+    3855
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010405_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 406,
+   "file": "R0010406",
+   "name": "キッチン",
+   "kind": "walk",
+   "pos_mm": [
+    5300,
+    2305
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010406_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 407,
+   "file": "R0010407",
+   "name": "収納廊下",
+   "kind": "walk",
+   "pos_mm": [
+    4970,
+    4935
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010407_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 408,
+   "file": "R0010408",
+   "name": "トイレ（中央）",
+   "kind": "door",
+   "pos_mm": [
+    6290,
+    5325
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010408_g5"
+   ],
+   "gen_pick": 5,
+   "label_m": [
+    6.31,
+    1.75,
+    5.885
+   ],
+   "stand_mm": [
+    6310,
+    6465
+   ],
+   "door_node": "door_LAV1"
+  },
+  {
+   "id": 409,
+   "file": "R0010409",
+   "name": "洗面室",
+   "kind": "walk",
+   "pos_mm": [
+    7645,
+    4205
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010409_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 410,
+   "file": "R0010410",
+   "name": "浴室",
+   "kind": "walk",
+   "pos_mm": [
+    7475,
+    2045
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010410_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 411,
+   "file": "R0010411",
+   "name": "廊下（洗面の前）",
+   "kind": "walk",
+   "pos_mm": [
+    8535,
+    6490
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010411_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 412,
+   "file": "R0010412",
+   "name": "廊下（寝室の前）",
+   "kind": "walk",
+   "pos_mm": [
+    10820,
+    4615
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010412_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 413,
+   "file": "R0010413",
+   "name": "廊下（主寝室の前）",
+   "kind": "walk",
+   "pos_mm": [
+    13495,
+    4615
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010413_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 414,
+   "file": "R0010414",
+   "name": "洋室1",
+   "kind": "walk",
+   "pos_mm": [
+    10305,
+    2220
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010414_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 415,
+   "file": "R0010415",
+   "name": "洋室2",
+   "kind": "walk",
+   "pos_mm": [
+    13065,
+    1870
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010415_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 416,
+   "file": "R0010416",
+   "name": "主寝室",
+   "kind": "walk",
+   "pos_mm": [
+    16390,
+    2820
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010416_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 417,
+   "file": "R0010417",
+   "name": "ウォークインクローゼット",
+   "kind": "walk",
+   "pos_mm": [
+    15915,
+    6490
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010417_g5"
+   ],
+   "gen_pick": 5
+  },
+  {
+   "id": 418,
+   "file": "R0010418",
+   "name": "納戸",
+   "kind": "door",
+   "pos_mm": [
+    11770,
+    6185
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010418_g5"
+   ],
+   "gen_pick": 5,
+   "label_m": [
+    11.77,
+    1.75,
+    5.24
+   ],
+   "stand_mm": [
+    11770,
+    4635
+   ],
+   "door_node": "door_STO"
+  },
+  {
+   "id": 419,
+   "file": "R0010419",
+   "name": "トイレ（寝室側）",
+   "kind": "door",
+   "pos_mm": [
+    13495,
+    5970
+   ],
+   "cam_h_mm": 1400,
+   "yaw_deg": 0,
+   "conf": "自分で置いた地点（360度写真なし）",
+   "gen": [
+    null,
+    null,
+    null,
+    null,
+    "gen/R0010419_g5"
+   ],
+   "gen_pick": 5,
+   "label_m": [
+    13.455,
+    1.75,
+    5.24
+   ],
+   "stand_mm": [
+    13455,
+    4635
+   ],
+   "door_node": "door_LAV2"
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+[
+ {
+  "id": "clo_br1",
+  "label": "洋室1 クローゼット",
+  "anchor": [
+   8.985,
+   1.2,
+   2.015
+  ],
+  "normal": [
+   1,
+   0
+  ],
+  "box": [
+   [
+    8.36,
+    0.0,
+    0.965
+   ],
+   [
+    8.985,
+    2.35,
+    3.065
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_clo_br1_1",
+    "open_deg": -100
+   },
+   {
+    "node": "leaf_clo_br1_2",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_clo_br1_3",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_clo_br1_4",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_clo_br1_5",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_clo_br1_6",
+    "open_deg": 100
+   }
+  ],
+  "photos": [
+   8757,
+   8758,
+   8759,
+   8760
+  ]
+ },
+ {
+  "id": "shoe_gen",
+  "label": "玄関 下足入れ",
+  "anchor": [
+   5.47,
+   1.17,
+   8.905
+  ],
+  "normal": [
+   -1,
+   0
+  ],
+  "box": [
+   [
+    5.47,
+    -0.03,
+    7.955
+   ],
+   [
+    6.075,
+    0.99,
+    9.855
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_shoe_gen_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_shoe_gen_2",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_shoe_gen_3",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_shoe_gen_4",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8779,
+   8780,
+   8781,
+   8782
+  ]
+ },
+ {
+  "id": "coat_gen",
+  "label": "玄関 コート入れ",
+  "anchor": [
+   5.43,
+   1.2,
+   7.525
+  ],
+  "normal": [
+   -1,
+   0
+  ],
+  "box": [
+   [
+    5.43,
+    0.0,
+    7.095
+   ],
+   [
+    6.075,
+    2.35,
+    7.955
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_coat_gen_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_coat_gen_2",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8777,
+   8778
+  ]
+ },
+ {
+  "id": "clo_br2",
+  "label": "洋室2 クローゼット",
+  "anchor": [
+   13.635,
+   1.2,
+   3.25
+  ],
+  "normal": [
+   0,
+   -1
+  ],
+  "box": [
+   [
+    12.825,
+    0.0,
+    3.25
+   ],
+   [
+    14.445,
+    2.35,
+    3.885
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_clo_br2_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_clo_br2_2",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_clo_br2_3",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_clo_br2_4",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8702,
+   8703,
+   8704,
+   8705
+  ]
+ },
+ {
+  "id": "lin_pwd",
+  "label": "洗面 白い収納",
+  "anchor": [
+   7.175,
+   1.2,
+   3.3825
+  ],
+  "normal": [
+   1,
+   0
+  ],
+  "box": [
+   [
+    6.62,
+    0.0,
+    2.78
+   ],
+   [
+    7.175,
+    2.2,
+    3.985
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_lin_pwd_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_lin_pwd_2",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8769,
+   8770,
+   8771,
+   8772
+  ]
+ },
+ {
+  "id": "hall_end",
+  "label": "廊下 突き当たりの収納",
+  "anchor": [
+   10.07,
+   1.2,
+   6.195
+  ],
+  "normal": [
+   -1,
+   0
+  ],
+  "box": [
+   [
+    10.07,
+    0.0,
+    5.34
+   ],
+   [
+    10.64,
+    2.3,
+    7.05
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_hall_end_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_hall_end_2",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_hall_end_3",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8765,
+   8766,
+   8767,
+   8768
+  ]
+ },
+ {
+  "id": "utl_l",
+  "label": "収納廊下 左の収納（中は推定）",
+  "anchor": [
+   4.54,
+   1.2,
+   4.945
+  ],
+  "normal": [
+   1,
+   0
+  ],
+  "box": [
+   [
+    3.96,
+    0.0,
+    4.09
+   ],
+   [
+    4.54,
+    2.3,
+    5.8
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_utl_l_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_l_2",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_l_3",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_l_4",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_l_5",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_l_6",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_l_7",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_l_8",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8635,
+   8636,
+   8637,
+   8638
+  ]
+ },
+ {
+  "id": "utl_r",
+  "label": "収納廊下 右の収納（中は推定）",
+  "anchor": [
+   5.41,
+   1.2,
+   4.945
+  ],
+  "normal": [
+   -1,
+   0
+  ],
+  "box": [
+   [
+    5.41,
+    0.0,
+    4.09
+   ],
+   [
+    5.755,
+    2.3,
+    5.8
+   ]
+  ],
+  "leaves": [
+   {
+    "node": "leaf_utl_r_1",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_r_2",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_r_3",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_r_4",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_r_5",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_r_6",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_r_7",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_r_8",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_r_9",
+    "open_deg": -90
+   },
+   {
+    "node": "leaf_utl_r_10",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_r_11",
+    "open_deg": 90
+   },
+   {
+    "node": "leaf_utl_r_12",
+    "open_deg": 90
+   }
+  ],
+  "photos": [
+   8635,
+   8636,
+   8637,
+   8638
+  ]
+ }
+]
