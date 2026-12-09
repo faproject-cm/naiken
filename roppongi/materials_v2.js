@@ -312,6 +312,23 @@ export function envFadeOf(id) {
 }
 const FADE_AT = '#include <lights_fragment_end>';
 const FADE_PATCH = '#if defined( RE_IndirectSpecular )\n\tradiance *= v2EnvFade;\n#endif\n#include <lights_fragment_end>';
+// WP52（2026-12-09）: 金属の材（metalness ≥ 0.5 で diffuse の目印が無い物。手すり・窓の框・取っ手）は、映り込みが入るまで（v2EnvFade が 0→1 に上がる間・envMap がまだ無い間）
+//   「同じ色 × ライトマップ」の仮の見え方（WP47 の metalHold の MeshBasic と同じ）を、映り込みが上がる分だけ減らして足す（v2StandIn）。
+//   金属は映り込みが全部なので、今までは 映り込み 0 の間が真っ黒だった（開いた直後、窓の外の手前の手すりが 白 → 黒 → 茶 と変わった）。→ 白 → 茶 へ 0.6 秒でなめらかに
+const STANDIN_PATCH = (lm) => `#ifdef V2_STANDIN
+	{
+	#ifdef USE_ENVMAP
+		float v2si = 1.0 - v2EnvFade;
+	#else
+		float v2si = 1.0;
+	#endif
+	#ifdef USE_LIGHTMAP
+		if ( v2si > 0.0 ) totalEmissiveRadiance += v2StandIn * ${lm}( lightMap, vLightMapUv ).rgb * lightMapIntensity * RECIPROCAL_PI * v2si;
+	#endif
+	}
+#endif
+`;
+const isStandInMetal = (m) => m && m.isMeshStandardMaterial && m.metalness >= 0.5 && !(m.userData && m.userData.v2 && Number(m.userData.v2.diffuse) >= 0.5);
 // sun: false = 太陽（DirectionalLight）の光を受けない（WP26: 部屋の外の物＝バルコニーの手すりなど。sun.js）
 // planar: true = 床の平面の映り込みを使う（WP30。箱に合わせた映り込みのある材だけ）
 export function patchGloss(mat, probe = null, { sun = true, planar = false } = {}) {
@@ -319,7 +336,9 @@ export function patchGloss(mat, probe = null, { sun = true, planar = false } = {
   const box = probe && BOX_OK ? probe : null;
   const pl = planar && !!box;
   const fade = envFadeOf(box && box.id); // WP35: 部屋ごとの映り込みの強さ（撮影点の名前。写した材でも v2box.id から同じ物を引く）
-  mat.customProgramCacheKey = () => (box ? 'v2gloss3|box2' : 'v2gloss3') + (sun ? '' : '|nosun') + (pl ? '|planar' : '');
+  const si = isStandInMetal(mat); // WP52: 金属の仮の見え方（STANDIN_PATCH）
+  if (si) mat.defines = { ...(mat.defines || {}), V2_STANDIN: '' };
+  mat.customProgramCacheKey = () => (box ? 'v2gloss3|box2' : 'v2gloss3') + (sun ? '' : '|nosun') + (pl ? '|planar' : ''); // WP52: 金属の仮の見え方は define（V2_STANDIN）で分かれる（three はシェーダーの区別に define も使う）
   mat.userData.v2sun = sun; mat.userData.v2planar = pl;
   mat.onBeforeCompile = (shader) => {
     shader.fragmentShader = (LM_SMOOTH.on ? LM_BICUBIC : '') + shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + (LM_SMOOTH.on ? LM_EMIT : LM_EMIT_PLAIN));
@@ -327,6 +346,10 @@ export function patchGloss(mat, probe = null, { sun = true, planar = false } = {
     shader.uniforms.v2SunMax = sunUniforms.v2SunMax;
     shader.uniforms.v2EnvFade = fade; // WP35
     shader.fragmentShader = 'uniform float v2SunRough;\nuniform float v2SunMax;\nuniform float v2EnvFade;\n' + shader.fragmentShader.replace(SUN_ROUGH, SUN_ROUGH_PATCH).replace(FADE_AT, FADE_PATCH);
+    if (si) { // WP52: 映り込みが上がる前の金属の仮の見え方（色 × ライトマップ）
+      shader.uniforms.v2StandIn = { value: mat.color };
+      shader.fragmentShader = 'uniform vec3 v2StandIn;\n' + shader.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + STANDIN_PATCH(LM_SMOOTH.on ? 'v2LmTex' : 'texture2D'));
+    }
     if (!sun) shader.fragmentShader = shader.fragmentShader.replace(NO_SUN, NO_SUN_PATCH);
     else shader.fragmentShader = shader.fragmentShader.replace(SUN_CAP, SUN_CAP_PATCH); // WP33: 照り返しの明るさの上限
     if (pl) {

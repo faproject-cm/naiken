@@ -281,6 +281,18 @@ async function init() {
     MOBILE.applied = { pixelRatio: pr, floorReflect: cfg.floor_reflect ? cfg.floor_reflect.scale : null, bloom: cfg.post.bloom, lightmaps: LMPLAN.set };
     console.log('スマホの既定:', MOBILE.why, JSON.stringify(MOBILE.applied));
   }
+  // WP52: スマホで窓の外を最初の画面と一緒に読むとき（mobile.outside3d_small）は、外の表と形（mobile.outside3d_prefetch の URL）を glb と並べて先に頼む
+  //   （index.html の __boot.prefetch。同じ URL の 1 回目にその結果を渡す。頼まないと glb を解いて材を作った後から読み始めて、最初の画面が 1.5 秒ほど遅れた）
+  if (PROG && MOBILE.on && cfg.mobile && cfg.mobile.outside3d_later && cfg.mobile.outside3d_small && qs.get('o3small') !== '0' && !qs.has('fallback')
+    && window.__boot && window.__boot.prefetch && Array.isArray(cfg.mobile.outside3d_prefetch)) window.__boot.prefetch(cfg.mobile.outside3d_prefetch);
+  // WP52: 床の映り込みの見比べ用（?frexp=<露出>・?frrooms=all|near|room・?frkeep=0）。既定は config.json の floor_reflect.exp_ref・rooms・keep
+  if (cfg.floor_reflect) {
+    const o = {};
+    if (qs.get('frexp') !== null && Number.isFinite(Number(qs.get('frexp')))) o.exp_ref = Number(qs.get('frexp'));
+    if (qs.get('frrooms')) o.rooms = qs.get('frrooms');
+    if (qs.get('frkeep') === '0') o.keep = false;
+    cfg.floor_reflect = { ...cfg.floor_reflect, ...o };
+  }
   // WP35 B: KTX2 の組を使うときだけ KTX2Loader を読む（three と同じ CDN の examples/jsm/libs/basis/ から変換の道具を読む）。読めなければ JPG で続ける
   let ktx2 = null;
   if (LMPLAN.def && (LMPLAN.def.format || LMPLAN.L.format || 'ktx2') === 'ktx2' && !qs.has('fallback')) {
@@ -379,9 +391,13 @@ async function init() {
   // WP49: 窓の外の組が遠い物（焼いた街 ?outside=cg の建物・地面。〜200m）を持つときは、カメラの far をその値まで延ばす（今は 60m）。
   //   z ファイティングは近い面（near 0.05）でほぼ決まり、far 60 → 400 で 1m 先の深さの細かさは 0.1% しか変わらない（outside_cg/README.md）
   const applyOutsideFar = (o) => { if (o && o.enabled && !qs.get('camfar') && o.camFar > camera.far) { camera.far = o.camFar; applyFov(); } };
-  if (!qs.has('fallback') && !O3_LATER) {
+  // WP52（2026-12-09）: スマホで mobile.outside3d_small が true なら、窓の外の CG を小さい絵（縦横 1/8）で最初の画面と一緒に読み、最初の画面の後で本番の絵に差し替える
+  //   （今までは最初の画面の後まで「仮の景色の板」で、読めた所で別の絵（CG）に入れ替わるのが見えた。依頼者「外の風景も、最初と動いた時に結構ブレる」）。
+  //   形・明るさ・かすみは最初から本番と同じで、差し替えは細かくなるだけ。?o3small=0 で今までどおり（O3_LATER）
+  const O3_SMALL = O3_LATER && !!(cfg.mobile && cfg.mobile.outside3d_small) && qs.get('o3small') !== '0';
+  if (!qs.has('fallback') && (!O3_LATER || O3_SMALL)) {
     try {
-      outside3d = await loadOutside3d({ scene, room, config: cfg, qs });
+      outside3d = await loadOutside3d({ scene, room, config: cfg, qs, small: O3_SMALL, aniso: renderer.capabilities.getMaxAnisotropy() }); // WP52: 外の絵の異方性は端末の最大
       applyOutsideFar(outside3d); // WP49
       outAdaptSet(outside3d, cfg); // WP48c
       logOutside();
@@ -389,8 +405,14 @@ async function init() {
   }
   // WP46: 最初の画面の後で窓の外を読む（O3_LATER のとき）。済んだら __v2.timing.outside3d
   async function outsideLater() {
+    if (O3_SMALL) { // WP52: 小さい絵で読んである → 本番の絵に差し替えるだけ
+      try { if (outside3d && outside3d.upgrade) { const n = await outside3d.upgrade({ renderer, tick: nextFrame }); console.log(`窓の外の絵を本番に差し替えた: ${n} 枚・${outside3d.upgradeMs}ms`); } }
+      catch (e) { console.warn('窓の外の本番の絵に差し替えられない（小さい絵のまま続ける）', e); }
+      mark('outside3d');
+      return;
+    }
     try {
-      const st = await loadOutside3d({ scene, room, config: cfg, qs });
+      const st = await loadOutside3d({ scene, room, config: cfg, qs, aniso: renderer.capabilities.getMaxAnisotropy() }); // WP52: 異方性は端末の最大
       // ここまでの間に描いてはいない（loadOutside3d の最後の同期の部分から続けて動く）。景色の網を隠し、隠された板を戻してから、網のシェーダーを裏で作る
       const olds = [];
       if (st.enabled && st.group) {
@@ -1140,8 +1162,20 @@ function setPrLevels(top) { // WP35 C: 描く倍率の段（top から × 0.85 �
   for (let p = top, k = 0; k < 6; k++, p *= 0.85) { if (p < PR_MIN - 1e-6 && dyn.levels.length) break; dyn.levels.push(+Math.max(PR_MIN, p).toFixed(3)); if (p <= PR_MIN) break; }
 }
 setPrLevels(PR_MAX);
+// WP52（2026-12-09）: スマホは描く倍率を 0.5 秒かけて 3 回に分けて変える（PR_RAMP。毎コマの frame で進める）。一度に変えると画面のぼけ方が急に変わって見えた
+const PR_RAMP = { on: false, from: 1, to: 1, t: 0, k: 0, s: 0.5, n: 3 };
+function prRampStep(dt) {
+  if (!PR_RAMP.on) return;
+  PR_RAMP.t += dt;
+  const k = Math.min(PR_RAMP.n, Math.floor(PR_RAMP.t / (PR_RAMP.s / PR_RAMP.n)) + 1);
+  if (k === PR_RAMP.k) return;
+  PR_RAMP.k = k; renderer.setPixelRatio(+(PR_RAMP.from + ((PR_RAMP.to - PR_RAMP.from) * k) / PR_RAMP.n).toFixed(3)); resize();
+  if (k >= PR_RAMP.n) PR_RAMP.on = false;
+}
 function setDyn(i, why) {
-  const was = renderer.getPixelRatio(); dyn.i = i; renderer.setPixelRatio(dyn.levels[i]); resize();
+  const was = renderer.getPixelRatio(); dyn.i = i;
+  if (MOBILE.on && !CAPTURE && !qs.has('noramp')) Object.assign(PR_RAMP, { on: true, from: was, to: dyn.levels[i], t: 0, k: 0 }); // WP52
+  else { renderer.setPixelRatio(dyn.levels[i]); resize(); }
   const msg = `描く倍率 ${was} → ${dyn.levels[i]}（${why}）`; dyn.log.push(msg); if (dyn.log.length > 20) dyn.log.shift(); console.log('速さの調整', msg);
 }
 // 戻り値: true = 解像度で対処した（段①〜④は見送る）
@@ -1171,7 +1205,8 @@ function qualityState() {
     lite: refl ? refl.lite : null, mirrorsDrawn: refl ? refl.active : 0, target: Q_FPS, log: quality.log.slice(),
     lightmaps: { set: LMPLAN.set, gpuMB: LMPLAN.gpuMB, formats: LMPLAN.formats, support: LMPLAN.support || null }, mobile: MOBILE.on, // WP35
     hold: { on: MOBILE.on && !qs.has('nohold'), want: HOLD.want ? { ...HOLD.want } : null, log: HOLD.log.slice(), still: +(performance.now() / 1000 - HOLD.lastMove).toFixed(2) }, // WP48
-    msaa: { n: MSAA.n, max: MSAA.max, fxaa: MSAA.fxaa, why: MSAA.why, log: MSAA.log.slice() } }; // WP48b
+    msaa: { n: MSAA.n, max: MSAA.max, fxaa: MSAA.fxaa, why: MSAA.why, log: MSAA.log.slice() }, // WP48b
+    fix: MOBILE.on ? { on: QFIX.on, done: QFIX.done, fs: QFIX.fs.slice(), level: QFIX.level } : null }; // WP52
 }
 const qlog = (msg) => { quality.log.push(msg); console.log('速さの調整', msg); };
 // WP48b（2026-12-09）: スマホは、部屋を描く主の描き先（仕上げの前の HDR の描画先）を MSAA 4 倍にする。
@@ -1252,6 +1287,11 @@ function stepQuality(f) {
 //   下げるのは 2 回続けて DYN_LO 未満のとき。上げるのは描く倍率だけで、動いている間に測った fps が DYN_HI 以上の回が 3 回続いたとき（止まっている間の速さでは上げない＝行ったり来たりしない）。
 //   上げてすぐ落ちたら戻してその段へは 30 秒上げない・下げても効かなければ戻す、は今までと同じ（どちらも止まってから当てる）。PC と ?nohold は今までどおり。
 const HOLD = { s: 1.0, lastMove: -1e9, moving: false, want: null, log: [] };
+// WP52（2026-12-09）: スマホは、画質の段（①鏡・まぶしさ・床の映り込みの解像度を半分／③太陽・床の映り込みを切る／④映り込みを切る）を途中で変えない。
+//   依頼者（12/09 iPhone）「光を反射させるのはめっちゃいいけど、急に消えると不自然」。歩いて止まった所で ③④ が入ると、床の映り込みが急に消えていた。
+//   全部そろった後の最初の 2 回（4 秒）の fps の速い方で 1 回だけ決め（30fps 未満なら ①。③④ は使わない）、その後は描く倍率だけを止まっている時に 0.5 秒かけて変える。
+//   ?qstep で今までどおり（段も途中で下げる）。PC は今までどおり
+const QFIX = { on: !qs.has('qstep'), done: false, fs: [], level: null };
 function mobileWant(f, moved) {
   const now = dyn.clock, last = qs.has('fixres') ? 0 : dyn.levels.length - 1; // ?fixres: 描く倍率は動かさない（段だけ）
   if (dyn.lastDown) { // 前に描く倍率を下げた: 効いたか
@@ -1263,6 +1303,7 @@ function mobileWant(f, moved) {
     if (++quality.slow < 2) return null;
     quality.slow = 0;
     if (dyn.raisedAt >= 0 && now - dyn.raisedAt <= 3 * Q_WIN + 0.5 && dyn.i < last) { dyn.block.set(dyn.i, now + 30); dyn.raisedAt = -1; return { kind: 'pr', i: dyn.i + 1, why: `上げたら ${f.toFixed(0)}fps に落ちたので戻す` }; }
+    if (QFIX.on) return !dyn.noHelp && dyn.i < last ? { kind: 'pr', i: dyn.i + 1, down: true, f, why: `${f.toFixed(0)}fps` } : null; // WP52: 段は変えない（描く倍率だけ）
     if (quality.level < 1) return { kind: 'q', to: 1, f };
     if (quality.level < 3) return { kind: 'q', to: 3, f };
     if (!dyn.noHelp && dyn.i < last) return { kind: 'pr', i: dyn.i + 1, down: true, f, why: `${f.toFixed(0)}fps` };
@@ -1299,7 +1340,16 @@ function monitorQuality(raw) {
   const moved = quality.mv / Math.max(1, quality.dts.length);
   const s = quality.dts.sort((a, b) => a - b), f = 1 / Math.max(1e-4, s[s.length >> 1]);
   quality.fps = f; quality.t = 0; quality.dts = []; quality.mv = 0;
-  if (MOBILE.on && !qs.has('nohold')) { const w = mobileWant(f, moved); if (w) HOLD.want = w; return; } // WP48（?nohold で今までどおり）
+  if (MOBILE.on && !qs.has('nohold')) {
+    if (QFIX.on && !QFIX.done) { // WP52: 最初の 2 回（4 秒）の fps の速い方で段を 1 回だけ決める（読み込み直後の一時的な重さで下げないため）（30fps 未満なら ①＝鏡・まぶしさ・床の映り込みの解像度を半分）。止まってから当てる
+      QFIX.fs.push(+f.toFixed(1)); if (QFIX.fs.length < 2) return;
+      QFIX.done = true; const fm = Math.max(...QFIX.fs); QFIX.level = fm < DYN_LO ? 1 : 0;
+      qlog(`最初の段を ${QFIX.level} に決めた（${QFIX.fs.join('・')}fps。この後は段を変えず、描く倍率だけを止まっている時に変える）`);
+      if (QFIX.level > 0) HOLD.want = { kind: 'q', to: QFIX.level, f: fm, why: '最初に決めた段' };
+      return;
+    }
+    const w = mobileWant(f, moved); if (w) HOLD.want = w; return;
+  } // WP48（?nohold で今までどおり）
   // WP33: まず描く解像度で合わせる（下げたら 1 秒待ってから測る）
   const pr0 = renderer.getPixelRatio();
   if (dynResolution(f)) { if (renderer.getPixelRatio() !== pr0) quality.t = -1.0; quality.slow = 0; return; }
@@ -1450,6 +1500,7 @@ function frame(time) {
   if (sunRamp && sunInfo) { sunRamp.t += dt; const k = Math.min(1, sunRamp.t / 0.6); sunInfo.light.intensity = sunRamp.full * k; if (k >= 1) sunRamp = null; } // WP35: 太陽の照り返しを 0.6 秒で上げる
   if (upgrading) { quality.dts.length = 0; return; } // WP33: 後から読む所の仕上げ中（シェーダーを作っている間）は描かない。前のコマが見えたまま
   if (!TM.f1) mark('f1'); // 最初のコマ（確かめ用）
+  prRampStep(dt); // WP52: 描く倍率を 0.5 秒かけて変える途中
   if (ae) ae.update(dt, !pano || pano.mode === '3d'); // 自動露出（写真を見ている間は測らない）
   if (!TM.f1ae) mark('f1ae');
   draw(dt);

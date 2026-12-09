@@ -16,6 +16,13 @@
 //   ・窓の外の景色は窓のガラス（_pane）ごしに見える所だけに描く（ガラスがステンシルに 1 を書き、景色はその後で 1 の所だけ描く）。
 //     景色 = outside3d の物と ?outside=flat の景色の板（deco_outside_*）。景色だけの層 OUT_LAYER に入れ、2 回目の描画でその層だけを描く。
 //     描く物と回数は今までと同じ（景色を後ろに回すだけ。OUTSIDE_VIA_PANES = false で今までどおり全部に描く）
+// WP52（2026-12-09）: 歩く場所で床の映り込みが変わる・急に消えるのを直す（依頼者 12/09 14:18「廊下は床に廊下がくっきり映るのに、リビング側に入ると消えて明るい点だけ」）。
+//   ・暗い物を消すしきい値（lo〜hi）は「露出を掛けた後の明るさ」で見ていたので、自動露出が高い廊下（約 2.1）では壁まで映り、低い LD（約 0.7）では窓・日だまりだけになっていた。
+//     → 露出は決まった値 exp_ref（config.json の floor_reflect.exp_ref）で掛ける（どこでも同じ物が同じ強さで映る）。0 なら今までどおり今の露出。
+//   ・描く物を「今いる部屋の箱」の層だけにしていたので、扉をまたぐ瞬間（部屋 6 → なし → 0）に映る中身が入れ替わって跳ねた。
+//     → rooms: 'all'（既定）なら全部の部屋の物を描く。'near' なら、足元から near_m 以内の部屋の層を全部足す（境の前後で両方の部屋が映る）。'room' で今までどおり。
+//   ・カーペット（平面の映り込みの床でない所）に立つと平面の映り込みを切っていたので、洋室・主寝室に入った瞬間に廊下の床の映り込みが消えた。
+//     → keep（既定 true）なら、最後に立った映り込みの床の高さのまま続ける（高さが 0.15m 以上違う所だけ切る）。
 import * as THREE from 'three';
 import { patchGloss, planarUniforms } from './materials_v2.js';
 
@@ -37,6 +44,7 @@ export function setupFloorReflection({ renderer, scene, room, walker, refl = nul
     hole: num(cfg.hole, planarUniforms.v2PlanarHole.value), // WP42: 穴の所の戻し先（今までの映り込みを読む粗さ。< 0 で映り込みなし）
     fill: num(cfg.fill, planarUniforms.v2PlanarFill.value), // WP42e: 穴を埋めるミップの段（0 で埋めない）
     out: num(cfg.out, planarUniforms.v2PlanarOut.value), // WP42c: 範囲の外の床（0 = 今までの映り込み・0〜1 = その粗さでぼかす・2 = 平面の映り込み）
+    expRef: num(cfg.exp_ref, 0), rooms: ['all', 'near', 'room'].includes(cfg.rooms) ? cfg.rooms : 'all', nearM: num(cfg.near_m, 1.5), keep: cfg.keep !== false, lastY: null, // WP52
   };
   const re = new RegExp(cfg.match || '^(floor_|tile_entry)');
   const U = planarUniforms;
@@ -126,10 +134,14 @@ export function setupFloorReflection({ renderer, scene, room, walker, refl = nul
   // 毎コマ（描く前）: 折り返したカメラで描き、床の材が使う行列と高さを入れる
   function update(camera) {
     if (!st.enabled || !meshes.length) return off();
-    const y = walker.pos.y;
+    let y = walker.pos.y;
     camera.updateMatrixWorld();
     C.setFromMatrixPosition(camera.matrixWorld);
-    if (C.y < y + 0.05 || !floorUnder(walker.pos.x, y, walker.pos.z)) return off();
+    if (!floorUnder(walker.pos.x, y, walker.pos.z)) { // WP52: カーペットの上でも、最後に立った映り込みの床の高さで続ける（keep）
+      if (!st.keep || st.lastY === null || Math.abs(y - st.lastY) > 0.15) return off();
+      y = st.lastY;
+    } else st.lastY = y;
+    if (C.y < y + 0.05) return off();
     resize();
     // three の Reflector と同じ: 床の面で折り返したカメラ
     P.set(C.x, y, C.z);
@@ -142,7 +154,12 @@ export function setupFloorReflection({ renderer, scene, room, walker, refl = nul
     vcam.lookAt(target);
     vcam.near = camera.near; vcam.far = Math.min(camera.far, st.far);
     const ri = roomAt(walker.pos.x, y, walker.pos.z);
-    if (ri >= 0) vcam.layers.set(ROOM_LAYER0 + ri); else vcam.layers.set(0);
+    if (st.rooms === 'all') vcam.layers.set(0); // WP52: 全部の物（部屋をまたいでも映る中身が変わらない）
+    else if (st.rooms === 'near' && roomBoxes.length) { // WP52: 足元から nearM 以内の部屋の層を全部
+      let mask = 0; const px = walker.pos.x, pz = walker.pos.z, e = st.nearM;
+      roomBoxes.forEach((b, i) => { if (px >= b.min.x - e && px <= b.max.x + e && pz >= b.min.z - e && pz <= b.max.z + e) mask |= 1 << (ROOM_LAYER0 + i); });
+      if (mask) vcam.layers.mask = mask; else vcam.layers.set(0);
+    } else if (ri >= 0) vcam.layers.set(ROOM_LAYER0 + ri); else vcam.layers.set(0);
     st.room = ri;
     if (ri >= 0) { const b = roomBoxes[ri]; U.v2PlanarBox.value.set(b.min.x - USE_MARGIN_M, b.min.z - USE_MARGIN_M, b.max.x + USE_MARGIN_M, b.max.z + USE_MARGIN_M); }
     else U.v2PlanarBox.value.set(-1e5, -1e5, 1e5, 1e5);
@@ -188,7 +205,7 @@ export function setupFloorReflection({ renderer, scene, room, walker, refl = nul
       for (const [m, [c, em]] of keep) { if (c) m.color.copy(c); if (em) m.emissive.copy(em); }
       keep.clear();
     }
-    U.v2PlanarY.value = y; U.v2PlanarOn.value = 1; U.v2PlanarExp.value = renderer.toneMappingExposure; st.active = true;
+    U.v2PlanarY.value = y; U.v2PlanarOn.value = 1; U.v2PlanarExp.value = st.expRef > 0 ? st.expRef : renderer.toneMappingExposure; st.active = true; // WP52: しきい値の露出は決まった値（exp_ref）
   }
   return {
     state: st, update, rt,

@@ -103,10 +103,13 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
   return m;
 }
 
+// WP52（2026-12-09）: 異方性は loadOutside3d({ aniso }) の値（viewer.js が端末の最大 renderer.capabilities.getMaxAnisotropy() を渡す）。渡されなければ今までどおり 4。
+//   mip は TextureLoader の既定（generateMipmaps・LinearMipmapLinearFilter）のまま
+let TEX_ANISO = 4;
 function loadTex(loader, url, srgb) {
   return new Promise((res, rej) => loader.load(url, (t) => {
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    t.anisotropy = 4; t.needsUpdate = true; res(t);
+    t.anisotropy = TEX_ANISO; t.needsUpdate = true; res(t);
   }, undefined, rej));
 }
 
@@ -163,7 +166,11 @@ function farPlane(box, axis) {
   return g;
 }
 
-export async function loadOutside3d({ scene, room, config = {}, qs = null } = {}) {
+// WP52（2026-12-09）: small: true なら、組 cg の絵を小さい物（manifest の cg.small_dir。既定 's/'。同じ名前で縦横 1/8）で読む（最初の画面と一緒に読むため）。
+//   戻り値の st.upgrade({ renderer, tick }) で本番の絵を読み、1 コマに 1 枚ずつ GPU に上げてから差し替える（形・色の倍率・かすみは同じ＝細かくなるだけ）。
+//   小さい絵が無い組（small_dir の絵が読めない）は、本番の絵で読む（今までどおり）。
+export async function loadOutside3d({ scene, room, config = {}, qs = null, small = false, aniso = 0 } = {}) {
+  if (Number(aniso) > 0) TEX_ANISO = Math.round(Number(aniso)); // WP52
   const q = qs || new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
   const c = Object.assign({}, DEF, (config && config.outside3d) || {});
   const st = { enabled: false, reason: '', dirs: [], layers: [], verts: 0, tris: 0, hidden: [], ms: 0, cfg: c };
@@ -179,7 +186,7 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null } = {}
   const res = await fetch(dir + c.manifest, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${c.manifest} HTTP ${res.status}`);
   const man = await res.json();
-  if (man.cg) return loadCg({ man, dir, c, st, room, scene, t0 }); // WP49: 焼いた街の組（grid は無い）
+  if (man.cg) return loadCg({ man, dir, c, st, room, scene, t0, small }); // WP49: 焼いた街の組（grid は無い）。WP52: small
   const gres = await fetch(dir + man.grid);
   if (!gres.ok) throw new Error(`${man.grid} HTTP ${gres.status}`);
   // スマホ用の共有ページ（Artifact）は .bin を置けないので base64 の文字で置く
@@ -264,14 +271,22 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null } = {}
 //   スマホ用の共有ページは .bin を置けないので mesh を 'cg.bin.b64.txt'（base64 の文字）にした manifest を使う（work/outside_cg/export_cg.py が phone/ に書く）。
 //   材は今の層と同じ makeMaterial（MeshBasic・かすみ）。明るさ = 絵 × enc × cg.gain × config の gain（AgX の前）。光の計算はしない。
 //   奥の面（深さを書かない・renderOrder 0）の後に描くため renderOrder は cg.render_order（1）。網は room の子・mark は今の層と同じ（映り込み・床の映り込み・影を落とさない・押す判定に関わらない）。
-async function fetchBin(url) {
+// WP52: gzUrl（manifest の cg.mesh_gz。gzip してから base64 にした物）があり、ブラウザが gzip を戻せるならそちらを読む（スマホの最初の画面の前に読むので小さく。1.0MB → 0.5MB）
+const b64u8 = (txt) => { const bin = atob(txt.replace(/\s+/g, '')); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; };
+async function fetchBin(url, gzUrl = null) {
+  if (gzUrl && typeof DecompressionStream === 'function') {
+    try {
+      const g = await fetch(gzUrl);
+      if (g.ok) return await new Response(new Blob([b64u8(await g.text())]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    } catch (e) { console.warn('窓の外の形（gzip）を戻せない。gzip なしで読む', e); }
+  }
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url} HTTP ${r.status}`);
   if (/\.b64\.txt$/.test(url)) { const bin = atob((await r.text()).replace(/\s+/g, '')); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8.buffer; }
   return r.arrayBuffer();
 }
 
-async function loadCg({ man, dir, c, st, room, scene, t0 }) {
+async function loadCg({ man, dir, c, st, room, scene, t0, small = false }) {
   st.set = 'cg';
   const hideRe = new Set(c.hide || ['deco_outside_W', 'deco_outside_N', 'deco_outside_S', 'deco_outside_E']);
   const olds = [];
@@ -296,20 +311,27 @@ async function loadCg({ man, dir, c, st, room, scene, t0 }) {
     mesh.castShadow = false; mesh.receiveShadow = false;
   };
   const C = man.cg, F = man.far;
+  // WP52: 小さい絵（small）の置き場。読めなければ本番の絵
+  const sdir = small ? String(C.small_dir || 's/').replace(/\/?$/, '/') : '';
+  const alphaTex = (name) => loadTex(loader, dir + name, false).then((t) => { t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping; return t; });
+  const pick = (load, name) => (sdir ? load(sdir + name).catch(() => { st.smallMiss = (st.smallMiss || 0) + 1; return load(name); }) : load(name));
   // 形と絵を並べて読む
   const [buf, farTex, maps, alphas] = await Promise.all([
-    fetchBin(dir + C.mesh),
-    F ? tex(F.tex) : Promise.resolve(null),
-    Promise.all(C.groups.map((g) => tex(g.tex))),
+    fetchBin(dir + C.mesh, C.mesh_gz ? dir + C.mesh_gz : null), // WP52: mesh_gz
+    F ? pick(tex, F.tex) : Promise.resolve(null),
+    Promise.all(C.groups.map((g) => pick(tex, g.tex))),
     // WP49 c6: 透明の切り抜きのあるまとまり（trees の葉の板）は白黒の絵 g.alpha も読む（色の絵とは別。sRGB にしない）
-    Promise.all(C.groups.map((g) => (g.alpha ? loadTex(loader, dir + g.alpha, false).then((t) => { t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping; return t; }) : null))),
+    Promise.all(C.groups.map((g) => (g.alpha ? pick(alphaTex, g.alpha) : null))),
   ]);
+  const mats = []; // WP52: まとまりごとの材（st.upgrade で絵を差し替える）
+  let farMatRef = null;
   const k0 = num(C.gain, 1);
   if (F) {
     const farMat = makeMaterial({ map: farTex, transparent: false, gain: gain * k0 * num(F.enc, 1), shared, far: {
       type: 'pano', C0: v3(F.C0), R: F.R, f: F.f, cy: F.cy, yawMax: F.yaw_max, pxDeg: F.px_per_deg, w: F.size[0], h: F.size[1],
     } });
     farMat.userData.o3k = k0 * num(F.enc, 1);
+    farMatRef = farMat;
     for (const [nm, ax] of [['W', [-1, 0, 0]], ['N', [0, 0, -1]], ['S', [0, 0, 1]], ['E', [1, 0, 0]]]) {
       const fm = new THREE.Mesh(farPlane(man.box_m, ax), farMat);
       fm.name = `deco_outside3d_far_${nm}`; fm.userData.name = fm.name; mark(fm, farMat);
@@ -337,6 +359,7 @@ async function loadCg({ man, dir, c, st, room, scene, t0 }) {
     const mat = makeMaterial({ map: maps[i], alphaMap: alphas[i], transparent: false, gain: gain * k, shared });
     if (alphas[i]) mat.alphaTest = num(g.alpha_test, 0.5); // 葉の板: 切り抜き（0.5 で捨てる・両面は makeMaterial の DoubleSide のまま）
     mat.userData.o3k = k;
+    mats[i] = mat;
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.fromArray(g.center); mesh.scale.fromArray(g.half);
     mesh.name = `deco_outside3d_cg_${g.id}`; mesh.userData.name = mesh.name;
@@ -353,5 +376,25 @@ async function loadCg({ man, dir, c, st, room, scene, t0 }) {
   st.setGain = (g2) => { for (const o of group.children) o.material.color.setScalar(g2 * num(o.material.userData.o3k, 1)); st.gain = g2; };
   st.setHaze = (max, m, start) => { if (Number.isFinite(max)) shared.uO3HazeMax.value = max; if (Number.isFinite(m)) shared.uO3HazeM.value = m; if (Number.isFinite(start)) shared.uO3HazeStart.value = start; };
   st.gain = gain;
+  // WP52: 小さい絵で読んだときは、本番の絵に差し替える道具（1 コマに 1 枚ずつ GPU に上げてから入れ替える。tick = 次のコマを待つ）
+  st.small = !!sdir;
+  st.upgrade = !sdir ? null : async ({ renderer = null, tick = null } = {}) => {
+    const t1 = performance.now();
+    const [farT, mapsT, alphasT] = await Promise.all([
+      F ? tex(F.tex) : Promise.resolve(null),
+      Promise.all(C.groups.map((g) => tex(g.tex))),
+      Promise.all(C.groups.map((g) => (g.alpha ? alphaTex(g.alpha) : null))),
+    ]);
+    const jobs = [];
+    if (farMatRef && farT) jobs.push([farMatRef, 'map', farT]);
+    C.groups.forEach((g, i) => { if (mats[i] && mapsT[i]) jobs.push([mats[i], 'map', mapsT[i]]); if (mats[i] && alphasT[i]) jobs.push([mats[i], 'alphaMap', alphasT[i]]); });
+    for (const [m, k, t] of jobs) {
+      if (renderer) { try { renderer.initTexture(t); } catch (e) { /* 描くときに上げる */ } }
+      const old = m[k]; m[k] = t; if (old && old !== t) old.dispose();
+      if (tick) await tick();
+    }
+    st.small = false; st.upgradeMs = Math.round(performance.now() - t1);
+    return jobs.length;
+  };
   return st;
 }

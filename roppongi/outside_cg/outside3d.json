@@ -227,7 +227,8 @@
    }
   ],
   "tris": 28867,
-  "render_order": 1
+  "render_order": 1,
+  "mesh_gz": "cg.bin.gz.b64.txt"
  },
  "dirs": [],
  "sun": [

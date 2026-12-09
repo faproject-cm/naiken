@@ -329,13 +329,19 @@
   "stretch": 2,
   "dist": 1,
   "out": 2,
-  "fill": 0
+  "fill": 0,
+  "exp_ref": 1.6,
+  "rooms": "all",
+  "keep": true,
+  "_note_wp52": "WP52（12/09）: exp_ref = 暗い物を消すしきい値（lo〜hi）に掛ける露出を決まった値に（今の露出だと、露出の高い廊下では壁まで映り、低い LD では窓だけになった。1.6 = 歩く道の露出の相乗平均）。rooms: all = 全部の部屋の物を映す（部屋をまたいでも中身が変わらない）。keep = カーペットの上でも床の映り込みを続ける"
  },
  "outside3d": {
   "on": true,
   "gain": 1.6,
   "haze_max": 0.15,
   "haze_m": 80,
+  "adapt_k": 0.85,
+  "_note_wp52": "WP52（12/09）: adapt_k = 窓の外の CG の明るさを (基準の露出 ÷ 今の露出)^k 倍にする k（WP48c の既定 0.7 → 0.85。歩くと露出が 0.65〜3.0 で動き、外の明るさが露出^(1−k) で揺れた: 0.7 で 1.58 倍・0.85 で 1.26 倍の幅）",
   "dir": "./outside_cg/",
   "_note_1208": "確認用ページは西の窓を ?outside=photo の組（実写1枚＋電柱・建物の板）で始める。元は ./outside3d/",
   "_note_1209": "12/09 依頼者「写真の外は汚い・バグる、Blenderで組んで」→ 窓の外は WP49 の CG（./outside_cg/）。スマホ用の絵は outside_cg/phone/ の物を make_phone.sh の後に写す"
@@ -389,6 +395,9 @@
   },
   "tex_dir": "tex_m/",
   "outside3d_later": true,
+  "outside3d_small": true,
+  "outside3d_prefetch": ["./outside_cg/outside3d.json", "./outside_cg/cg.bin.gz.b64.txt"],
+  "_note_wp52": "WP52（12/09）: outside3d_small: 窓の外の CG を小さい絵（outside_cg/s/。縦横 1/4。tools/outside_small.py）で最初の画面と一緒に読み、最初の画面の後で本番の絵に差し替える（仮の景色の板から CG に入れ替わるのが見えないように）",
   "first": {
    "lm_size": 512,
    "lm_dir": "lm/",
