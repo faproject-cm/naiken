@@ -12,7 +12,8 @@
 //   ・?vcorr=0 で今までの傾け方（カメラを pitch だけ傾ける＝iPhone の写真と同じ）。実写との照合の絵はこれで撮る。
 import * as THREE from 'three';
 
-export const LENS = { hFov: 88, vMin: 52, vMax: 70, vMaxPortrait: 95, shiftMaxDeg: 25, zoomMin: 0.45, zoomMax: 1.4, vAbsMin: 20, vAbsMax: 110 };
+// WP58（2026-12-10）: 先方「お風呂・一部屋ずつが狭く見える」。物件写真（iPhone 超広角・横 104°）に近づけて hFov 88→100・vMaxPortrait 95→105（vMax 70 はそのまま）
+export const LENS = { hFov: 100, vMin: 52, vMax: 70, vMaxPortrait: 105, shiftMaxDeg: 25, zoomMin: 0.45, zoomMax: 1.4, vAbsMin: 20, vAbsMax: 110 };
 const D2R = Math.PI / 180;
 
 // 縦の画角（度）。aspect = 横÷縦、zoom = tan(縦の半画角) への倍率（ピンチ。1 = 既定）

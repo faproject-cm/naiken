@@ -40,6 +40,15 @@ const DEF = {
   gain: 1.6, haze: [205, 216, 228], haze_m: 80, haze_max: 0.15, cut: 1.25, env_emit: null,
 };
 const num = (v, d) => (v === undefined || v === null || v === '' || !Number.isFinite(Number(v)) ? d : Number(v));
+// WP58（2026-12-10）: 窓の外をぼかす（部屋にピントが合って外がぼけた写真のように）。絵を mip の粗い段に寄せて読む（texture2D の bias = 段の数）＋少し白っぽく（wash）。
+//   config.json の outside3d.blur（段の数。既定 4.5。false・0 でぼかさない）・outside3d.blur_wash（白へ寄せる割合。既定 0.1）。?outblur=0 で今までの見え方、?outblur=3 などで段を変える
+const BLUR_DEF = 4.5, WASH_DEF = 0.1;
+function blurOf(c, q) {
+  let b = c.blur === false ? 0 : c.blur === true || c.blur === undefined ? BLUR_DEF : num(c.blur, BLUR_DEF);
+  if (q && q.has('outblur')) b = num(q.get('outblur'), b);
+  b = Math.max(0, b);
+  return { bias: b, wash: b > 0 ? num(c.blur_wash, WASH_DEF) : 0 };
+}
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
 // 景色の材: MeshBasic（絵の色をそのまま。color = 明るさの倍率）に、かすみと（奥の絵なら）向きから引く色を足す。
@@ -64,7 +73,7 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vO3World;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvO3World = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    const head = `varying vec3 vO3World;\nuniform vec3 uO3Haze;\nuniform float uO3HazeM, uO3HazeMax, uO3HazeStart;\n` + (pano
+    const head = `varying vec3 vO3World;\nuniform vec3 uO3Haze;\nuniform float uO3HazeM, uO3HazeMax, uO3HazeStart, uO3Blur, uO3Wash;\n` + (pano
       ? 'uniform vec3 uO3C0;\nuniform float uO3R, uO3F, uO3Cy, uO3YawMax, uO3PxDeg;\nuniform vec2 uO3Img;\n'
       : far ? 'uniform vec3 uO3C, uO3Axis, uO3Right, uO3Up;\nuniform float uO3F, uO3Dist;\nuniform vec2 uO3Ctr, uO3Img;\n' : '');
     // パノラマ: 目からの向きを円柱（C0・R）と交わらせ、その点の yaw（0 = 北(−Z)、+ = 西へ）と高さから絵の位置を出す。範囲の外は近い方の端
@@ -95,9 +104,13 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\n' + head)
       .replace('#include <map_fragment>', `${body}
-      vec4 o3tx = texture2D(map, o3uv);
+      vec4 o3tx = texture2D(map, o3uv, uO3Blur); // WP58: uO3Blur 段だけ粗い mip を読む（外をぼかす）
       o3tx.rgb = mix(o3tx.rgb, uO3Haze, uO3HazeMax * (1.0 - exp(-max(o3dist - uO3HazeStart, 0.0) / uO3HazeM)));
-      diffuseColor *= o3tx;`);
+      o3tx.rgb = mix(o3tx.rgb, vec3(1.0), uO3Wash); // WP58: 少し白っぽく（物件写真の明るく飛んだ外に寄せる）
+      diffuseColor *= o3tx;`)
+      .replace('#include <alphamap_fragment>', `#ifdef USE_ALPHAMAP
+      diffuseColor.a *= texture2D(alphaMap, vAlphaMapUv, uO3Blur * 0.6).g; // WP58: 木の板の切り抜きもぼかす
+      #endif`);
   };
   m.customProgramCacheKey = () => (pano ? 'outside3d_pano' : far ? 'outside3d_far' : 'outside3d_layer');
   return m;
@@ -173,6 +186,7 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null, small
   if (Number(aniso) > 0) TEX_ANISO = Math.round(Number(aniso)); // WP52
   const q = qs || new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
   const c = Object.assign({}, DEF, (config && config.outside3d) || {});
+  c._blur = blurOf(c, q); // WP58
   const st = { enabled: false, reason: '', dirs: [], layers: [], verts: 0, tris: 0, hidden: [], ms: 0, cfg: c };
   if (!config || !config.outside3d || config.outside3d.on === false) { st.reason = 'config.json に outside3d が無い（今の景色の板のまま）'; return st; }
   if (q.get('outside') === 'flat') { st.reason = '?outside=flat（今の景色の板のまま）'; return st; }
@@ -203,7 +217,7 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null, small
   }
   const lin = new THREE.Color().setRGB(c.haze[0] / 255, c.haze[1] / 255, c.haze[2] / 255, THREE.SRGBColorSpace);
   const gain = num(c.gain, DEF.gain);
-  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(c.haze_m, DEF.haze_m) }, uO3HazeMax: { value: num(c.haze_max, DEF.haze_max) }, uO3HazeStart: { value: num(c.haze_start, 0) } };
+  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(c.haze_m, DEF.haze_m) }, uO3HazeMax: { value: num(c.haze_max, DEF.haze_max) }, uO3HazeStart: { value: num(c.haze_start, 0) }, uO3Blur: { value: blurOf(c, q).bias }, uO3Wash: { value: blurOf(c, q).wash } };
   const loader = new THREE.TextureLoader();
   const texCache = new Map();
   const tex = (name, srgb = true, wrapS = THREE.ClampToEdgeWrapping) => {
@@ -300,7 +314,7 @@ async function loadCg({ man, dir, c, st, room, scene, t0, small = false }) {
   const gain = num(c.gain, DEF.gain);
   // WP49 c5: かすみは外の CG の物（outside3d.json の cg.haze: { max, m, start }）を優先。start（m）より近い所はかすませない
   const HZ = (man.cg && man.cg.haze) || {};
-  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(HZ.m, num(c.haze_m, DEF.haze_m)) }, uO3HazeMax: { value: num(HZ.max, num(c.haze_max, DEF.haze_max)) }, uO3HazeStart: { value: num(HZ.start, num(c.haze_start, 0)) } };
+  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(HZ.m, num(c.haze_m, DEF.haze_m)) }, uO3HazeMax: { value: num(HZ.max, num(c.haze_max, DEF.haze_max)) }, uO3HazeStart: { value: num(HZ.start, num(c.haze_start, 0)) }, uO3Blur: { value: c._blur.bias }, uO3Wash: { value: c._blur.wash } };
   const loader = new THREE.TextureLoader();
   const tex = (name) => loadTex(loader, dir + name, true).then((t) => { t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping; return t; });
   const group = new THREE.Group(); group.name = 'deco_outside3d'; group.userData.name = 'deco_outside3d';
@@ -358,6 +372,7 @@ async function loadCg({ man, dir, c, st, room, scene, t0, small = false }) {
     const k = k0 * num(g.enc, 1);
     const mat = makeMaterial({ map: maps[i], alphaMap: alphas[i], transparent: false, gain: gain * k, shared });
     if (alphas[i]) mat.alphaTest = num(g.alpha_test, 0.5); // 葉の板: 切り抜き（0.5 で捨てる・両面は makeMaterial の DoubleSide のまま）
+    if (alphas[i] && c._blur.bias > 0) { mat.alphaTest = Math.min(mat.alphaTest, 0.3); mat.alphaToCoverage = true; } // WP58: ぼかした切り抜きのふちを柔らかく（MSAA の覆い）
     mat.userData.o3k = k;
     mats[i] = mat;
     const mesh = new THREE.Mesh(geo, mat);

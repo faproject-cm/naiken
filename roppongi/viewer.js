@@ -22,7 +22,7 @@ import { createDracoDecoder, loadDracoBrowser, glbExtensions, DRACO_EXT, canGunz
 const CONFIG = {
   glb: './house/house.glb', // config.json が無い・glb の指定が無いときの既定（index.html からの相対パス）
   start: null,                       // 例 { x: 0.6, z: 0.7, yaw: 0 } を書けば自動決定をやめる（config.json の start が優先）
-  eyeHeight: 1.5,
+  eyeHeight: 1.4, // WP58: 1.5→1.4（config.json の eye_height で変えられる。当たり判定の体の高さは別で変えない）
   walkSpeed: 1.2,   // m/s
   bodyRadius: 0.25, // m
   sky: 0x2a2622, // 背景。壁の隙間から見えても目立たない暗色
@@ -264,6 +264,8 @@ async function init() {
   mark('init'); // WP47: 本体の JS が読み終わって動き始めた時刻（ここまでの待ちを見る用）
   const cfg = await loadConfig();
   mark('cfg');
+  if (Number(cfg.eye_height) > 0) CONFIG.eyeHeight = Number(cfg.eye_height); // WP58: 目線の高さ（m）
+  state.eye = CONFIG.eyeHeight;
   if (cfg.title) document.title = cfg.title;
   const probes = cfg.reflect && Array.isArray(cfg.reflect.probes) ? cfg.reflect.probes : [];
   const glbUrl = qs.get('glb') || (window.__glb && window.__glb.url) || cfg.glb || CONFIG.glb;
@@ -1272,6 +1274,7 @@ stickEl.addEventListener('pointerup', stickEnd); stickEl.addEventListener('point
 const TAP_MOVE_PX = 10, TAP_MS = 600; // タップとみなす指の動き（押してから離すまでの合計）と時間
 const ptrs = new Map();
 let pinch0 = 0, zoom0 = 1, lastType = 'mouse';
+const MOUSE_INV = qs.get('mouseinv') !== '0'; // WP58
 canvas.addEventListener('pointerdown', (e) => {
   lastType = e.pointerType;
   canvas.setPointerCapture(e.pointerId);
@@ -1287,11 +1290,12 @@ canvas.addEventListener('pointermove', (e) => {
   if (inter && inter.moving) return; // 収納の前へ移動している間は見回さない
   if (ptrs.size === 1) {
     const k = e.pointerType === 'touch' ? 0.005 : 0.003;
+    const inv = e.pointerType === 'mouse' && MOUSE_INV ? -1 : 1; // WP58: マウスは景色をつかんで引っぱる向き（Street View と同じ）。指は今のまま。?mouseinv=0 で前の向き
     // WP48: 動かし始め（記録が無い・0.1 秒より古い）は、動かす前の向きを 1 回分前の時刻で覚えて起点にする（aimSmooth）
     const te = (e.timeStamp || performance.now()) / 1000, hl = LOOK.h.length ? LOOK.h[LOOK.h.length - 1] : null;
     if (!hl || te - hl.t > 0.1) { LOOK.h.length = 0; lookPush(te - 1 / 60, state.yaw, state.pitch); }
-    state.yaw -= dx * k;
-    state.pitch = Math.max(-1.3, Math.min(1.3, state.pitch - dy * k));
+    state.yaw -= inv * dx * k;
+    state.pitch = Math.max(-1.3, Math.min(1.3, state.pitch - inv * dy * k));
     lookPush(te, state.yaw, state.pitch); // WP48: 時刻つきで覚える（aimSmooth）
   } else if (ptrs.size === 2 && pinch0 > 0) {
     LOOK.h.length = 0;
