@@ -821,11 +821,19 @@ async function xsLoad(s) {
   // 当たり判定: 床 1 枚と四方の壁（見えない箱。扉は閉じているので手前の壁も 1 枚）
   const [W, D, H] = (s.size_m || [1.4, 1.8, 2.3]).map(Number), T = 0.2, hid = new THREE.MeshBasicMaterial({ visible: false });
   const boxAt = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), hid); m.position.set(ox + x, oy + y, oz + z); return m; };
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2), hid); floor.position.set(ox, oy, oz); floor.name = 'xs_floor';
-  const walls = [boxAt(W + 2 * T, H, T, 0, H / 2, -D / 2 - T / 2), boxAt(W + 2 * T, H, T, 0, H / 2, D / 2 + T / 2), boxAt(T, H, D, -W / 2 - T / 2, H / 2, 0), boxAt(T, H, D, W / 2 + T / 2, H / 2, 0)];
-  const hold = new THREE.Group(); hold.name = 'xs_' + s.id; hold.add(g, floor, ...walls); hold.visible = false; scene.add(hold); hold.updateMatrixWorld(true);
+  // WP54: floors_rect（[x0, x1, z0, z1] の床の四角。offset からの m）・walls_box（[x0, x1, z0, z1] の壁・閉じた扉の箱。高さ H）があればそれで作る（廊下＋トランクルーム）
+  let floors, walls;
+  if (Array.isArray(s.floors_rect) && Array.isArray(s.walls_box)) {
+    floors = s.floors_rect.map(([x0, x1, z0, z1], i) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2), hid); f.position.set(ox + (x0 + x1) / 2, oy, oz + (z0 + z1) / 2); f.name = 'xs_floor_' + i; return f; });
+    walls = s.walls_box.map(([x0, x1, z0, z1]) => boxAt(x1 - x0, H, z1 - z0, (x0 + x1) / 2, H / 2, (z0 + z1) / 2));
+  } else {
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2), hid); floor.position.set(ox, oy, oz); floor.name = 'xs_floor';
+    floors = [floor];
+    walls = [boxAt(W + 2 * T, H, T, 0, H / 2, -D / 2 - T / 2), boxAt(W + 2 * T, H, T, 0, H / 2, D / 2 + T / 2), boxAt(T, H, D, -W / 2 - T / 2, H / 2, 0), boxAt(T, H, D, W / 2 + T / 2, H / 2, 0)];
+  }
+  const hold = new THREE.Group(); hold.name = 'xs_' + s.id; hold.add(g, ...floors, ...walls); hold.visible = false; scene.add(hold); hold.updateMatrixWorld(true);
   s.group = hold; s.visual = g;
-  s.walker = new Walker({ floors: [floor], colliders: walls, radius: CONFIG.bodyRadius });
+  s.walker = new Walker({ floors, colliders: walls, radius: CONFIG.bodyRadius });
   s.loadMs = Math.round(performance.now() - t0);
 }
 async function xsEnter(s) {
@@ -881,6 +889,16 @@ function xsMapShow(s, on) {
   XS.map.style.display = on ? 'block' : 'none';
   if (!on) return;
   $('xsmap-t').textContent = s.map_label || s.name || s.id;
+  if (Array.isArray(s.floors_rect)) { // WP54: 床の四角を並べた B1 の形と、302 の印（map_mark: [x, z, 名前]）
+    const R = s.floors_rect, bx0 = Math.min(...R.map((r) => r[0])), bx1 = Math.max(...R.map((r) => r[1])), bz0 = Math.min(...R.map((r) => r[2])), bz1 = Math.max(...R.map((r) => r[3]));
+    const S = 120, k = (S - 16) / Math.max(bx1 - bx0, bz1 - bz0), ox0 = (S - (bx1 - bx0) * k) / 2 - bx0 * k, oz0 = (S - (bz1 - bz0) * k) / 2 - bz0 * k;
+    const sv = $('xsmap-s'); sv.setAttribute('width', S); sv.setAttribute('height', S);
+    const mk = s.map_mark || null;
+    sv.innerHTML = R.map(([x0, x1, z0, z1]) => `<rect x="${(ox0 + x0 * k).toFixed(1)}" y="${(oz0 + z0 * k).toFixed(1)}" width="${((x1 - x0) * k).toFixed(1)}" height="${((z1 - z0) * k).toFixed(1)}" fill="rgba(255,255,255,.18)"/>`).join('')
+      + (mk ? `<circle cx="${(ox0 + mk[0] * k).toFixed(1)}" cy="${(oz0 + mk[1] * k).toFixed(1)}" r="4" fill="#ffb400"/><text x="${(ox0 + mk[0] * k + 6).toFixed(1)}" y="${(oz0 + mk[1] * k + 4).toFixed(1)}" fill="#ffb400" font-size="11" font-weight="700">${mk[2] || ''}</text>` : '')
+      + '<circle id="xsmap-p" r="4.5" fill="#ff5a36" stroke="#fff" stroke-width="1.5"/><path id="xsmap-v" fill="rgba(255,90,54,.35)"/>';
+    XS.mapK = { k, cx: ox0, cy: oz0 }; xsMapUpdate(); return;
+  }
   const [W, D] = (s.size_m || [1.4, 1.8]).map(Number), k = 80 / Math.max(W, D), w = W * k, h = D * k, x0 = (96 - w) / 2, y0 = (96 - h) / 2;
   const dw = Math.min(W * 0.6, 0.8) * k;
   $('xsmap-s').innerHTML = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="2"/>`
