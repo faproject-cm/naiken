@@ -20,10 +20,11 @@
   },
   "door": {
    "sill": 0,
-   "head": 2050,
+   "head": 2150,
    "mat": "frame_wood",
    "floor_mat": "floor_maple",
-   "zf": 0
+   "zf": 0,
+   "_wp60": "WP60(2026-12-10): 2050→2150。写真の物差しで測った額縁の外の上端 リビング 2242(8613・スイッチ板)・主寝室の WIC 2190(8741・スイッチ板)の重み付き平均 約2225 − 額縁 75。浴室(D-UB 1950)・洗面(D-PWD 2050)は個別の値"
   },
   "open": {
    "sill": 0,
@@ -255,7 +256,7 @@
   },
   "PWD": {
    "name": "洗面室",
-   "zc": 2300,
+   "zc": 2130,
    "poly": [
     [
      1055,
@@ -291,7 +292,8 @@
     ]
    ],
    "wall_mat": "tile_white",
-   "floor_dir": "y"
+   "floor_dir": "y",
+   "_wp60": "WP60(2026-12-10): 2300→2130。8651 の北の壁のタイル(100×200)の段を床から天井まで数えて 2134(○)"
   },
   "HALL1": {
    "name": "廊下（玄関側）",
@@ -398,7 +400,7 @@
   },
   "BR1": {
    "name": "洋室1",
-   "zc": 2500,
+   "zc": 2360,
    "floor_mat": "carpet",
    "poly": [
     [
@@ -434,7 +436,8 @@
      ],
      "kind": "ceiling"
     }
-   ]
+   ],
+   "_wp60": "WP60(2026-12-10): 2500→2360(△)。8685 で扉の額縁の上〜天井 137(スイッチ板の物差し)＋額縁の上端を既定の扉 2225 と見た値"
   },
   "BR2": {
    "name": "洋室2",
@@ -724,7 +727,9 @@
    "rooms": [
     "PWD",
     "HALL2"
-   ]
+   ],
+   "head": 2050,
+   "_wp60": "WP60(2026-12-10): 洗面室の天井を 2130 にしたので、既定の 2150 にすると額縁(2225)が天井を抜ける。測っていないので前の 2050 のまま"
   },
   {
    "id": "D-UB",
@@ -1922,7 +1927,7 @@
  "doors": [
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -1943,11 +1948,12 @@
    ],
    "angle_deg": 0,
    "collide": true,
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -1968,7 +1974,8 @@
    ],
    "angle_deg": 0,
    "collide": true,
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
@@ -1997,7 +2004,7 @@
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -2018,11 +2025,12 @@
    ],
    "angle_deg": 0,
    "collide": true,
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -2043,7 +2051,8 @@
    ],
    "angle_deg": 0,
    "collide": true,
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 30,
@@ -2072,7 +2081,7 @@
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "glass1panel1",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -2094,11 +2103,12 @@
    "angle_deg": 0,
    "collide": true,
    "_note": "親扉。8613: 上が縦長のガラス、下にパネル1枚",
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "glass1panel1",
    "mat": "frame_wood",
    "handle": "none",
@@ -2120,11 +2130,12 @@
    "angle_deg": 0,
    "collide": true,
    "_note": "子扉(閉)。w_mm=null は開口の残り(親扉の分を引く) / WP32(2026-12-07): 開けて焼く(旧名 door_LD_b・閉 → leaf_ と同じ 90°・当たり判定なし。開く向きは前のまま)",
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -2146,11 +2157,12 @@
    "angle_deg": 0,
    "collide": true,
    "_note": "閉。開く向き・蝶番の側は写真で未確認(見積もり) / WP32(2026-12-07): 開けて焼く(旧名 door_LAV1・閉 → leaf_ と同じ 90°・当たり判定なし。開く向きは前のまま)",
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -2172,11 +2184,12 @@
    "angle_deg": 0,
    "collide": true,
    "_note": "閉。開く向きは見積もり / WP32(2026-12-07): 開けて焼く(旧名 door_STO・閉 → leaf_ と同じ 90°・当たり判定なし。開く向きは前のまま)",
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
-   "h_mm": 2030,
+   "h_mm": 2130,
    "style": "panel2",
    "mat": "frame_wood",
    "handle": "lever_brass",
@@ -2198,7 +2211,8 @@
    "angle_deg": 0,
    "collide": true,
    "_note": "閉。開く向きは見積もり / WP32(2026-12-07): 開けて焼く(旧名 door_LAV2・閉 → leaf_ と同じ 90°・当たり判定なし。開く向きは前のまま)",
-   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)"
+   "_note_wp38": "WP38(2026-12-08): 依頼者の指摘5「ドアは最初は全部閉めておく」で閉じた(angle_deg 0・collide true)。名前は leaf_ のまま(spots・tour が名前で指す)",
+   "_wp60": "WP60(2026-12-10): 扉の上端 2150 に合わせて 2030→2130"
   },
   {
    "t_mm": 40,
@@ -2610,14 +2624,14 @@
    ],
    "z": [
     0,
-    2200
+    2030
    ],
    "front": "E",
    "recess": true,
    "door_mat": "white_appl",
    "door_z": [
     60,
-    2190
+    2020
    ],
    "knob": "brass_small",
    "knob_z": 1000,
@@ -2663,7 +2677,8 @@
     8771,
     8772
    ],
-   "_note": "動画 2:22: 洗面の左の壁、床〜天井の白い扉・金つまみ。中は 8769〜8772(2列の棚)。上下の扉の分かれは省いた"
+   "_note": "動画 2:22: 洗面の左の壁、床〜天井の白い扉・金つまみ。中は 8769〜8772(2列の棚)。上下の扉の分かれは省いた",
+   "_wp60": "WP60(2026-12-10): 洗面室の天井を 2130 にしたので、天井との間を前と同じ(110)にして 2200→2030・扉 2190→2020"
   },
   {
    "id": "hall_end",

@@ -2,15 +2,15 @@
  "_lm_scale": 5.5,
  "_exposure": 0.6,
  "_lightmaps": {
-  "arch0": "f18_lm_arch0.jpg",
-  "arch1": "f18_lm_arch1.jpg",
-  "arch2": "f18_lm_arch2.jpg",
-  "arch3": "f18_lm_arch3.jpg",
-  "detail0": "f18_lm_detail0.jpg",
-  "detail1": "f18_lm_detail1.jpg",
-  "detail2": "f18_lm_detail2.jpg",
-  "detail3": "f18_lm_detail3.jpg",
-  "detail4": "f18_lm_detail4.jpg"
+  "arch0": "f19_lm_arch0.jpg",
+  "arch1": "f19_lm_arch1.jpg",
+  "arch2": "f19_lm_arch2.jpg",
+  "arch3": "f19_lm_arch3.jpg",
+  "detail0": "f19_lm_detail0.jpg",
+  "detail1": "f19_lm_detail1.jpg",
+  "detail2": "f19_lm_detail2.jpg",
+  "detail3": "f19_lm_detail3.jpg",
+  "detail4": "f19_lm_detail4.jpg"
  },
  "_formula": "glTF の材の名前 <材>@<頁>。線形の色 = srgb_to_linear(絵(TEXCOORD_0)) × srgb_to_linear(color×tint/255) × srgb_to_linear(ライトマップ(TEXCOORD_1)) × _lm_scale。表示はトーンマップ AgX・toneMappingExposure=_exposure(Blender の確かめの絵は表示変換 AgX・ルック無し・露出 log2(_exposure) 段)。emit がある材はライトマップを掛けず emit の色(tex があれば絵 × emit/255。窓の外の景色の板 deco_outside_*)。glass はガラス(透明。窓の面 wall_win_*_pane は window_glass)",
  "_notes": {
