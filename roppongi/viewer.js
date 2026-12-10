@@ -11,6 +11,7 @@ import { createAutoExposure } from './exposure.js';
 import { makeTour } from './tour.js';
 import { sunFrom, setupSun } from './sun.js';
 import { createPost } from './post.js';
+import { createOutBlur } from './outblur.js'; // WP61: 窓の外を画面の上でぼかす
 import { setupFloorReflection } from './floorrefl.js';
 import { fovFor, setView, applyLens, LENS } from './lens.js';
 import { loadOutside3d } from './outside3d.js'; // WP34: 窓の外を奥行きのある景色に
@@ -667,6 +668,7 @@ async function init() {
       get doors() { return inter ? inter.doors.map((d) => ({ name: d.name, open: d.open, sign: d.sign, angle: d.angle })) : []; },
       materials: summarize(matInfo),
       get outside3d() { return outside3d; }, // WP34
+      get outblur() { const o = OUTBLUR.st; return o ? { on: o.on, levels: o.levels, w: o.w, h: o.h, ms: +o.ms.toFixed(2), frames: o.frames, setOn: (v) => { o.on = !!v; } } : null; }, // WP61
       get xspace() { const c = XS.cur; return { cur: c ? c.id : null, enterMs: XS.enterMs ?? null, list: XS.list.map((x) => ({ id: x.id, loaded: !!x.group, loadMs: x.loadMs ?? null })), pos: walker ? [+walker.pos.x.toFixed(3), +walker.pos.y.toFixed(3), +walker.pos.z.toFixed(3)] : null, door: c && c.doorSw ? +c.doorSw.a.toFixed(2) : null, doorOpen: c && c.doorSw ? c.doorSw.open : null, doorBtn: XS.dbtn && XS.dbtnVis ? XS.dbtn.textContent : null }; }, // WP53（door: WP55 の扉の開き 0〜1、doorOpen・doorBtn: WP56）
       xsEnter: (id) => { const x = XS.list.find((v) => v.id === id); return x ? xsEnter(x) : null; }, xsLeave: () => xsLeave(), // WP53（確かめ用）
       get outAdapt() { return { k: OUTADAPT.k, f: +OUTADAPT.f.toFixed(4), on: !!OUTADAPT.o3, paneFront: PANE_FILM.front }; }, // WP48c: 外の明るさの倍率（今）と窓のガラスの正面の膜の倍率
@@ -1601,13 +1603,19 @@ function outsideRaw(fn) {
     pu.forEach((u, i) => { u.value = pv[i]; });
   }
 }
+const OUTBLUR = { st: null }; // WP61
 function draw(dt) {
   const t0 = performance.now();
   outsideAdapt(); // WP48c
   if (floorRefl) { if ((!pano || pano.mode === '3d') && !(refl && refl.lite)) floorRefl.update(camera); else floorRefl.pause(); } // WP30: 床の映り込みを描く（写真を見ている間・映り込みを切った後は描かない）
   const t1 = performance.now();
+  // WP61: 窓の外の遠い物を画面の上でぼかして背景に（outblur.js）。トランクルーム（外を隠す）・写真を見ている間はしない
+  const o3b = OUTADAPT.o3; // 窓の外の状態（outAdaptSet が入れる。outside3d は init の中の変数なのでここからは見えない）
+  const ob = (!pano || pano.mode === '3d') && o3b && o3b.screenBlur ? (OUTBLUR.st || (OUTBLUR.st = createOutBlur({ renderer, scene, camera }))) : null;
+  const obOn = ob ? ob.begin(o3b) : false;
   if (post && (!pano || pano.mode === '3d')) post.render(dt);
   else if (pano) pano.render(); else renderer.render(scene, camera);
+  if (obOn) ob.end();
   const t2 = performance.now();
   if (t2 - t0 > 40 && SLOW.length < 40) SLOW.push({ at: +(t0 / 1000).toFixed(2), floor: Math.round(t1 - t0), main: Math.round(t2 - t1), programs: renderer.info.programs.length });
 }

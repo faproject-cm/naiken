@@ -43,11 +43,29 @@ const num = (v, d) => (v === undefined || v === null || v === '' || !Number.isFi
 // WP58（2026-12-10）: 窓の外をぼかす（部屋にピントが合って外がぼけた写真のように）。絵を mip の粗い段に寄せて読む（texture2D の bias = 段の数）＋少し白っぽく（wash）。
 //   config.json の outside3d.blur（段の数。既定 4.5。false・0 でぼかさない）・outside3d.blur_wash（白へ寄せる割合。既定 0.1）。?outblur=0 で今までの見え方、?outblur=3 などで段を変える
 const BLUR_DEF = 4.5, WASH_DEF = 0.1;
+// WP61: 近い物・遠い物の分けの uniform。house_rect の既定は外の網の家の外形（x 0〜18.5・z 0〜12.2 m）
+function splitUniforms(c) {
+  const sb = (c._blur && c._blur.sb) || c.screen_blur || {}, r = Array.isArray(sb.house_rect) ? sb.house_rect.map(Number) : [0, 18.5, 0, 12.2];
+  return { uO3Split: { value: 0 }, uO3NearM: { value: num(sb.near_m, 3) }, uO3Rect: { value: new THREE.Vector4(r[0], r[2], r[1], r[3]) } };
+}
+// WP61: 描く場面ごとの切り替え。'all' = 全部（床の映り込み・撮影点など。mip の段のぼかし bias あり）、'far' = 遠い物だけ（画面の上でぼかす元。bias なし）、'near' = 近い物だけ（本番の画面。bias なし）
+function passSetter(shared, c) {
+  return (mode) => {
+    shared.uO3Split.value = mode === 'far' ? 1 : mode === 'near' ? 2 : 0;
+    shared.uO3Blur.value = mode === 'all' ? c._blur.bias : 0;
+  };
+}
 function blurOf(c, q) {
   let b = c.blur === false ? 0 : c.blur === true || c.blur === undefined ? BLUR_DEF : num(c.blur, BLUR_DEF);
-  if (q && q.has('outblur')) b = num(q.get('outblur'), b);
+  const sb = c.screen_blur || null, off = q && q.get('outblur') === '0';
+  if (q && q.has('outblur') && !sb) b = num(q.get('outblur'), b);
+  if (off) b = 0;
   b = Math.max(0, b);
-  return { bias: b, wash: b > 0 ? num(c.blur_wash, WASH_DEF) : 0 };
+  // WP61（2026-12-10）: 画面の上のぼかし（outblur.js）。config.json の outside3d.screen_blur = { on, res, coarse_px, near_m, house_rect: [x0, x1, z0, z1] }。
+  //   これが有効な間は、外を「遠い物（画面の上でぼかして家の後ろの背景に）」と「近い物（家の窓のすぐ外。今までどおりくっきり）」に分けて描く（setPass）。
+  //   mip の段のぼかし（bias）は、床の映り込みなど別の描き方の時だけに使う（WP58 の blur の値）。?outblur=0 で両方なし（ぼかし無し）、?outblur=<px> で coarse_px を変える
+  const screen = !!(sb && sb.on !== false && !off);
+  return { bias: b, wash: b > 0 ? num(c.blur_wash, WASH_DEF) : 0, screen, sb: screen ? sb : null, qpx: q && q.has('outblur') && !off ? num(q.get('outblur'), null) : null };
 }
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
@@ -73,7 +91,7 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vO3World;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvO3World = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    const head = `varying vec3 vO3World;\nuniform vec3 uO3Haze;\nuniform float uO3HazeM, uO3HazeMax, uO3HazeStart, uO3Blur, uO3Wash;\n` + (pano
+    const head = `varying vec3 vO3World;\nuniform vec3 uO3Haze;\nuniform float uO3HazeM, uO3HazeMax, uO3HazeStart, uO3Blur, uO3Wash, uO3Split, uO3NearM;\nuniform vec4 uO3Rect;\n` + (pano
       ? 'uniform vec3 uO3C0;\nuniform float uO3R, uO3F, uO3Cy, uO3YawMax, uO3PxDeg;\nuniform vec2 uO3Img;\n'
       : far ? 'uniform vec3 uO3C, uO3Axis, uO3Right, uO3Up;\nuniform float uO3F, uO3Dist;\nuniform vec2 uO3Ctr, uO3Img;\n' : '');
     // パノラマ: 目からの向きを円柱（C0・R）と交わらせ、その点の yaw（0 = 北(−Z)、+ = 西へ）と高さから絵の位置を出す。範囲の外は近い方の端
@@ -103,7 +121,13 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
       float o3dist = length(vO3World - cameraPosition);`;
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\n' + head)
-      .replace('#include <map_fragment>', `${body}
+      .replace('#include <map_fragment>', `
+      if (uO3Split > 0.5) { // WP61: 家の外形（uO3Rect = x0, z0, x1, z1）から水平に uO3NearM より近い所＝近い物
+        vec2 o3hp = vO3World.xz, o3hq = max(max(uO3Rect.xy - o3hp, o3hp - uO3Rect.zw), 0.0);
+        bool o3near = length(o3hq) < uO3NearM;
+        if (uO3Split < 1.5 ? o3near : !o3near) discard;
+      }
+      ${body}
       vec4 o3tx = texture2D(map, o3uv, uO3Blur); // WP58: uO3Blur 段だけ粗い mip を読む（外をぼかす）
       o3tx.rgb = mix(o3tx.rgb, uO3Haze, uO3HazeMax * (1.0 - exp(-max(o3dist - uO3HazeStart, 0.0) / uO3HazeM)));
       o3tx.rgb = mix(o3tx.rgb, vec3(1.0), uO3Wash); // WP58: 少し白っぽく（物件写真の明るく飛んだ外に寄せる）
@@ -217,7 +241,7 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null, small
   }
   const lin = new THREE.Color().setRGB(c.haze[0] / 255, c.haze[1] / 255, c.haze[2] / 255, THREE.SRGBColorSpace);
   const gain = num(c.gain, DEF.gain);
-  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(c.haze_m, DEF.haze_m) }, uO3HazeMax: { value: num(c.haze_max, DEF.haze_max) }, uO3HazeStart: { value: num(c.haze_start, 0) }, uO3Blur: { value: blurOf(c, q).bias }, uO3Wash: { value: blurOf(c, q).wash } };
+  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(c.haze_m, DEF.haze_m) }, uO3HazeMax: { value: num(c.haze_max, DEF.haze_max) }, uO3HazeStart: { value: num(c.haze_start, 0) }, uO3Blur: { value: blurOf(c, q).bias }, uO3Wash: { value: blurOf(c, q).wash }, ...splitUniforms(c) };
   const loader = new THREE.TextureLoader();
   const texCache = new Map();
   const tex = (name, srgb = true, wrapS = THREE.ClampToEdgeWrapping) => {
@@ -275,6 +299,7 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null, small
   // 確かめ用: 明るさの倍率・かすみ（最大の割合・何 m で 63% まで寄るか）をその場で変える
   st.setGain = (g) => { for (const o of group.children) o.material.color.setScalar(g); st.gain = g; };
   st.setHaze = (max, m) => { if (Number.isFinite(max)) shared.uO3HazeMax.value = max; if (Number.isFinite(m)) shared.uO3HazeM.value = m; };
+  st.setPass = passSetter(shared, c); st.screenBlur = c._blur.sb; st.blurPx = c._blur.qpx; // WP61
   st.gain = gain;
   return st;
 }
@@ -314,7 +339,7 @@ async function loadCg({ man, dir, c, st, room, scene, t0, small = false }) {
   const gain = num(c.gain, DEF.gain);
   // WP49 c5: かすみは外の CG の物（outside3d.json の cg.haze: { max, m, start }）を優先。start（m）より近い所はかすませない
   const HZ = (man.cg && man.cg.haze) || {};
-  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(HZ.m, num(c.haze_m, DEF.haze_m)) }, uO3HazeMax: { value: num(HZ.max, num(c.haze_max, DEF.haze_max)) }, uO3HazeStart: { value: num(HZ.start, num(c.haze_start, 0)) }, uO3Blur: { value: c._blur.bias }, uO3Wash: { value: c._blur.wash } };
+  const shared = { uO3Haze: { value: new THREE.Vector3(lin.r, lin.g, lin.b) }, uO3HazeM: { value: num(HZ.m, num(c.haze_m, DEF.haze_m)) }, uO3HazeMax: { value: num(HZ.max, num(c.haze_max, DEF.haze_max)) }, uO3HazeStart: { value: num(HZ.start, num(c.haze_start, 0)) }, uO3Blur: { value: c._blur.bias }, uO3Wash: { value: c._blur.wash }, ...splitUniforms(c) };
   const loader = new THREE.TextureLoader();
   const tex = (name) => loadTex(loader, dir + name, true).then((t) => { t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping; return t; });
   const group = new THREE.Group(); group.name = 'deco_outside3d'; group.userData.name = 'deco_outside3d';
@@ -389,6 +414,7 @@ async function loadCg({ man, dir, c, st, room, scene, t0, small = false }) {
   st.enabled = true; st.group = group; st.envEmit = envEmit; st.ms = Math.round(performance.now() - t0);
   st.camFar = num(man.cam_far_m, 0); // viewer.js: カメラの far をこれ以上にする（遠い建物・地面が切れないように）
   st.setGain = (g2) => { for (const o of group.children) o.material.color.setScalar(g2 * num(o.material.userData.o3k, 1)); st.gain = g2; };
+  st.setPass = passSetter(shared, c); st.screenBlur = c._blur.sb; st.blurPx = c._blur.qpx; // WP61
   st.setHaze = (max, m, start) => { if (Number.isFinite(max)) shared.uO3HazeMax.value = max; if (Number.isFinite(m)) shared.uO3HazeM.value = m; if (Number.isFinite(start)) shared.uO3HazeStart.value = start; };
   st.gain = gain;
   // WP52: 小さい絵で読んだときは、本番の絵に差し替える道具（1 コマに 1 枚ずつ GPU に上げてから入れ替える。tick = 次のコマを待つ）
