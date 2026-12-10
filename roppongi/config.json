@@ -335,6 +335,7 @@
   "keep": true,
   "_note_wp52": "WP52（12/09）: exp_ref = 暗い物を消すしきい値（lo〜hi）に掛ける露出を決まった値に（今の露出だと、露出の高い廊下では壁まで映り、低い LD では窓だけになった。1.6 = 歩く道の露出の相乗平均）。rooms: all = 全部の部屋の物を映す（部屋をまたいでも中身が変わらない）。keep = カーペットの上でも床の映り込みを続ける"
  },
+ "extra_spaces": [{ "id": "trunk_b1", "name": "トランクルーム（B1）", "map_label": "B1 トランクルーム", "glb": "./extra/trunk_b1.glb.b64.txt", "offset_m": [100, 0, 100], "size_m": [1.4, 1.8, 2.3], "start": { "x": 0, "z": 0.45, "yaw_deg": 0 }, "door": "+z" }],
  "outside3d": {
   "on": true,
   "gain": 1.6,

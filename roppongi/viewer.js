@@ -651,6 +651,7 @@ async function init() {
   try { inter = createInteract({ room, camera, walker, state, storages: Array.isArray(stList) ? stList : (stList.storages || []), eyeHeight: CONFIG.eyeHeight, pano }); }
   catch (e) { console.warn('収納・扉の準備に失敗。開け閉めなしで続ける', e); inter = null; }
   setupButtons();
+  setupExtraSpaces(cfg, () => outside3d); // WP53: 別の場所（B1 のトランクルームなど）
   if (qs.has('debug') || CAPTURE) { // 確かめる用（?debug のときだけ。コマ撮りでも使う）
     window.__pano = pano; window.__state = state;
     window.__refl = refl; // setupReflections の戻り値（count・mirrors・lite・probes・setLite(bool)）。映り込みなしなら null
@@ -664,6 +665,8 @@ async function init() {
       get doors() { return inter ? inter.doors.map((d) => ({ name: d.name, open: d.open, sign: d.sign, angle: d.angle })) : []; },
       materials: summarize(matInfo),
       get outside3d() { return outside3d; }, // WP34
+      get xspace() { const c = XS.cur; return { cur: c ? c.id : null, enterMs: XS.enterMs ?? null, list: XS.list.map((x) => ({ id: x.id, loaded: !!x.group, loadMs: x.loadMs ?? null })), pos: walker ? [+walker.pos.x.toFixed(3), +walker.pos.y.toFixed(3), +walker.pos.z.toFixed(3)] : null }; }, // WP53
+      xsEnter: (id) => { const x = XS.list.find((v) => v.id === id); return x ? xsEnter(x) : null; }, xsLeave: () => xsLeave(), // WP53（確かめ用）
       get outAdapt() { return { k: OUTADAPT.k, f: +OUTADAPT.f.toFixed(4), on: !!OUTADAPT.o3, paneFront: PANE_FILM.front }; }, // WP48c: 外の明るさの倍率（今）と窓のガラスの正面の膜の倍率
       missing: inter ? inter.missing : [],
       // 自動露出: 今の露出・目標・輝度の対数平均。measure() = 今の見え方を測る、calibrate(n) = この位置で n 方向に回して測った相乗平均（key を決める用）
@@ -758,6 +761,7 @@ function startPose(cfg) {
 }
 
 function resetPose() {
+  if (XS.cur) { xsLeave(); return; } // WP53: 別の場所にいるときは家の最初の位置へ戻る
   walker.place(start.x, start.z);
   state.yaw = start.yaw || 0; state.pitch = 0;
   state.dispY = walker.pos.y; state.vel.set(0, 0); state.target = null; state.eye = CONFIG.eyeHeight;
@@ -767,6 +771,131 @@ $('reset').addEventListener('click', () => {
   if (pano && pano.mode !== '3d') { if (pano.mode === 'pano') pano.back(true); else return; }
   resetPose();
 });
+
+// ----- WP53（2026-12-10）: 別の場所（config.json の extra_spaces。今は B1 のトランクルーム）-----
+//   extra_spaces: [{ id, name（ボタンの文字）, map_label（左上の地図の代わりに出す名前）, glb（.glb か .b64.txt）, offset_m: [x, y, z]（家から十分離れた置き位置）,
+//                    size_m: [幅 W（x）, 奥行き D（z）, 高さ H]（当たり判定の箱。部屋の床の中心が offset）, start: { x, z, yaw_deg }（入った時の立つ位置。offset からの m）, door: '+z' }]
+//   ・右上のボタン列に name のボタンを足す。押すと glb を初めて読み（最初の画面の秒数は変えない）、その中へ移る。中にいる間はボタンが「お部屋に戻る」になり、押すと家の最初の位置へ戻る
+//   ・中では歩く相手（walker）を中の物（床 1 枚と四方の壁。見えない箱）に替える（壁は抜けない）。家・窓の外は隠し、床の映り込み・太陽は切る（戻すと元どおり）。露出は中の明るさで決まる（自動露出を測り直す）
+//   ・左上の地図は隠し、「B1 トランクルーム」と小さな四角（今いる所の点と扉の位置）を出す
+//   ・glb の材は焼いた絵を貼った MeshBasic（光の計算をしない。外の CG と同じ「色 × 光」の焼き）
+const XS = { list: [], cur: null, keep: null, btns: [], map: null };
+function setupExtraSpaces(cfg, getOutside) {
+  const list = Array.isArray(cfg.extra_spaces) ? cfg.extra_spaces : [];
+  if (!list.length || qs.has('noextra')) return;
+  const bar = $('bar'), reset = $('reset');
+  for (const sp of list) {
+    const s = { ...sp, getOutside, loaded: null, group: null, walker: null };
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = sp.name || sp.id; b.id = 'btn-xs-' + sp.id;
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (XS.cur) xsLeave(); else xsEnter(s); });
+    bar.insertBefore(b, reset); s.btn = b; XS.list.push(s);
+  }
+}
+async function xsFetchGlb(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${url} HTTP ${r.status}`);
+  let buf;
+  if (/\.b64\.txt$/.test(url)) { const bin = atob((await r.text()).replace(/\s+/g, '')); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); buf = u8.buffer; }
+  else buf = await r.arrayBuffer();
+  const g = await new GLTFLoader().parseAsync(buf, new URL(url, location.href).href.replace(/[^/]*$/, ''));
+  return g.scene;
+}
+async function xsLoad(s) {
+  const t0 = performance.now();
+  const g = await xsFetchGlb(s.glb);
+  const [ox, oy, oz] = (s.offset_m || [100, 0, 100]).map(Number);
+  g.position.set(ox, oy, oz);
+  const maxA = renderer.capabilities.getMaxAnisotropy();
+  g.traverse((o) => {
+    if (!o.isMesh) return;
+    const m0 = [].concat(o.material)[0], map = m0 && m0.map;
+    if (map) { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = maxA; map.needsUpdate = true; }
+    // 焼いた絵のある面はその絵だけ。絵の無い細かい物（目地・巾木・枠・取っ手・天井の物）は材の色のまま（光の計算はしない）。天井の灯りは明るく光らせる
+    //   絵の無い物の色は × flat_k（既定 0.65。焼いた壁・扉の明るさ ÷ その色＝0.56〜0.7。光を受けた壁・扉と同じくらいの明るさにする）。天井の感知器は灯りのそばで明るいので × 1
+    const fk = m0 && /detector/i.test(m0.name || '') ? 1 : Number(s.flat_k) > 0 ? Number(s.flat_k) : 0.65;
+    const col = map ? new THREE.Color(1, 1, 1) : (m0 && m0.color ? m0.color.clone().multiplyScalar(fk) : new THREE.Color(0.5, 0.5, 0.5));
+    if (m0 && /lamp/i.test(m0.name || '')) col.setScalar(8); // 露出（0.6〜）を掛けても白く光る明るさ
+    o.material = new THREE.MeshBasicMaterial({ map: map || null, color: col });
+    o.castShadow = false; o.receiveShadow = false; o.raycast = () => {};
+  });
+  // 当たり判定: 床 1 枚と四方の壁（見えない箱。扉は閉じているので手前の壁も 1 枚）
+  const [W, D, H] = (s.size_m || [1.4, 1.8, 2.3]).map(Number), T = 0.2, hid = new THREE.MeshBasicMaterial({ visible: false });
+  const boxAt = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), hid); m.position.set(ox + x, oy + y, oz + z); return m; };
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2), hid); floor.position.set(ox, oy, oz); floor.name = 'xs_floor';
+  const walls = [boxAt(W + 2 * T, H, T, 0, H / 2, -D / 2 - T / 2), boxAt(W + 2 * T, H, T, 0, H / 2, D / 2 + T / 2), boxAt(T, H, D, -W / 2 - T / 2, H / 2, 0), boxAt(T, H, D, W / 2 + T / 2, H / 2, 0)];
+  const hold = new THREE.Group(); hold.name = 'xs_' + s.id; hold.add(g, floor, ...walls); hold.visible = false; scene.add(hold); hold.updateMatrixWorld(true);
+  s.group = hold; s.visual = g;
+  s.walker = new Walker({ floors: [floor], colliders: walls, radius: CONFIG.bodyRadius });
+  s.loadMs = Math.round(performance.now() - t0);
+}
+async function xsEnter(s) {
+  if (XS.cur || XS.busy || !walker || (inter && inter.moving)) return;
+  if (pano && pano.mode !== '3d') { if (pano.mode === 'pano') pano.back(true); else return; }
+  XS.busy = true; const t0 = performance.now();
+  const label = s.btn.textContent; s.btn.textContent = '読み込み中…'; s.btn.disabled = true;
+  try { if (!s.loaded) s.loaded = xsLoad(s); await s.loaded; }
+  catch (e) { console.warn('別の場所を読めない', e); toast('読み込めませんでした。もう一度押してください'); s.loaded = null; s.btn.textContent = label; s.btn.disabled = false; XS.busy = false; return; }
+  const o3 = s.getOutside();
+  XS.keep = { walker, fr: floorRefl ? floorRefl.state.enabled : null, sun: sunInfo ? sunInfo.enabled : null, o3: o3 && o3.group ? o3.group.visible : null, marks: pano ? pano.showMarks : null, label };
+  if (roomRef) roomRef.visible = false;
+  if (o3 && o3.group) o3.group.visible = false;
+  if (floorRefl) floorRefl.setEnabled(false);
+  if (sunInfo && sunInfo.enabled) sunInfo.setEnabled(false);
+  if (pano) pano.showMarks = false;
+  s.group.visible = true;
+  walker = s.walker; XS.cur = s;
+  const [ox, , oz] = (s.offset_m || [100, 0, 100]).map(Number), st = s.start || {};
+  walker.place(ox + (Number(st.x) || 0), oz + (Number(st.z) || 0));
+  state.yaw = ((Number(st.yaw_deg) || 0) * Math.PI) / 180; state.pitch = 0;
+  state.dispY = walker.pos.y; state.vel.set(0, 0); state.target = null; state.eye = CONFIG.eyeHeight;
+  if (ae) ae.state.first = true; // 露出を中の明るさで測り直す
+  const mm = $('minimap'); if (mm) mm.style.display = 'none';
+  xsMapShow(s, true);
+  s.btn.textContent = 'お部屋に戻る'; s.btn.disabled = false; s.btn.classList.add('on');
+  XS.enterMs = Math.round(performance.now() - t0); XS.busy = false;
+  console.log(`別の場所へ: ${s.name}（読み込み ${s.loadMs}ms・移るまで ${XS.enterMs}ms）`);
+}
+function xsLeave() {
+  const s = XS.cur, k = XS.keep; if (!s || !k) return;
+  s.group.visible = false;
+  walker = k.walker; XS.cur = null;
+  if (roomRef) roomRef.visible = true;
+  const o3 = s.getOutside(); if (o3 && o3.group && k.o3 !== null) o3.group.visible = k.o3;
+  if (floorRefl && k.fr) floorRefl.setEnabled(true);
+  if (sunInfo && k.sun) sunInfo.setEnabled(true);
+  if (pano && k.marks !== null) pano.showMarks = k.marks;
+  const mm = $('minimap'); if (mm) mm.style.display = '';
+  xsMapShow(s, false);
+  s.btn.textContent = k.label; s.btn.classList.remove('on'); XS.keep = null;
+  if (ae) ae.state.first = true;
+  resetPose();
+}
+// 左上: 「B1 トランクルーム」と小さな四角（扉の辺に印・今いる所の点）
+function xsMapShow(s, on) {
+  if (!XS.map) {
+    const d = document.createElement('div'); d.id = 'xsmap'; d.className = 'ui';
+    d.style.cssText = 'position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:5;padding:8px 10px;border-radius:10px;background:rgba(20,20,20,.55);color:#fff;font:600 13px/1.3 system-ui,sans-serif;display:none';
+    d.innerHTML = '<div id="xsmap-t"></div><svg id="xsmap-s" width="96" height="96" style="display:block;margin-top:6px"></svg>';
+    document.body.appendChild(d); XS.map = d;
+  }
+  XS.map.style.display = on ? 'block' : 'none';
+  if (!on) return;
+  $('xsmap-t').textContent = s.map_label || s.name || s.id;
+  const [W, D] = (s.size_m || [1.4, 1.8]).map(Number), k = 80 / Math.max(W, D), w = W * k, h = D * k, x0 = (96 - w) / 2, y0 = (96 - h) / 2;
+  const dw = Math.min(W * 0.6, 0.8) * k;
+  $('xsmap-s').innerHTML = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="2"/>`
+    + `<line x1="${48 - dw / 2}" y1="${y0 + h}" x2="${48 + dw / 2}" y2="${y0 + h}" stroke="#ffb400" stroke-width="4"/>`
+    + '<circle id="xsmap-p" r="5" fill="#ff5a36" stroke="#fff" stroke-width="1.5"/><path id="xsmap-v" fill="rgba(255,90,54,.35)"/>';
+  XS.mapK = { k, cx: 48, cy: 48 };
+  xsMapUpdate();
+}
+function xsMapUpdate() {
+  const s = XS.cur; if (!s || !XS.map) return;
+  const [ox, , oz] = (s.offset_m || [100, 0, 100]).map(Number), { k, cx, cy } = XS.mapK;
+  const px = cx + (walker.pos.x - ox) * k, py = cy + (walker.pos.z - oz) * k;
+  const p = $('xsmap-p'); if (p) { p.setAttribute('cx', px.toFixed(1)); p.setAttribute('cy', py.toFixed(1)); }
+  const v = $('xsmap-v'); if (v) { const a = -state.yaw, r = 22, f = 0.6; const x1 = px + r * Math.sin(a - f) * -1, y1 = py - r * Math.cos(a - f), x2 = px + r * Math.sin(a + f) * -1, y2 = py - r * Math.cos(a + f); v.setAttribute('d', `M${px.toFixed(1)},${py.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} Z`); }
+}
 
 // ----- 右上のボタン（収納・360度の写真）-----
 function setupButtons() {
@@ -1507,6 +1636,7 @@ function frame(time) {
   if (!TM.f1draw) mark('f1draw');
   monitorQuality(raw);
   if (minimap) minimap.update();
+  if (XS.cur) xsMapUpdate(); // WP53
 
   if (qs.has('debug')) {
     fpsAcc += dt; fpsN++;
