@@ -665,7 +665,7 @@ async function init() {
       get doors() { return inter ? inter.doors.map((d) => ({ name: d.name, open: d.open, sign: d.sign, angle: d.angle })) : []; },
       materials: summarize(matInfo),
       get outside3d() { return outside3d; }, // WP34
-      get xspace() { const c = XS.cur; return { cur: c ? c.id : null, enterMs: XS.enterMs ?? null, list: XS.list.map((x) => ({ id: x.id, loaded: !!x.group, loadMs: x.loadMs ?? null })), pos: walker ? [+walker.pos.x.toFixed(3), +walker.pos.y.toFixed(3), +walker.pos.z.toFixed(3)] : null, door: c && c.doorSw ? +c.doorSw.a.toFixed(2) : null }; }, // WP53（door: WP55 の扉の開き 0〜1）
+      get xspace() { const c = XS.cur; return { cur: c ? c.id : null, enterMs: XS.enterMs ?? null, list: XS.list.map((x) => ({ id: x.id, loaded: !!x.group, loadMs: x.loadMs ?? null })), pos: walker ? [+walker.pos.x.toFixed(3), +walker.pos.y.toFixed(3), +walker.pos.z.toFixed(3)] : null, door: c && c.doorSw ? +c.doorSw.a.toFixed(2) : null, doorOpen: c && c.doorSw ? c.doorSw.open : null, doorBtn: XS.dbtn && XS.dbtnVis ? XS.dbtn.textContent : null }; }, // WP53（door: WP55 の扉の開き 0〜1、doorOpen・doorBtn: WP56）
       xsEnter: (id) => { const x = XS.list.find((v) => v.id === id); return x ? xsEnter(x) : null; }, xsLeave: () => xsLeave(), // WP53（確かめ用）
       get outAdapt() { return { k: OUTADAPT.k, f: +OUTADAPT.f.toFixed(4), on: !!OUTADAPT.o3, paneFront: PANE_FILM.front }; }, // WP48c: 外の明るさの倍率（今）と窓のガラスの正面の膜の倍率
       missing: inter ? inter.missing : [],
@@ -831,11 +831,14 @@ async function xsLoad(s) {
     floors = [floor];
     walls = [boxAt(W + 2 * T, H, T, 0, H / 2, -D / 2 - T / 2), boxAt(W + 2 * T, H, T, 0, H / 2, D / 2 + T / 2), boxAt(T, H, D, -W / 2 - T / 2, H / 2, 0), boxAt(T, H, D, W / 2 + T / 2, H / 2, 0)];
   }
-  const hold = new THREE.Group(); hold.name = 'xs_' + s.id; hold.add(g, ...floors, ...walls); hold.visible = false; scene.add(hold); hold.updateMatrixWorld(true);
+  // WP56: 扉の当たり判定（door_swing.closed_box は閉じている間、open_box は開いている間。[x0, x1, z0, z1]）
+  const dsw = s.door_swing || {}, dbox = (b) => (Array.isArray(b) ? boxAt(b[1] - b[0], H, b[3] - b[2], (b[0] + b[1]) / 2, H / 2, (b[2] + b[3]) / 2) : null);
+  const dColC = dbox(dsw.closed_box), dColO = dbox(dsw.open_box);
+  const hold = new THREE.Group(); hold.name = 'xs_' + s.id; hold.add(g, ...floors, ...walls, ...[dColC, dColO].filter(Boolean)); hold.visible = false; scene.add(hold); hold.updateMatrixWorld(true);
   s.group = hold; s.visual = g;
   // WP55: 動く扉（door_swing.node の節を、前に立つと y 軸で open_deg 回す）
-  if (s.door_swing && s.door_swing.node) { const p = g.getObjectByName(s.door_swing.node); if (p) s.doorSw = { obj: p, r0: p.rotation.y, a: 0, open: false }; else console.warn('扉の節が無い', s.door_swing.node); }
-  s.walker = new Walker({ floors, colliders: walls, radius: CONFIG.bodyRadius });
+  if (s.door_swing && s.door_swing.node) { const p = g.getObjectByName(s.door_swing.node); if (p) { const ms = []; p.traverse((o) => { if (o.isMesh) ms.push(o); }); s.doorSw = { obj: p, r0: p.rotation.y, a: 0, open: false, meshes: ms, colC: dColC, colO: dColO }; } else console.warn('扉の節が無い', s.door_swing.node); }
+  s.walker = new Walker({ floors, colliders: walls.concat(dColC ? [dColC] : []), radius: CONFIG.bodyRadius }); // WP56: 扉は閉じた状態で始まる
   s.loadMs = Math.round(performance.now() - t0);
 }
 async function xsEnter(s) {
@@ -857,7 +860,7 @@ async function xsEnter(s) {
   const [ox, , oz] = (s.offset_m || [100, 0, 100]).map(Number), st = s.start || {};
   walker.place(ox + (Number(st.x) || 0), oz + (Number(st.z) || 0));
   state.yaw = ((Number(st.yaw_deg) || 0) * Math.PI) / 180; state.pitch = 0;
-  if (s.doorSw) { s.doorSw.open = false; s.doorSw.a = 0; s.doorSw.obj.rotation.y = s.doorSw.r0; } // WP55: 入るたびに扉は閉じた状態から
+  if (s.doorSw) { s.doorSw.open = false; s.doorSw.a = 0; s.doorSw.obj.rotation.y = s.doorSw.r0; xsDoorCollide(s); } // WP55: 入るたびに扉は閉じた状態から
   state.dispY = walker.pos.y; state.vel.set(0, 0); state.target = null; state.eye = CONFIG.eyeHeight;
   if (ae) ae.state.first = true; // 露出を中の明るさで測り直す
   const mm = $('minimap'); if (mm) mm.style.display = 'none';
@@ -876,7 +879,7 @@ function xsLeave() {
   if (sunInfo && k.sun) sunInfo.setEnabled(true);
   if (pano && k.marks !== null) pano.showMarks = k.marks;
   const mm = $('minimap'); if (mm) mm.style.display = '';
-  xsMapShow(s, false);
+  xsMapShow(s, false); if (XS.dbtn) { XS.dbtn.style.display = 'none'; XS.dbtnVis = false; } // WP56
   s.btn.textContent = k.label; s.btn.classList.remove('on'); XS.keep = null;
   if (ae) ae.state.first = true;
   resetPose();
@@ -910,14 +913,42 @@ function xsMapShow(s, on) {
   XS.mapK = { k, cx: 48, cy: 48 };
   xsMapUpdate();
 }
-// WP55: 扉の前に立つと開く（door_swing: node・open_deg・center [x, z]・trigger_m・sec。offset からの m）。開いたら閉めない（出入りの間に扉が体に当たらないように）
+// WP56: 扉は自分で開け閉めする（扉をタップ・扉の前の「開ける／閉める」ボタン。家の収納のボタンと同じ見た目 .stbtn）。近づいて自動で開くのはやめた（WP55）。
+//   door_swing: node（回す節）・open_deg（−90＝蝶番の側＝左へ、廊下側に開く）・center [x, z]・sec（0.7）・btn_m（ボタンを出す距離。既定 2.6）・closed_box・open_box（offset からの m）
+function xsDoorCollide(s) { const d = s.doorSw; if (!d || !s.walker) return; if (d.colC) s.walker.setCollider(d.colC, !d.open); if (d.colO) s.walker.setCollider(d.colO, d.open); }
+function xsDoorToggle() {
+  const s = XS.cur, d = s && s.doorSw; if (!d) return false;
+  d.open = !d.open; xsDoorCollide(s); if (XS.dbtn) XS.dbtn.textContent = d.open ? '閉める' : '開ける';
+  return true;
+}
+const rcDoor = new THREE.Raycaster();
+function xsDoorPick(cx, cy) { // 扉の板・札・取っ手を押したら開け閉め（見た目の物は raycast を消しているので、元の raycast で当てる）
+  const s = XS.cur, d = s && s.doorSw; if (!d) return false;
+  rcDoor.setFromCamera(new THREE.Vector2((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1), camera); rcDoor.far = 4;
+  const hits = []; for (const m of d.meshes) THREE.Mesh.prototype.raycast.call(m, rcDoor, hits);
+  if (!hits.length) return false;
+  xsDoorToggle(); return true;
+}
 function xsDoorUpdate(dt) {
   const s = XS.cur, d = s && s.doorSw; if (!d || !walker) return;
   const c = s.door_swing, [ox, , oz] = (s.offset_m || [100, 0, 100]).map(Number), [cx, cz] = (c.center || [0, 0]).map(Number);
-  if (!d.open && Math.hypot(walker.pos.x - ox - cx, walker.pos.z - oz - cz) < (Number(c.trigger_m) || 1)) d.open = true;
-  if (!d.open || d.a >= 1) return;
-  d.a = Math.min(1, d.a + dt / (Number(c.sec) || 0.7)); const e = 0.5 - 0.5 * Math.cos(Math.PI * d.a);
-  d.obj.rotation.y = d.r0 + (e * (Number(c.open_deg) || -90) * Math.PI) / 180;
+  const goal = d.open ? 1 : 0;
+  if (d.a !== goal) {
+    const st = dt / (Number(c.sec) || 0.7); d.a = goal > d.a ? Math.min(1, d.a + st) : Math.max(0, d.a - st);
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * d.a); d.obj.rotation.y = d.r0 + (e * (Number(c.open_deg) || -90) * Math.PI) / 180;
+  }
+  // 扉の前（と戸口・中）で「開ける／閉める」のボタンを扉の真ん中の高さ 1.1m に出す
+  if (!XS.dbtn) {
+    const b = document.createElement('button'); b.className = 'stbtn ui'; b.type = 'button'; b.style.display = 'none'; b.id = 'xs-door-btn';
+    b.addEventListener('click', (e) => { e.stopPropagation(); xsDoorToggle(); });
+    for (const t of ['pointerdown', 'pointerup', 'dblclick']) b.addEventListener(t, (e) => e.stopPropagation());
+    document.body.appendChild(b); XS.dbtn = b; XS.dbtnVis = false;
+  }
+  const b = XS.dbtn; b.textContent = d.open ? '閉める' : '開ける';
+  const ax = ox + cx, az = oz + cz + 0.08, near = Math.hypot(walker.pos.x - ax, walker.pos.z - az) <= (Number(c.btn_m) || 2.6);
+  let ok = near && (!pano || pano.mode === '3d');
+  if (ok) { const v = new THREE.Vector3(ax, 1.1, az).project(camera); ok = v.z < 1 && Math.abs(v.x) < 0.95 && Math.abs(v.y) < 0.95; if (ok) b.style.transform = `translate(${((v.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-50%)`; }
+  if (ok && !XS.dbtnVis) { b.style.display = 'block'; XS.dbtnVis = true; } else if (!ok && XS.dbtnVis) { b.style.display = 'none'; XS.dbtnVis = false; }
 }
 function xsMapUpdate() {
   const s = XS.cur; if (!s || !XS.map) return;
@@ -1277,7 +1308,8 @@ const ptrEnd = (e) => {
   // （v1 は 350ms。重い端末では指を離すまでの処理が遅れてタップにならないので、動いていなければ 600ms まで緩めた。2026-12-06）
   const tap = ptrs.size === 0 && p.moved < TAP_MOVE_PX && performance.now() - p.t < TAP_MS;
   if (tap && pano && pano.pick(e.clientX, e.clientY)) return; // 地点の目印・扉の名札を押した（印を出しているときだけ）
-  if (tap && inter && inter.pick(e.clientX, e.clientY)) return; // v2: 扉・収納の扉を押した → 開け閉め
+  if (tap && XS.cur && xsDoorPick(e.clientX, e.clientY)) return; // WP56: 別の場所の扉を押した → 開け閉め
+  if (tap && !XS.cur && inter && inter.pick(e.clientX, e.clientY)) return; // v2: 扉・収納の扉を押した → 開け閉め（WP56: 別の場所にいる間は家の扉を拾わない）
   if (e.pointerType === 'touch' && tap) walkToScreen(e.clientX, e.clientY);
 };
 canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointercancel', ptrEnd);
