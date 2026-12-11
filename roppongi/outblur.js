@@ -33,7 +33,32 @@ void main() {
   gl_FragColor = uDec > 0.5 ? s * s : s;
 }`;
 
-export function createOutBlur({ renderer, scene, camera }) {
+// WP62（2026-12-11）: 先方「外を青い風景に。グレーだと暗い雰囲気になって部屋がよく見えない」。ぼかした外（建物と空が混ざって灰色）に、画素ごとの見る向きの高さで空の色を付ける。
+//   地平より上は 天頂 zenith → 地平 horizon、下は地平から淡い明るい青 ground へ（暗い地面にしない）。
+//   色 = 空の色 × (1 + keep ×（ぼかした明るさ ÷ 全体の平均 − 1）)。keep 0.25 でうっすら明暗だけ残し、色合いは空の色。倍率は 0.6〜1.2 に収める（白く飛ばさない・沈ませない）。
+//   明るさの比は、ぼかしと同じ平方根の空間で取る。空の色は線形にして gain ÷ 露出 を掛ける（露出が変わっても見える空の色は同じ）。
+//   config.json の outside3d.screen_blur.sky = { on, zenith, horizon, ground（sRGB 0〜1）, keep, gain, sat }。?outsky=0 で WP61 の灰色。?outskysat=・?outskygain= で試せる。
+const GRADE = `uniform sampler2D tSrc; uniform sampler2D tMean; uniform mat4 uInvProj; uniform mat3 uCamRot;
+uniform vec3 uZen, uHor, uGnd; uniform float uKeep, uScale; varying vec2 vUv;
+float lum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+void main() {
+  vec4 p = uInvProj * vec4(vUv * 2.0 - 1.0, 1.0, 1.0);
+  vec3 d = normalize(uCamRot * normalize(p.xyz / p.w));
+  float e = d.y;
+  vec3 sky = e >= 0.0 ? mix(uHor, uZen, pow(clamp(e, 0.0, 1.0), 0.7)) : mix(uHor, uGnd, smoothstep(0.0, 0.3, -e));
+  float m = 0.0;
+  for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) m += lum(texture2D(tMean, vec2((float(i) + 0.5) / 4.0, (float(j) + 0.5) / 4.0)).rgb);
+  m = max(m / 16.0, 1e-4);
+  float b = lum(sqrt(max(texture2D(tSrc, vUv).rgb, 0.0)));
+  float f = 1.0 + uKeep * (b / m - 1.0);
+  gl_FragColor = vec4(sky * clamp(f * f, 0.6, 1.2) * uScale, 1.0);
+}`;
+const s2l = (a, d) => (Array.isArray(a) && a.length >= 3 ? a : d).slice(0, 3).map((c) => { c = Math.min(1, Math.max(0, Number(c) || 0)); return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+const SKY_DEF = { zenith: [0.36, 0.60, 0.86], horizon: [0.74, 0.86, 0.96], ground: [0.70, 0.82, 0.92], keep: 0.25, gain: 1, sat: 1 };
+// sat: 線形にした空の色の彩度を上げる倍率（トーンマップ〈AgX〉と仕上げの暖色で青が薄く見えるので、表示が sRGB の色に近づくように先に濃くする）
+const skyLin = (a, d, sat) => { const c = s2l(a, d), y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return c.map((v) => Math.max(0, y + (v - y) * sat)); };
+
+export function createOutBlur({ renderer, scene, camera, qs = null }) {
   const mk = () => { const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: false });
     t.texture.minFilter = THREE.LinearFilter; t.texture.magFilter = THREE.LinearFilter; t.texture.wrapS = t.texture.wrapT = THREE.ClampToEdgeWrapping; return t; };
   const rtFar = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true, generateMipmaps: false });
@@ -41,6 +66,13 @@ export function createOutBlur({ renderer, scene, camera }) {
   const downs = [], ups = [];
   const mat = (fs) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: { tSrc: { value: null }, uHalf: { value: new THREE.Vector2() }, uEnc: { value: 0 }, uDec: { value: 0 } }, depthTest: false, depthWrite: false, toneMapped: false });
   const mDown = mat(DOWN), mUp = mat(UP);
+  const mGrade = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: GRADE, depthTest: false, depthWrite: false, toneMapped: false,
+    uniforms: { tSrc: { value: null }, tMean: { value: null }, uInvProj: { value: new THREE.Matrix4() }, uCamRot: { value: new THREE.Matrix3() },
+      uZen: { value: new THREE.Vector3() }, uHor: { value: new THREE.Vector3() }, uGnd: { value: new THREE.Vector3() }, uKeep: { value: 0.25 }, uScale: { value: 1 } } });
+  const rtGrade = mk();
+  const SKY_OFF = qs && qs.get('outsky') === '0'; // WP62: ?outsky=0 で WP61 の灰色
+  let skyKey = null;
+  const SKY_Q = {}; if (qs && qs.has('outskysat')) SKY_Q.sat = Number(qs.get('outskysat')); if (qs && qs.has('outskygain')) SKY_Q.gain = Number(qs.get('outskygain'));
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mDown); quad.frustumCulled = false;
   const qScene = new THREE.Scene(), qCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); qScene.add(quad);
   const size = new THREE.Vector2(), clear = new THREE.Color();
@@ -87,8 +119,28 @@ export function createOutBlur({ renderer, scene, camera }) {
     let src = rtFar;
     for (let i = 0; i < st.levels; i++) { mDown.uniforms.uEnc.value = i === 0 ? 1 : 0; pass(mDown, src, downs[i]); src = downs[i]; }
     for (let i = st.levels - 2; i >= 0; i--) { mUp.uniforms.uDec.value = i === 0 ? 1 : 0; pass(mUp, src, ups[i]); src = ups[i]; }
+    // 3) WP62: 空の色を付ける（見る向きの高さで。明暗はうっすら残す）
+    const sky = sb.sky && sb.sky.on !== false && !SKY_OFF ? Object.assign({}, SKY_DEF, sb.sky, SKY_Q) : null;
+    const scale = sky ? (Number(sky.gain) > 0 ? Number(sky.gain) : 1) / Math.max(1e-3, renderer.toneMappingExposure) : 1;
+    if (o3.setSky) {
+      const key = sky ? JSON.stringify([sky.zenith, sky.horizon, sky.ground, sky.sat]) : 'off', sat = sky ? Number(sky.sat) || 1 : 1;
+      if (key !== skyKey) { skyKey = key; o3.setSky(!!sky, sky && skyLin(sky.zenith, SKY_DEF.zenith, sat), sky && skyLin(sky.horizon, SKY_DEF.horizon, sat), sky && skyLin(sky.ground, SKY_DEF.ground, sat)); }
+      if (sky) o3.setSkyScale(scale);
+    }
+    if (sky) {
+      const u = mGrade.uniforms;
+      if (!st.skyLin) st.skyLin = {};
+      const sat = Number(sky.sat) || 1;
+      u.uZen.value.fromArray(skyLin(sky.zenith, SKY_DEF.zenith, sat)); u.uHor.value.fromArray(skyLin(sky.horizon, SKY_DEF.horizon, sat)); u.uGnd.value.fromArray(skyLin(sky.ground, SKY_DEF.ground, sat));
+      u.uKeep.value = Number.isFinite(Number(sky.keep)) ? Number(sky.keep) : 0.25; u.uScale.value = scale;
+      u.uInvProj.value.copy(camera.projectionMatrixInverse); u.uCamRot.value.setFromMatrix4(camera.matrixWorld);
+      u.tMean.value = downs[st.levels - 1].texture; u.tSrc.value = src.texture;
+      if (rtGrade.width !== src.width || rtGrade.height !== src.height) rtGrade.setSize(src.width, src.height);
+      quad.material = mGrade; renderer.setRenderTarget(rtGrade); renderer.render(qScene, qCam);
+      src = rtGrade;
+    }
     renderer.setRenderTarget(prevT); renderer.setClearColor(clear, prevA); renderer.autoClear = prevAuto;
-    // 3) 本番: 背景をぼかした外に、外は近い物だけ
+    // 4) 本番: 背景をぼかした外に、外は近い物だけ
     keepBg = scene.background; keepPass = o3;
     scene.background = src.texture;
     o3.setPass('near');
@@ -99,6 +151,6 @@ export function createOutBlur({ renderer, scene, camera }) {
     if (!keepPass) return;
     scene.background = keepBg; keepPass.setPass('all'); keepPass = null; keepBg = null;
   };
-  st.dispose = () => { rtFar.dispose(); for (const t of downs.concat(ups)) t.dispose(); mDown.dispose(); mUp.dispose(); quad.geometry.dispose(); };
+  st.dispose = () => { rtFar.dispose(); rtGrade.dispose(); for (const t of downs.concat(ups)) t.dispose(); mDown.dispose(); mUp.dispose(); mGrade.dispose(); quad.geometry.dispose(); };
   return st;
 }

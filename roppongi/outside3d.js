@@ -46,14 +46,22 @@ const BLUR_DEF = 4.5, WASH_DEF = 0.1;
 // WP61: 近い物・遠い物の分けの uniform。house_rect の既定は外の網の家の外形（x 0〜18.5・z 0〜12.2 m）
 function splitUniforms(c) {
   const sb = (c._blur && c._blur.sb) || c.screen_blur || {}, r = Array.isArray(sb.house_rect) ? sb.house_rect.map(Number) : [0, 18.5, 0, 12.2];
-  return { uO3Split: { value: 0 }, uO3NearM: { value: num(sb.near_m, 3) }, uO3Rect: { value: new THREE.Vector4(r[0], r[2], r[1], r[3]) } };
+  return { uO3Split: { value: 0 }, uO3NearM: { value: num(sb.near_m, 3) }, uO3Rect: { value: new THREE.Vector4(r[0], r[2], r[1], r[3]) },
+    // WP62: 本番以外（床の映り込み・撮影点・鏡）でも遠い外を青い空の色にする（outblur.js が setSky・setSkyScale で入れる）。uO3Tint 0 = 自動露出の測り（色を変えない）
+    uO3Sky: { value: 0 }, uO3Tint: { value: 1 }, uO3SkyScale: { value: 1 }, uO3Zen: { value: new THREE.Vector3() }, uO3Hor: { value: new THREE.Vector3() }, uO3Gnd: { value: new THREE.Vector3() } };
 }
 // WP61: 描く場面ごとの切り替え。'all' = 全部（床の映り込み・撮影点など。mip の段のぼかし bias あり）、'far' = 遠い物だけ（画面の上でぼかす元。bias なし）、'near' = 近い物だけ（本番の画面。bias なし）
 function passSetter(shared, c) {
-  return (mode) => {
+  return (mode) => { // WP62: 'ae' = 自動露出の測り（'all' と同じで、空の色にしない）
     shared.uO3Split.value = mode === 'far' ? 1 : mode === 'near' ? 2 : 0;
-    shared.uO3Blur.value = mode === 'all' ? c._blur.bias : 0;
+    shared.uO3Blur.value = mode === 'all' || mode === 'ae' ? c._blur.bias : 0;
+    shared.uO3Tint.value = mode === 'ae' ? 0 : 1;
   };
+}
+// WP62: 空の色（線形の RGB。天頂・地平・地平の下）と、その明るさの倍率（outblur.js が毎コマ 倍率 ÷ 露出 を入れる）
+function skySetter(shared) {
+  return { setSky: (on, zen, hor, gnd) => { shared.uO3Sky.value = on ? 1 : 0; if (zen) shared.uO3Zen.value.fromArray(zen); if (hor) shared.uO3Hor.value.fromArray(hor); if (gnd) shared.uO3Gnd.value.fromArray(gnd); },
+           setSkyScale: (v) => { shared.uO3SkyScale.value = v; } };
 }
 function blurOf(c, q) {
   let b = c.blur === false ? 0 : c.blur === true || c.blur === undefined ? BLUR_DEF : num(c.blur, BLUR_DEF);
@@ -91,7 +99,7 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vO3World;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvO3World = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    const head = `varying vec3 vO3World;\nuniform vec3 uO3Haze;\nuniform float uO3HazeM, uO3HazeMax, uO3HazeStart, uO3Blur, uO3Wash, uO3Split, uO3NearM;\nuniform vec4 uO3Rect;\n` + (pano
+    const head = `varying vec3 vO3World;\nuniform vec3 uO3Haze;\nuniform float uO3HazeM, uO3HazeMax, uO3HazeStart, uO3Blur, uO3Wash, uO3Split, uO3NearM, uO3Sky, uO3Tint, uO3SkyScale;\nuniform vec4 uO3Rect;\nuniform vec3 uO3Zen, uO3Hor, uO3Gnd;\n` + (pano
       ? 'uniform vec3 uO3C0;\nuniform float uO3R, uO3F, uO3Cy, uO3YawMax, uO3PxDeg;\nuniform vec2 uO3Img;\n'
       : far ? 'uniform vec3 uO3C, uO3Axis, uO3Right, uO3Up;\nuniform float uO3F, uO3Dist;\nuniform vec2 uO3Ctr, uO3Img;\n' : '');
     // パノラマ: 目からの向きを円柱（C0・R）と交わらせ、その点の yaw（0 = 北(−Z)、+ = 西へ）と高さから絵の位置を出す。範囲の外は近い方の端
@@ -131,7 +139,15 @@ function makeMaterial({ map, alphaMap = null, far = null, gain, shared, transpar
       vec4 o3tx = texture2D(map, o3uv, uO3Blur); // WP58: uO3Blur 段だけ粗い mip を読む（外をぼかす）
       o3tx.rgb = mix(o3tx.rgb, uO3Haze, uO3HazeMax * (1.0 - exp(-max(o3dist - uO3HazeStart, 0.0) / uO3HazeM)));
       o3tx.rgb = mix(o3tx.rgb, vec3(1.0), uO3Wash); // WP58: 少し白っぽく（物件写真の明るく飛んだ外に寄せる）
-      diffuseColor *= o3tx;`)
+      diffuseColor *= o3tx;
+      if (uO3Sky > 0.5 && uO3Tint > 0.5 && uO3Split < 0.5) { // WP62: 本番以外では、遠い外を空の色に（本番は outblur.js の背景）
+        vec2 o3sp = vO3World.xz, o3sq = max(max(uO3Rect.xy - o3sp, o3sp - uO3Rect.zw), 0.0);
+        if (length(o3sq) >= uO3NearM) {
+          float o3el = normalize(vO3World - cameraPosition).y;
+          vec3 o3sky = o3el >= 0.0 ? mix(uO3Hor, uO3Zen, pow(clamp(o3el, 0.0, 1.0), 0.7)) : mix(uO3Hor, uO3Gnd, smoothstep(0.0, 0.3, -o3el));
+          diffuseColor.rgb = o3sky * uO3SkyScale;
+        }
+      }`)
       .replace('#include <alphamap_fragment>', `#ifdef USE_ALPHAMAP
       diffuseColor.a *= texture2D(alphaMap, vAlphaMapUv, uO3Blur * 0.6).g; // WP58: 木の板の切り抜きもぼかす
       #endif`);
@@ -300,6 +316,7 @@ export async function loadOutside3d({ scene, room, config = {}, qs = null, small
   st.setGain = (g) => { for (const o of group.children) o.material.color.setScalar(g); st.gain = g; };
   st.setHaze = (max, m) => { if (Number.isFinite(max)) shared.uO3HazeMax.value = max; if (Number.isFinite(m)) shared.uO3HazeM.value = m; };
   st.setPass = passSetter(shared, c); st.screenBlur = c._blur.sb; st.blurPx = c._blur.qpx; // WP61
+  Object.assign(st, skySetter(shared)); // WP62
   st.gain = gain;
   return st;
 }
@@ -415,6 +432,7 @@ async function loadCg({ man, dir, c, st, room, scene, t0, small = false }) {
   st.camFar = num(man.cam_far_m, 0); // viewer.js: カメラの far をこれ以上にする（遠い建物・地面が切れないように）
   st.setGain = (g2) => { for (const o of group.children) o.material.color.setScalar(g2 * num(o.material.userData.o3k, 1)); st.gain = g2; };
   st.setPass = passSetter(shared, c); st.screenBlur = c._blur.sb; st.blurPx = c._blur.qpx; // WP61
+  Object.assign(st, skySetter(shared)); // WP62
   st.setHaze = (max, m, start) => { if (Number.isFinite(max)) shared.uO3HazeMax.value = max; if (Number.isFinite(m)) shared.uO3HazeM.value = m; if (Number.isFinite(start)) shared.uO3HazeStart.value = start; };
   st.gain = gain;
   // WP52: 小さい絵で読んだときは、本番の絵に差し替える道具（1 コマに 1 枚ずつ GPU に上げてから入れ替える。tick = 次のコマを待つ）

@@ -444,7 +444,7 @@ async function init() {
   if (!qs.has('fallback') && !qs.has('noae') && cfg.auto_exposure) {
     try {
       ae = createAutoExposure({ renderer, scene, camera, base: renderer.toneMappingExposure, cfg: cfg.auto_exposure,
-        wrap: (f) => outsideRaw(() => (refl ? refl.withoutMirrors(f) : f())), async: !CAPTURE, // WP48c: 測りでは窓の外を元の明るさで（outsideRaw）
+        wrap: (f) => outsideRaw(() => aeOutside(() => (refl ? refl.withoutMirrors(f) : f()))), async: !CAPTURE, // WP62: 測りでは外を空の色にしない（aeOutside） // WP48c: 測りでは窓の外を元の明るさで（outsideRaw）
         aim: (yaw, pitch) => setView(camera, yaw, pitch, VCORR) }); // WP33: calibrate で向きを変えるときもレンズのずらしを使う
     } catch (e) { console.warn('自動露出を使えない。露出は固定で続ける', e); ae = null; }
   }
@@ -1604,6 +1604,8 @@ function outsideRaw(fn) {
   }
 }
 const OUTBLUR = { st: null }; // WP61
+// WP62: 自動露出の測りの間は、外を空の色にしない（WP61 と同じ測り。明るい空の背景で部屋が暗くならないように）
+function aeOutside(f) { const o3 = OUTADAPT.o3; if (!o3 || !o3.setPass) return f(); o3.setPass('ae'); try { return f(); } finally { o3.setPass('all'); } }
 function draw(dt) {
   const t0 = performance.now();
   outsideAdapt(); // WP48c
@@ -1611,7 +1613,7 @@ function draw(dt) {
   const t1 = performance.now();
   // WP61: 窓の外の遠い物を画面の上でぼかして背景に（outblur.js）。トランクルーム（外を隠す）・写真を見ている間はしない
   const o3b = OUTADAPT.o3; // 窓の外の状態（outAdaptSet が入れる。outside3d は init の中の変数なのでここからは見えない）
-  const ob = (!pano || pano.mode === '3d') && o3b && o3b.screenBlur ? (OUTBLUR.st || (OUTBLUR.st = createOutBlur({ renderer, scene, camera }))) : null;
+  const ob = (!pano || pano.mode === '3d') && o3b && o3b.screenBlur ? (OUTBLUR.st || (OUTBLUR.st = createOutBlur({ renderer, scene, camera, qs }))) : null;
   const obOn = ob ? ob.begin(o3b) : false;
   if (post && (!pano || pano.mode === '3d')) post.render(dt);
   else if (pano) pano.render(); else renderer.render(scene, camera);
