@@ -1277,7 +1277,7 @@ stickEl.addEventListener('pointerup', stickEnd); stickEl.addEventListener('point
 const TAP_MOVE_PX = 10, TAP_MS = 600; // タップとみなす指の動き（押してから離すまでの合計）と時間
 const ptrs = new Map();
 let pinch0 = 0, zoom0 = 1, lastType = 'mouse';
-const MOUSE_INV = qs.get('mouseinv') !== '0'; // WP58
+const MOUSE_INV = qs.get('mouseinv') === '1'; // WP58 で景色をつかむ向きにした → WP67（依頼者「マウスの動き逆です」）で既定を前の向き（マウスの向きへカメラが回る）に戻した。?mouseinv=1 で景色をつかむ向き
 const TOUCH_INV = qs.get('touchinv') !== '0'; // WP66: 指・ペンもマウスと同じ「景色をつかむ」向き。?touchinv=0 で前の向き（指の向きへカメラが回る）
 canvas.addEventListener('pointerdown', (e) => {
   lastType = e.pointerType;
@@ -1294,7 +1294,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (inter && inter.moving) return; // 収納の前へ移動している間は見回さない
   if (ptrs.size === 1) {
     const k = e.pointerType === 'touch' ? 0.005 : 0.003;
-    // WP58: マウスは景色をつかんで引っぱる向き（Street View と同じ）。?mouseinv=0 で前の向き
+    // WP58→WP67: マウスの既定は「マウスを動かした向きへカメラが回る」（右へ → 右を向く）。?mouseinv=1 で景色をつかむ向き
     // WP66: 指・ペンも同じ向きに（依頼者「移動のあべこべ直して欲しい」。右へなぞる → 左を向く〈yaw が増える〉、下へなぞる → 見上げる〈pitch が増える〉）。?touchinv=0 で前の向き
     const inv = (e.pointerType === 'mouse' ? MOUSE_INV : TOUCH_INV) ? -1 : 1;
     // WP48: 動かし始め（記録が無い・0.1 秒より古い）は、動かす前の向きを 1 回分前の時刻で覚えて起点にする（aimSmooth）
