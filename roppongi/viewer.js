@@ -1279,15 +1279,22 @@ const ptrs = new Map();
 let pinch0 = 0, zoom0 = 1, lastType = 'mouse';
 const MOUSE_INV = qs.get('mouseinv') === '1'; // WP58 で景色をつかむ向きにした → WP67（依頼者「マウスの動き逆です」）で既定を前の向き（マウスの向きへカメラが回る）に戻した。?mouseinv=1 で景色をつかむ向き
 const TOUCH_INV = qs.get('touchinv') !== '0'; // WP66: 指・ペンもマウスと同じ「景色をつかむ」向き。?touchinv=0 で前の向き（指の向きへカメラが回る）
+// WP68: ?debug の隅に出す見回しの入力の様子（最後の pointerType・buttons、lostpointercapture で終えた数、ボタンが離れているのに押したままだった数、blur・隠れたときに消した数〈押していた/全部〉、指の動きの時刻がコマの時刻より先だったコマの数）
+const PDBG = { type: '-', buttons: 0, lost: 0, stuck: 0, blurHit: 0, blur: 0, future: 0 };
 canvas.addEventListener('pointerdown', (e) => {
-  lastType = e.pointerType;
+  lastType = e.pointerType; PDBG.type = e.pointerType; PDBG.buttons = e.buttons;
   canvas.setPointerCapture(e.pointerId);
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0 });
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0, b0: e.buttons }); // WP68: b0 = 押したときの buttons
   LOOK.h.length = 0; // WP48: 見回しの指の動きの記録は指ごとに始め直す
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; }
 });
 canvas.addEventListener('pointermove', (e) => {
-  const p = ptrs.get(e.pointerId);
+  PDBG.type = e.pointerType; PDBG.buttons = e.buttons;
+  let p = ptrs.get(e.pointerId);
+  // WP68: マウスのボタンが離れているのに押したままの扱いになっている（mouseup がページに届かなかった。強めのクリックの「調べる」・OS のジェスチャーなど）
+  //   → ここでドラッグを終え、この動きはふつうのカーソルの動きとして扱う（回さない）。今までは戻すカーソルの動きで景色が逆へ回っていた
+  //   押したときの buttons が 0 だった（buttons を出さない環境）ならこの判定はしない（そこではドラッグのたびにすぐ止まってしまうため。今までどおり）
+  if (p && e.pointerType === 'mouse' && e.buttons === 0 && p.b0 !== 0) { ptrs.delete(e.pointerId); LOOK.h.length = 0; PDBG.stuck++; p = null; }
   if (!p) { if (e.pointerType === 'mouse' && inter) inter.hover(e.clientX, e.clientY, canvas); return; } // v2: 扉の上で指の形
   const dx = e.clientX - p.x, dy = e.clientY - p.y;
   p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy);
@@ -1298,7 +1305,8 @@ canvas.addEventListener('pointermove', (e) => {
     // WP66: 指・ペンも同じ向きに（依頼者「移動のあべこべ直して欲しい」。右へなぞる → 左を向く〈yaw が増える〉、下へなぞる → 見上げる〈pitch が増える〉）。?touchinv=0 で前の向き
     const inv = (e.pointerType === 'mouse' ? MOUSE_INV : TOUCH_INV) ? -1 : 1;
     // WP48: 動かし始め（記録が無い・0.1 秒より古い）は、動かす前の向きを 1 回分前の時刻で覚えて起点にする（aimSmooth）
-    const te = (e.timeStamp || performance.now()) / 1000, hl = LOOK.h.length ? LOOK.h[LOOK.h.length - 1] : null;
+    // WP68: イベントの時刻は今より先にしない（イベントの時計が描くコマの時計より先に進んでいると、画が遅れて往復のたびに逆へ流れた）
+    const te = Math.min(e.timeStamp || performance.now(), performance.now()) / 1000, hl = LOOK.h.length ? LOOK.h[LOOK.h.length - 1] : null;
     if (!hl || te - hl.t > 0.1) { LOOK.h.length = 0; lookPush(te - 1 / 60, state.yaw, state.pitch); }
     state.yaw -= inv * dx * k;
     state.pitch = Math.max(-1.3, Math.min(1.3, state.pitch - inv * dy * k));
@@ -1323,6 +1331,13 @@ const ptrEnd = (e) => {
   if (e.pointerType === 'touch' && tap) walkToScreen(e.clientX, e.clientY);
 };
 canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointercancel', ptrEnd);
+// WP68: pointerup が届かずに capture が外れた（mouseup が OS に食われた等）ときもドラッグを終える。タップ・歩く扱いにはしない。
+//   ふつうは pointerup の後に来る（そのときは ptrEnd で消えているので何もしない）
+canvas.addEventListener('lostpointercapture', (e) => { if (ptrs.delete(e.pointerId)) { LOOK.h.length = 0; PDBG.lost++; } });
+// WP68: 窓が裏に回った・タブが隠れたら、押している扱いの指・マウスを全部消す（戻ったときに押したままで回らないように）
+const ptrsClear = () => { PDBG.blur++; if (ptrs.size) PDBG.blurHit++; ptrs.clear(); LOOK.h.length = 0; };
+addEventListener('blur', ptrsClear);
+document.addEventListener('visibilitychange', () => { if (document.hidden) ptrsClear(); });
 canvas.addEventListener('dblclick', (e) => { if (lastType !== 'touch') walkToScreen(e.clientX, e.clientY); });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -1636,7 +1651,10 @@ function lookPush(t, yaw, pitch) { const h = LOOK.h; h.push({ t, yaw, pitch }); 
 function lookOffset(now) { // 戻り値: 入力の向きに足す量 { yaw, pitch }（無ければ null）
   const h = LOOK.h; if (!LOOK.on || h.length < 2) return null;
   const last = h[h.length - 1]; if (now - last.t > 0.25 || now < h[0].t - 1) { h.length = 0; return null; } // 古い（指を離して時間がたった）・時刻の基準が違う
-  const q = now - LOOK.D; if (q >= last.t) return null;
+  // WP68: 指の動きの時刻がこのコマの時刻より先のときは、基準を新しい方（last.t）にして LOOK.D 前を補う（前は now 基準で最大 1 秒遅れ、往復のたびに逆へ流れた）。
+  //   基準の時刻はコマごとに戻らない（now も last.t も増える一方）ので、なめらかにする／しないの入れ替わりで 1 コマ戻ることもない。先だったコマの数は ?debug に出す
+  if (last.t > now) PDBG.future++;
+  const q = Math.max(now, last.t) - LOOK.D; if (q >= last.t) return null;
   let i = h.length - 1; while (i > 0 && h[i - 1].t > q) i--;
   if (i === 0) return { yaw: h[0].yaw - last.yaw, pitch: h[0].pitch - last.pitch };
   const a = h[i - 1], b = h[i], u = (q - a.t) / Math.max(1e-6, b.t - a.t);
@@ -1721,7 +1739,8 @@ function frame(time) {
   if (qs.has('debug')) {
     fpsAcc += dt; fpsN++;
     if (fpsAcc >= 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
-    dbg.textContent = `fps ${fps.toFixed(0)}  画質${quality.level} 倍率${+renderer.getPixelRatio().toFixed(2)}${upgrading ? '  仕上げ中' : ready2 ? '' : '  読み込み中'}${refl ? (refl.lite ? '  lite' : `  映り込み ${refl.count}面 鏡${refl.active}/${refl.mirrors}`) : ''}${pano ? '  [' + pano.mode + (pano.peek ? ' 50%' : '') + ']  P:写真を重ねる' : ''}\nx ${walker.pos.x.toFixed(2)}  y ${walker.pos.y.toFixed(3)}  z ${walker.pos.z.toFixed(2)}\nyaw ${(state.yaw * 57.3).toFixed(0)}°  pitch ${(state.pitch * 57.3).toFixed(0)}°  画角 縦${camera.fov.toFixed(0)}°${VCORR ? '' : '（vcorr=0）'}  露出 ${renderer.toneMappingExposure.toFixed(2)}${ae && ae.state.on ? ` → 目標 ${ae.state.target.toFixed(2)}（明るさ ${ae.state.lum !== null ? ae.state.lum.toFixed(4) : '-'}）` : ''}`;
+    dbg.textContent = `fps ${fps.toFixed(0)}  画質${quality.level} 倍率${+renderer.getPixelRatio().toFixed(2)}${upgrading ? '  仕上げ中' : ready2 ? '' : '  読み込み中'}${refl ? (refl.lite ? '  lite' : `  映り込み ${refl.count}面 鏡${refl.active}/${refl.mirrors}`) : ''}${pano ? '  [' + pano.mode + (pano.peek ? ' 50%' : '') + ']  P:写真を重ねる' : ''}\nx ${walker.pos.x.toFixed(2)}  y ${walker.pos.y.toFixed(3)}  z ${walker.pos.z.toFixed(2)}\nyaw ${(state.yaw * 57.3).toFixed(0)}°  pitch ${(state.pitch * 57.3).toFixed(0)}°  画角 縦${camera.fov.toFixed(0)}°${VCORR ? '' : '（vcorr=0）'}  露出 ${renderer.toneMappingExposure.toFixed(2)}${ae && ae.state.on ? ` → 目標 ${ae.state.target.toFixed(2)}（明るさ ${ae.state.lum !== null ? ae.state.lum.toFixed(4) : '-'}）` : ''}`
+      + `\n入力 ${PDBG.type} buttons ${PDBG.buttons} 押下 ${ptrs.size}  capture外れ ${PDBG.lost}  押したまま ${PDBG.stuck}  blur ${PDBG.blurHit}/${PDBG.blur}  先の時刻 ${PDBG.future}`; // WP68
   }
 }
 
