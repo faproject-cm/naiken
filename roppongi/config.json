@@ -2,7 +2,7 @@
  "eye_height": 1.4,
  "_note_eye_wp58": "WP58（12/10）: 目線の高さ（m）。1.5→1.4。当たり判定の体の高さは変えない",
  "title": "3D内覧 ハイレーゼ六本木三河台",
- "glb": "./house/house_f19.glb.b64.txt",
+ "glb": "./house/house_f20.glb.b64.txt",
  "storage_key": "roppongi_v2_map_zoom",
  "start": {
   "spot": 401
@@ -101,12 +101,12 @@
    {
     "name": "浴室",
     "pos_m": [
-     7.475,
+     7.4,
      1.2,
      1.655
     ],
     "box_min_m": [
-     6.785,
+     6.635,
      0,
      0.705
     ],
@@ -338,9 +338,45 @@
   "_note_wp52": "WP52（12/09）: exp_ref = 暗い物を消すしきい値（lo〜hi）に掛ける露出を決まった値に（今の露出だと、露出の高い廊下では壁まで映り、低い LD では窓だけになった。1.6 = 歩く道の露出の相乗平均）。rooms: all = 全部の部屋の物を映す（部屋をまたいでも中身が変わらない）。keep = カーペットの上でも床の映り込みを続ける"
  },
  "outside3d": {
-  "blur": 4.5, "screen_blur": {"on": true, "res": 0.25, "coarse_px": 24, "near_m": 3, "house_rect": [0, 18.5, 0, 12.2], "sky": {"on": true, "zenith": [0.36, 0.6, 0.86], "horizon": [0.74, 0.86, 0.96], "ground": [0.7, 0.82, 0.92], "keep": 0.25, "gain": 1.15, "sat": 1.7}}, "_note_sky_wp62": "WP62: 先方「外を青い風景に」。ぼかした外に見る向きの高さで空の色（sRGB 0〜1）。keep＝ぼかした明暗の残し方、gain＝空の明るさ。?outsky=0 で WP61 の灰色", "_note_screen_blur_wp61": "WP61: 窓の外の遠い物を画面の上でぼかして背景に（outblur.js）。coarse_px＝いちばん小さい段の縦の画素（小さいほど強い）。near_m＝家の外形からこの距離より近い外の物はくっきり。blur（mip の段）は床の映り込みなどの時だけ。?outblur=0 でぼかし無し",
-  "blur_wash": 0, "_note_blur_wp60": "WP60: 依頼者「白くね？」→ 白へ寄せるのをやめた（blur_wash 0.1 → 0）。段の数は 4.5 のまま",
+  "blur": 4.5,
+  "screen_blur": {
+   "on": true,
+   "res": 0.25,
+   "coarse_px": 24,
+   "near_m": 3,
+   "house_rect": [
+    0,
+    18.5,
+    0,
+    12.2
+   ],
+   "sky": {
+    "on": true,
+    "zenith": [
+     0.36,
+     0.6,
+     0.86
+    ],
+    "horizon": [
+     0.74,
+     0.86,
+     0.96
+    ],
+    "ground": [
+     0.7,
+     0.82,
+     0.92
+    ],
+    "keep": 0.25,
+    "gain": 1.15,
+    "sat": 1.7
+   }
+  },
+  "_note_sky_wp62": "WP62: 先方「外を青い風景に」。ぼかした外に見る向きの高さで空の色（sRGB 0〜1）。keep＝ぼかした明暗の残し方、gain＝空の明るさ。?outsky=0 で WP61 の灰色",
+  "_note_screen_blur_wp61": "WP61: 窓の外の遠い物を画面の上でぼかして背景に（outblur.js）。coarse_px＝いちばん小さい段の縦の画素（小さいほど強い）。near_m＝家の外形からこの距離より近い外の物はくっきり。blur（mip の段）は床の映り込みなどの時だけ。?outblur=0 でぼかし無し",
+  "blur_wash": 0,
   "_note_blur_wp58": "WP58: 窓の外のぼかし（mip の段の数・白へ寄せる割合）。?outblur=0 で今までの見え方",
+  "_note_blur_wp60": "WP60: 依頼者「白くね？」→ 白へ寄せるのをやめた（blur_wash 0.1 → 0）。段の数は 4.5 のまま",
   "on": true,
   "gain": 1.6,
   "haze_max": 0.15,
