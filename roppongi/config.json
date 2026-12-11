@@ -1,4 +1,5 @@
 {
+ "lens": {"h_landscape": 107, "v_max_landscape": 75, "h_portrait": 80, "v_max_portrait": 125}, "_note_lens_wp64": "WP64（12/11）: 画角。横長は横 h_landscape°・縦の上限 v_max_landscape°、縦長は横 h_portrait°・縦の上限 v_max_portrait°（lens.js）。?hfov=・?phfov= で試せる。?vfov= は縦の決め打ち（照合用）",
  "eye_height": 1.4,
  "_note_eye_wp58": "WP58（12/10）: 目線の高さ（m）。1.5→1.4。当たり判定の体の高さは変えない",
  "title": "3D内覧 ハイレーゼ六本木三河台",

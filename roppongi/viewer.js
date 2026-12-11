@@ -13,7 +13,7 @@ import { sunFrom, setupSun } from './sun.js';
 import { createPost } from './post.js';
 import { createOutBlur } from './outblur.js'; // WP61: 窓の外を画面の上でぼかす
 import { setupFloorReflection } from './floorrefl.js';
-import { fovFor, setView, applyLens, LENS } from './lens.js';
+import { fovFor, setView, applyLens, LENS, setLensConfig } from './lens.js?v=wp64';
 import { loadOutside3d } from './outside3d.js'; // WP34: 窓の外を奥行きのある景色に
 import { createDracoDecoder, loadDracoBrowser, glbExtensions, DRACO_EXT, canGunzip, gunzipBuf } from './dracodec.js'; // WP46: glb の形の圧縮（Draco）を解く。WP47: gzip を戻す
 
@@ -266,6 +266,7 @@ async function init() {
   const cfg = await loadConfig();
   mark('cfg');
   if (Number(cfg.eye_height) > 0) CONFIG.eyeHeight = Number(cfg.eye_height); // WP58: 目線の高さ（m）
+  setLensConfig(cfg.lens, qs); applyFov(); // WP64: 画角（config.json の lens・?hfov=・?phfov=）
   state.eye = CONFIG.eyeHeight;
   if (cfg.title) document.title = cfg.title;
   const probes = cfg.reflect && Array.isArray(cfg.reflect.probes) ? cfg.reflect.probes : [];

@@ -13,16 +13,37 @@
 import * as THREE from 'three';
 
 // WP58（2026-12-10）: 先方「お風呂・一部屋ずつが狭く見える」。物件写真（iPhone 超広角・横 104°）に近づけて hFov 88→100・vMaxPortrait 95→105（vMax 70 はそのまま）
-export const LENS = { hFov: 100, vMin: 52, vMax: 70, vMaxPortrait: 105, shiftMaxDeg: 25, zoomMin: 0.45, zoomMax: 1.4, vAbsMin: 20, vAbsMax: 110 };
+// WP64（2026-12-11）: 依頼者「縦に見ても大きくなるようにしてほしい、てか全体的に」。
+//   横長: 横 107°（写真の 14mm を 16:9 にした画角）・縦の上限 75°（16:9 で 107° × 74.4°）。
+//   縦長: 横 80° に固定（今までは縦の上限 105° のため横 約 62°）・縦の上限 125°（390×844 で縦 約 122°）。
+//   正方形の近く: 縦長の横 80° のまま縦横比 1 まで来て、1〜4/3 で横長の縦の上限を 80° → 75° へなめらかに下げる（横の角は跳ばず、縦長から横長へ増える一方）。
+//   vAbsMax 110 → 140（ピンチで引いたときの上限。ピンチの倍率は新しい既定の画角に掛かる）。
+//   config.json の lens = { h_landscape, v_max_landscape, h_portrait, v_max_portrait } と ?hfov=・?phfov= で変えられる（setLensConfig）。?vfov= は今までどおり（viewer.js）。
+export const LENS = { hFov: 107, vMin: 52, vMax: 75, hPortrait: 80, vMaxPortrait: 125, blendTo: 4 / 3, shiftMaxDeg: 25, zoomMin: 0.45, zoomMax: 1.4, vAbsMin: 20, vAbsMax: 140 };
 const D2R = Math.PI / 180;
+const vOfH = (h, a) => (2 * Math.atan(Math.tan((h * D2R) / 2) / a)) / D2R;
+// WP64: config.json の lens と URL（?hfov=・?phfov=）で画角を変える。q = URLSearchParams
+export function setLensConfig(c = {}, q = null) {
+  const n = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null);
+  if (c && typeof c === 'object') {
+    if (n(c.h_landscape)) LENS.hFov = n(c.h_landscape); if (n(c.v_max_landscape)) LENS.vMax = n(c.v_max_landscape);
+    if (n(c.h_portrait)) LENS.hPortrait = n(c.h_portrait); if (n(c.v_max_portrait)) LENS.vMaxPortrait = n(c.v_max_portrait);
+  }
+  if (q && n(q.get('hfov'))) LENS.hFov = Math.min(170, n(q.get('hfov')));
+  if (q && n(q.get('phfov'))) LENS.hPortrait = Math.min(170, n(q.get('phfov')));
+  return LENS;
+}
 
 // 縦の画角（度）。aspect = 横÷縦、zoom = tan(縦の半画角) への倍率（ピンチ。1 = 既定）
 export function fovFor(aspect, zoom = 1, o = LENS) {
   const a = aspect > 0 ? aspect : 1;
-  let v = (2 * Math.atan(Math.tan((o.hFov * D2R) / 2) / a)) / D2R;
-  // 上限: 横長 70°、縦長 95°（縦横比 1 → 0.75 でなめらかに）
-  const vmax = a >= 1 ? o.vMax : Math.min(o.vMaxPortrait, o.vMax + ((o.vMaxPortrait - o.vMax) * (1 - a)) / 0.25);
-  v = Math.max(o.vMin, Math.min(vmax, v));
+  let v;
+  if (a < 1) v = Math.min(o.vMaxPortrait, vOfH(o.hPortrait, a)); // WP64: 縦長は横 hPortrait（縦の上限 vMaxPortrait）
+  else {
+    // WP64: 横長は横 hFov・縦の上限 vMax。縦横比 1 では縦長と同じ横 hPortrait（正方形なので縦も同じ）にして、1〜blendTo で上限を vMax へなめらかに下げる
+    const top = Math.max(o.vMax, o.hPortrait), x = Math.min(1, Math.max(0, (a - 1) / Math.max(1e-6, o.blendTo - 1))), t = x * x * (3 - 2 * x);
+    v = Math.max(o.vMin, Math.min(top + (o.vMax - top) * t, vOfH(o.hFov, a)));
+  }
   const z = Math.max(o.zoomMin, Math.min(o.zoomMax, zoom));
   if (z !== 1) v = (2 * Math.atan(Math.tan((v * D2R) / 2) * z)) / D2R;
   return Math.max(o.vAbsMin, Math.min(o.vAbsMax, v));
