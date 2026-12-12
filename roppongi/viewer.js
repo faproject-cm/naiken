@@ -1280,7 +1280,7 @@ let pinch0 = 0, zoom0 = 1, lastType = 'mouse';
 const MOUSE_INV = qs.get('mouseinv') === '1'; // WP58 で景色をつかむ向きにした → WP67（依頼者「マウスの動き逆です」）で既定を前の向き（マウスの向きへカメラが回る）に戻した。?mouseinv=1 で景色をつかむ向き
 const TOUCH_INV = qs.get('touchinv') !== '0'; // WP66: 指・ペンもマウスと同じ「景色をつかむ」向き。?touchinv=0 で前の向き（指の向きへカメラが回る）
 // WP68: ?debug の隅に出す見回しの入力の様子（最後の pointerType・buttons、lostpointercapture で終えた数、ボタンが離れているのに押したままだった数、blur・隠れたときに消した数〈押していた/全部〉、指の動きの時刻がコマの時刻より先だったコマの数）
-const PDBG = { type: '-', buttons: 0, lost: 0, stuck: 0, blurHit: 0, blur: 0, future: 0 };
+const PDBG = { type: '-', buttons: 0, lost: 0, stuck: 0, blurHit: 0, blur: 0, future: 0, rule: '-' }; // rule: 最後の見回しに使った向きの決まり（WP69）
 canvas.addEventListener('pointerdown', (e) => {
   lastType = e.pointerType; PDBG.type = e.pointerType; PDBG.buttons = e.buttons;
   canvas.setPointerCapture(e.pointerId);
@@ -1300,10 +1300,14 @@ canvas.addEventListener('pointermove', (e) => {
   p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy);
   if (inter && inter.moving) return; // 収納の前へ移動している間は見回さない
   if (ptrs.size === 1) {
-    const k = e.pointerType === 'touch' ? 0.005 : 0.003;
+    const k = (isTouch && e.pointerType === 'touch') ? 0.005 : 0.003; // WP69: タッチの端末でないのに touch で届く（トラックパッド等）ときはマウスと同じ速さ
     // WP58→WP67: マウスの既定は「マウスを動かした向きへカメラが回る」（右へ → 右を向く）。?mouseinv=1 で景色をつかむ向き
     // WP66: 指・ペンも同じ向きに（依頼者「移動のあべこべ直して欲しい」。右へなぞる → 左を向く〈yaw が増える〉、下へなぞる → 見上げる〈pitch が増える〉）。?touchinv=0 で前の向き
-    const inv = (e.pointerType === 'mouse' ? MOUSE_INV : TOUCH_INV) ? -1 : 1;
+    // WP69: 向きは端末で決める。タッチの端末でない（isTouch が false）なら pointerType に関係なくマウスの決まり（MOUSE_INV）。
+    //   Mac のトラックパッド・ペンタブレットが pen や touch で届いても、マウスと同じ「動かした向きへ回る」にする（依頼者「Mac のトラックパッドで逆」）。
+    //   タッチの端末では今までどおり pointerType ごと（mouse は MOUSE_INV、指・ペンは TOUCH_INV）
+    const inv = ((!isTouch || e.pointerType === 'mouse') ? MOUSE_INV : TOUCH_INV) ? -1 : 1;
+    PDBG.rule = (!isTouch || e.pointerType === 'mouse') ? 'mouse式' : '指式';
     // WP48: 動かし始め（記録が無い・0.1 秒より古い）は、動かす前の向きを 1 回分前の時刻で覚えて起点にする（aimSmooth）
     // WP68: イベントの時刻は今より先にしない（イベントの時計が描くコマの時計より先に進んでいると、画が遅れて往復のたびに逆へ流れた）
     const te = Math.min(e.timeStamp || performance.now(), performance.now()) / 1000, hl = LOOK.h.length ? LOOK.h[LOOK.h.length - 1] : null;
@@ -1740,7 +1744,7 @@ function frame(time) {
     fpsAcc += dt; fpsN++;
     if (fpsAcc >= 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
     dbg.textContent = `fps ${fps.toFixed(0)}  画質${quality.level} 倍率${+renderer.getPixelRatio().toFixed(2)}${upgrading ? '  仕上げ中' : ready2 ? '' : '  読み込み中'}${refl ? (refl.lite ? '  lite' : `  映り込み ${refl.count}面 鏡${refl.active}/${refl.mirrors}`) : ''}${pano ? '  [' + pano.mode + (pano.peek ? ' 50%' : '') + ']  P:写真を重ねる' : ''}\nx ${walker.pos.x.toFixed(2)}  y ${walker.pos.y.toFixed(3)}  z ${walker.pos.z.toFixed(2)}\nyaw ${(state.yaw * 57.3).toFixed(0)}°  pitch ${(state.pitch * 57.3).toFixed(0)}°  画角 縦${camera.fov.toFixed(0)}°${VCORR ? '' : '（vcorr=0）'}  露出 ${renderer.toneMappingExposure.toFixed(2)}${ae && ae.state.on ? ` → 目標 ${ae.state.target.toFixed(2)}（明るさ ${ae.state.lum !== null ? ae.state.lum.toFixed(4) : '-'}）` : ''}`
-      + `\n入力 ${PDBG.type} buttons ${PDBG.buttons} 押下 ${ptrs.size}  capture外れ ${PDBG.lost}  押したまま ${PDBG.stuck}  blur ${PDBG.blurHit}/${PDBG.blur}  先の時刻 ${PDBG.future}`; // WP68
+      + `\n入力 ${PDBG.type} buttons ${PDBG.buttons} isTouch ${isTouch} 向き ${PDBG.rule} 押下 ${ptrs.size}  capture外れ ${PDBG.lost}  押したまま ${PDBG.stuck}  blur ${PDBG.blurHit}/${PDBG.blur}  先の時刻 ${PDBG.future}`; // WP68
   }
 }
 
